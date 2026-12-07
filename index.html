@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>GTA VI — Guia Tático Interativo (Leonida & Vice City)</title>
+  <title>GTA VI — Guia Tático Interativo (Leonida &amp; Vice City)</title>
   <style>
     /* ==========================================================================
        DESIGN TOKENS & TEMAS (Apple iPadOS Light Mode + Vice Night Dark Mode)
@@ -98,7 +97,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    button, input {
+    button, input, textarea {
       font-family: inherit;
       color: inherit;
     }
@@ -478,7 +477,11 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
     }
+
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
 
     .btn-outline {
       display: inline-flex;
@@ -493,6 +496,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s;
     }
 
     .btn-outline:hover { background: var(--bg-hover); }
@@ -510,6 +514,8 @@
       cursor: pointer;
       flex-shrink: 0;
       transition: all 0.15s;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .check-box.checked {
@@ -535,7 +541,7 @@
     }
 
     /* ==========================================================================
-       ABA 1: PAINEL TÁTICO & CHECKLIST DE ETAPAS
+       ABA 1: PAINEL TÁTICO & CONTROLES MANUAIS DE MUNDO ABERTO
        ========================================================================== */
     .focus-card-current {
       border-left: 5px solid var(--c-tyrone);
@@ -559,14 +565,8 @@
       transition: background 0.15s, opacity 0.15s;
     }
 
-    .step-check-row:hover {
-      background: var(--bg-hover);
-    }
-
-    .step-check-row.done {
-      opacity: 0.65;
-    }
-
+    .step-check-row:hover { background: var(--bg-hover); }
+    .step-check-row.done { opacity: 0.65; }
     .step-check-row.done .step-text {
       text-decoration: line-through;
       color: var(--text-secondary);
@@ -595,9 +595,7 @@
       transition: all 0.15s;
     }
 
-    .tactical-toggle-btn:hover {
-      background: var(--bg-hover);
-    }
+    .tactical-toggle-btn:hover { background: var(--bg-hover); }
 
     .tactical-toggle-btn.active-current {
       background: var(--c-tyrone-bg);
@@ -726,7 +724,7 @@
     }
 
     .m-info { flex: 1; min-width: 0; }
-    .m-name { font-size: 14px; font-weight: 600; }
+    .m-name { font-size: 14px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .m-en { font-size: 12px; color: var(--text-secondary); }
 
     .m-tags {
@@ -760,7 +758,7 @@
     }
 
     /* ==========================================================================
-       ABA 3: ARSENAL & LOADOUTS
+       ABA 3 & 4: ARSENAL, LOADOUTS & MÍDIA REAL
        ========================================================================== */
     .segmented {
       display: inline-flex;
@@ -806,7 +804,7 @@
     .slot-item:hover { border-color: var(--c-main); }
 
     .weapon-svg-box {
-      height: 112px;
+      height: 118px;
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-color);
       border-radius: 12px;
@@ -821,9 +819,9 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .weapon-svg-box:hover {
-      border-color: var(--c-main);
-    }
+    .weapon-svg-box:hover { border-color: var(--c-main); }
+
+    .weapon-svg-box.fit-cover { padding: 0; }
 
     .media-real-img {
       width: 100%;
@@ -833,13 +831,19 @@
       display: block;
     }
 
+    .weapon-svg-box.fit-cover .media-real-img,
+    .media-preview-box.fit-cover .media-real-img {
+      object-fit: cover;
+      border-radius: 11px;
+    }
+
     .media-edit-pill {
       position: absolute;
       right: 8px;
       bottom: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 8px;
       background: rgba(29, 29, 31, 0.78);
       color: #FFFFFF;
@@ -848,17 +852,19 @@
     }
 
     .media-preview-box {
-      height: 170px;
+      height: 180px;
       background: var(--bg-app);
       border: 1px solid var(--border-color);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       margin: 12px 0;
       overflow: hidden;
     }
+
+    .media-preview-box.fit-cover { padding: 0; }
 
     .modal-input {
       width: 100%;
@@ -875,6 +881,20 @@
       border-color: var(--c-main);
       box-shadow: 0 0 0 3px var(--c-main-bg);
     }
+
+    .helper-alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--c-missable-bg);
+      border: 1px solid var(--c-missable);
+      color: var(--c-missable);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .helper-alert.show { display: block; }
 
     .stat-row {
       display: grid;
@@ -968,7 +988,7 @@
     .heist-stop.done { opacity: 0.65; }
 
     /* ==========================================================================
-       MODAL & TOAST
+       MODAIS & TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -988,23 +1008,62 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      max-width: 520px;
+      max-width: 580px;
       width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 22px;
       box-shadow: var(--shadow-lg);
     }
 
+    .backup-section {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      margin-bottom: 12px;
+    }
+
+    .backup-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .backup-section-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .check-label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-label-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--c-main);
+      cursor: pointer;
+    }
+
     .modal-textarea {
       width: 100%;
-      height: 120px;
+      height: 110px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-app);
       padding: 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
       resize: vertical;
-      margin: 10px 0;
+      margin: 8px 0 10px;
     }
 
     .toast {
@@ -1023,6 +1082,8 @@
       transition: all 0.25s ease;
       z-index: 300;
       box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 90vw;
     }
 
     .toast.show {
@@ -1076,7 +1137,7 @@
         <div class="brand-badge">GTA VI</div>
         <div>
           <div class="brand-title">Guia Tático Interativo</div>
-          <span class="brand-sub">Leonida & Vice City • Cap. 3 Ativo</span>
+          <span class="brand-sub">Leonida &amp; Vice City • Cap. 3 Ativo</span>
         </div>
       </div>
 
@@ -1084,7 +1145,7 @@
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="globalSearch" class="search-input" placeholder="Buscar missões, armas, carros, códigos (ex: 92665, Halifax, Toros)..." autocomplete="off">
+        <input type="text" id="globalSearch" class="search-input" placeholder="Buscar missões, armas, carros, códigos (ex: 92665, Halifax, Toros)..." autocomplete="off" value="">
         <button id="searchClear" class="search-clear" title="Limpar busca">✕</button>
         <div id="searchResults" class="search-results"></div>
       </div>
@@ -1094,7 +1155,7 @@
           <span id="themeIcon">🌙</span>
           <span class="btn-label-hide" id="themeLabel">Vice Night</span>
         </button>
-        <button id="backupBtn" class="icon-btn" title="Exportar / Importar Progresso">
+        <button id="backupBtn" class="icon-btn" title="Exportar index.html / Backup Completo">
           <span>💾</span>
           <span class="btn-label-hide">Backup</span>
         </button>
@@ -1123,11 +1184,11 @@
         <div class="sidebar-section">
           <div class="sidebar-label">Legenda Semântica</div>
           <div class="legend-list">
-            <div class="legend-item"><span class="dot bg-main"></span>Campanha & Golpe</div>
+            <div class="legend-item"><span class="dot bg-main"></span>Campanha &amp; Golpe</div>
             <div class="legend-item"><span class="dot bg-tyrone"></span>Tyrone (Narcóticos)</div>
             <div class="legend-item"><span class="dot bg-yasmani"></span>Yasmani (Snap Gun)</div>
             <div class="legend-item"><span class="dot bg-randy"></span>Raul / Randy (Cloner)</div>
-            <div class="legend-item"><span class="dot bg-missable"></span>Perdíveis & Ampulheta</div>
+            <div class="legend-item"><span class="dot bg-missable"></span>Perdíveis &amp; Ampulheta</div>
             <div class="legend-item"><span class="dot bg-freeroam"></span>Livre no Mundo Aberto</div>
           </div>
         </div>
@@ -1144,64 +1205,105 @@
     </div>
   </div>
 
-  <!-- MODAL DE BACKUP / RESET -->
-  <div class="modal-backdrop" id="backupModal">
+  <!-- MODAL DE BACKUP / EXPORTAÇÃO index.html -->
+  <div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
     <div class="modal-card">
       <div class="card-header">
         <div>
-          <div class="card-title">Gerenciar Progresso (JSON)</div>
-          <div class="card-sub">Todo o progresso é salvo automaticamente no seu iPad.</div>
+          <div class="card-title">Backup &amp; Sincronização (PC ↔ iPad)</div>
+          <div class="card-sub">Exporte o <code>index.html</code> já com seus links do Imgur/fotos ou salve o backup completo em JSON.</div>
         </div>
         <button class="icon-btn" onclick="closeBackupModal()">✕</button>
       </div>
-      <div style="font-size:13px;color:var(--text-secondary);">Copie o código abaixo para fazer backup ou cole um JSON salvo para restaurar:</div>
-      <textarea id="backupTextarea" class="modal-textarea"></textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-        <div style="display:flex;gap:8px;">
-          <button class="btn-primary" onclick="copyBackupJSON()">📋 Copiar JSON</button>
-          <button class="btn-outline" onclick="importBackupJSON()">📥 Importar JSON</button>
+
+      <!-- SEÇÃO 1: EXPORTAR index.html PARA GITHUB -->
+      <div class="backup-section" style="border-left:4px solid var(--c-main);">
+        <div class="backup-section-title">🚀 1. Exportar <code>index.html</code> Pronto para o GitHub (PC → Todos os Aparelhos)</div>
+        <div class="backup-section-desc">
+          Gera o arquivo <code>index.html</code> já contendo os links (Imgur/URLs) salvos diretamente no código. Basta subir no GitHub para atualizar no iPad sem precisar importar fotos novamente.
         </div>
-        <button class="btn-outline" style="color:var(--c-missable);border-color:var(--c-missable);" onclick="confirmResetState()">↺ Resetar Padrão</button>
+        <div id="exportMediaCounter" style="font-size:12px;font-weight:700;color:var(--c-main);margin-bottom:8px;">12 links (Imgur/URL) • 0 uploads locais configurados (12/18 itens)</div>
+        <label class="check-label-row">
+          <input type="checkbox" id="exportIncludeUploads" checked="">
+          <span>Incluir também fotos enviadas por upload (offline) dentro do <code>index.html</code></span>
+        </label>
+        <button class="btn-primary" style="width:100%;" onclick="exportUpdatedHtml()">⬇️ Baixar index.html Atualizado</button>
+      </div>
+
+      <!-- SEÇÃO 2: BACKUP UNIFICADO EM ARQUIVO .JSON -->
+      <div class="backup-section" style="border-left:4px solid var(--c-randy);">
+        <div class="backup-section-title">📦 2. Backup Completo em Arquivo <code>.json</code> (Checklists + Fotos/Links)</div>
+        <div class="backup-section-desc">
+          Salva e restaura todo o seu progresso de missões, etapas, marcadores ATUAL/PRÓXIMA e todas as imagens do banco offline.
+        </div>
+        <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="handleBackupFileUpload(event)">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-primary" style="background:var(--c-randy);" onclick="downloadFullBackup()">⬇️ Baixar Backup (.json)</button>
+          <button class="btn-outline" onclick="triggerBackupFileInput()">📂 Importar Backup (.json)</button>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 3: BACKUP RÁPIDO EM TEXTO -->
+      <div class="backup-section" style="margin-bottom:0;">
+        <div class="backup-section-title">📋 3. Backup Rápido em Texto (Checklists JSON)</div>
+        <div class="backup-section-desc" style="margin-bottom:4px;">
+          Copie para guardar em uma nota rápida ou cole um JSON salvo para restaurar o progresso:
+        </div>
+        <textarea id="backupTextarea" class="modal-textarea"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn-primary" onclick="copyBackupJSON()">📋 Copiar JSON</button>
+            <button class="btn-outline" onclick="importBackupJSON()">📥 Importar JSON</button>
+          </div>
+          <button id="resetStateBtn" class="btn-outline" style="color:var(--c-missable);border-color:var(--c-missable);" onclick="confirmResetState()">↺ Resetar Padrão</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL DE FOTO REAL (ARMAS & VEÍCULOS) -->
-  <div class="modal-backdrop" id="mediaModal">
+  <!-- MODAL DE FOTO REAL (IMGUR / URL / UPLOAD LOCAL) -->
+  <div class="modal-backdrop" id="mediaModal" onclick="if(event.target===this) closeMediaModal()">
     <div class="modal-card">
       <div class="card-header">
         <div>
-          <div class="card-title" id="mediaModalTitle">Foto Real</div>
-          <div class="card-sub" id="mediaModalSub">Adicione a foto real da arma ou veículo salva offline no seu iPad.</div>
+          <div class="card-title" id="mediaModalTitle">Black Eagle Import M306 TMR</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;">
+            <span id="mediaSourceBadge" class="badge t-yasmani">Link Local (Imgur/URL)</span>
+            <span class="card-sub" id="mediaModalSub" style="margin-top:0;">Suba um print ou cole o link do Imgur.</span>
+          </div>
         </div>
         <button class="icon-btn" onclick="closeMediaModal()">✕</button>
       </div>
 
       <div id="mediaPreviewBox" class="media-preview-box"></div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <button class="link-chip" onclick="openMediaSearch('google')">🔍 Buscar no Google Imagens</button>
-        <button class="link-chip" onclick="openMediaSearch('gtabase')">📘 Buscar no GTABase</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
+        <button class="link-chip" onclick="openMediaSearch('google')">🔍 Google Imagens</button>
+        <button class="link-chip" onclick="openMediaSearch('gtabase')">🎯 GTABase</button>
+        <button id="mediaFitBtn" class="link-chip" style="margin-left:auto;" onclick="toggleMediaFit()">Ajustar: Conter</button>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Opção 1 — Escolher print ou foto da galeria do iPad:</div>
-          <input type="file" id="mediaFileInput" accept="image/*" style="display:none;" onchange="handleMediaFileUpload(event)">
-          <button class="btn-primary" style="width:100%;" onclick="document.getElementById('mediaFileInput').click()">📷 Selecionar Foto / Print do iPad</button>
-        </div>
-
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Opção 2 — Colar link direto da imagem (URL):</div>
-          <div style="display:flex;gap:8px;">
-            <input type="url" id="mediaUrlInput" class="modal-input" placeholder="https://.../imagem.jpg">
-            <button class="btn-outline" onclick="applyMediaUrl()">Aplicar</button>
-          </div>
-        </div>
+      <!-- Opção A: Upload Local -->
+      <div class="backup-section">
+        <div class="backup-section-title">Opção A — Upload Local (Offline no Aparelho)</div>
+        <div class="backup-section-desc">Redimensiona automaticamente (máx. 640px) e salva offline no IndexedDB.</div>
+        <input type="file" id="mediaFileInput" accept="image/*" style="display:none;" onchange="handleMediaUpload(event)">
+        <button class="btn-primary" style="width:100%;" onclick="document.getElementById('mediaFileInput').click()">📷 Escolher Foto / Print do Dispositivo</button>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color);">
-        <button class="btn-outline" style="color:var(--c-missable);border-color:var(--c-missable);" onclick="removeCurrentMedia()">🗑️ Restaurar Ícone Padrão</button>
+      <!-- Opção B: Link / Imgur -->
+      <div class="backup-section" style="margin-bottom:12px;">
+        <div class="backup-section-title">Opção B — Link / Imgur (Ideal para <code>index.html</code> no GitHub)</div>
+        <div class="backup-section-desc">Aceita links diretos do Imgur (<code>i.imgur.com/...</code>), link da página da imagem ou código embed.</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="mediaUrlInput" class="modal-input" placeholder="https://i.imgur.com/exemplo.jpg ou código embed" value="">
+          <button class="btn-primary" style="flex-shrink:0;" onclick="saveMediaUrl()">Salvar Link</button>
+        </div>
+        <div id="mediaAlertBox" class="helper-alert"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn-outline" style="color:var(--c-missable);border-color:var(--c-missable);" onclick="removeLocalMedia()">🗑️ Remover Override Local</button>
         <button class="btn-outline" onclick="closeMediaModal()">Fechar</button>
       </div>
     </div>
@@ -1211,7 +1313,31 @@
 
   <script>
     /* ==========================================================================
-       BANCO DE DADOS COMPLETO E SEM SPOILERS (GTA VI — Cap. 2 & Cap. 3)
+       APONTAMENTOS FIXOS DE MÍDIA NO index.html (Atualizado pelo Exportador)
+       ========================================================================== */
+    const DEFAULT_MEDIA_URLS = /*__DEFAULT_MEDIA_START__*/ {
+  "w_convict_kalinga": "https://i.imgur.com/SVvQmuk.jpg",
+  "w_gils_kalinga": "https://i.imgur.com/EN7IfYk.jpg",
+  "w_quarter_es9": "https://i.imgur.com/vcobXc6.jpg",
+  "w_cockroach": "https://i.imgur.com/RcY82dr.jpg",
+  "w_polilla": "https://i.imgur.com/ZQFhvNg.jpg",
+  "w_hostile400": "https://i.imgur.com/3Q4lDYz.jpg",
+  "w_chromium_w10": "https://i.imgur.com/pR3slgo.jpg",
+  "w_akulus": "https://i.imgur.com/4Hgpmqe.jpg",
+  "w_black_eagle": "https://i.imgur.com/6JLW5bG.jpg",
+  "w_scrapper": "https://i.imgur.com/aK1xfRK.jpg",
+  "w_monty": "https://i.imgur.com/gbDdN42.jpg",
+  "w_kingfisher_w22": "https://i.imgur.com/FPl9Le8.jpg",
+  "veh_growler": "",
+  "veh_toros": "",
+  "veh_hustler": "",
+  "veh_balero": "",
+  "veh_kamacho": "",
+  "veh_zorrusso": ""
+} /*__DEFAULT_MEDIA_END__*/;
+
+    /* ==========================================================================
+       BANCO DE DADOS COMPLETO (GTA VI — Cap. 2 & Cap. 3 — Sem Spoilers)
        ========================================================================== */
     const TABS = [
       { id: "dashboard", label: "🎯 Painel Tático", short: "🎯 Agora" },
@@ -1233,209 +1359,193 @@
     const MISSIONS_C3 = [
       {
         id: "c3_1", num: 1, pt: "Bem-vindo à Vice City", en: "Welcome to Vice City", track: "main",
-        desc: "Chegada ao novo apartamento em Del Rio Blvd, marcando o início da vida da dupla em Vice City.",
+        desc: "Chegada ao apartamento em Del Rio Blvd, iniciando a nova fase da dupla em Vice City.",
         steps: [
-          { id: "c3_1_s1", text: "Examinar o caderno perto da cama (virar para ler) e o retrato da cachorrinha Muffins no corredor." },
-          { id: "c3_1_s2", text: "Acessar o laptop com a senha Muffins / Rainha / 15 e ler os e-mails para anotar o código 92665." },
-          { id: "c3_1_s3", text: "Ir à garagem atrás do Auntie's Place em La Perle para pegar o Pfister Growler Rosa e liberar a garagem gratuita antes do fim do Cap. 3." }
+          "Examinar caderno perto da cama e retrato da cachorrinha Muffins no corredor",
+          "Acessar laptop com senha Muffins / Rainha / 15 e ler e-mails (código 92665)",
+          "Ir à garagem atrás do Auntie's Place em La Perle para pegar o Pfister Growler Rosa"
         ],
         links: [{ type: "garage", id: "veh_growler", label: "🚗 Pfister Growler Rosa" }]
       },
       {
         id: "c3_2", num: 2, pt: "Escolha do revendedor", en: "Dealer's Choice", track: "tyrone",
-        desc: "Primeiros contatos na cena local de Vice City com Dre'quan e Tyrone."
+        desc: "Primeiro contato operacional com a rede de distribuição de Dre'quan e Tyrone em Vice City."
       },
       {
         id: "c3_3", num: 3, pt: "Conheça os Heders", en: "Meet The Heders", track: "main",
-        desc: "Apresentação a contatos estratégicos em Vice City."
+        desc: "Apresentação a novos contatos locais em Vice City que ampliam o acesso à cena urbana."
       },
       {
         id: "c3_4", num: 4, pt: "Proveniência duvidosa", en: "Dubious Provenance", track: "missable", missable: true,
-        desc: "Negociação da estátua com Benedict Halifax; possui escolhas permanentes e follow-up assíncrono ao longo de vários dias no jogo.",
+        desc: "Negociação envolvendo uma estátua rara e o colecionador Benedict Halifax. Possui escolhas permanentes e etapas assíncronas ao longo de vários dias.",
         steps: [
-          { id: "c3_4_s1", text: "Etapa 1: ACEITE entregar a estátua a Benedict Halifax na 1ª oferta → ganha relógio Crowex Octane \"Bobby Ambrose\"." },
-          { id: "c3_4_s2", text: "Etapa 2 (Aguardar): Continue ligando para Halifax em Notificações Importantes nos dias seguintes até liberar \"Find Halifax\"." },
-          { id: "c3_4_s3", text: "Etapa 3 (Motel): Escolha \"Confiar em Halifax\" (Trust) durante o encontro no motel." },
-          { id: "c3_4_s4", text: "Etapa 4 (Final): POUPE Halifax no desfecho para garantir o Vapid '32 Hustler sem prejudicar o Perfil Criminal." }
+          "Escolha 1: ACEITE entregar a estátua a Benedict Halifax na 1ª oferta (ganha relógio Crowex Octane \"Bobby Ambrose\")",
+          "Follow-up assíncrono: Ligue repetidamente para Halifax (Notificações Importantes) nos dias seguintes até liberar \"Find Halifax\"",
+          "Escolha 2: No motel, escolha \"Confiar em Halifax\" (Trust)",
+          "Escolha 3: POUPE Halifax no final → libera Vapid '32 Hustler e preserva Perfil Criminal"
         ],
         links: [{ type: "garage", id: "veh_hustler", label: "🚗 Vapid '32 Hustler" }, { type: "map", id: "pin_halifax", label: "📍 Local no Mapa" }]
       },
       {
         id: "c3_5", num: 5, pt: "A mãe sabe o que faz", en: "Mami Knows Best", track: "main",
-        desc: "Encontro para um café com a mãe da Lucia em Vice City, conforme combinado após a chegada na cidade. Momento focado em diálogo e ambientação familiar."
+        desc: "Encontro de família em Vice City: a mãe da Lucia quer tomar um café e colocar a conversa em dia. Missão narrativa sem escolhas perdíveis."
       },
       {
         id: "c3_6", num: 6, pt: "Imobiliária South Leonida", en: "South Leonida Real Estate", track: "main",
-        desc: "Aproximação com o mercado imobiliário e novos contatos locais em Vice City."
+        desc: "Contato ligado ao mercado imobiliário de South Leonida que abre oportunidades de propriedades e negócios na região. Sem escolhas perdíveis."
       },
       {
         id: "c3_7", num: 7, pt: "Tyrone", en: "Tyrone", track: "tyrone",
-        desc: "Trabalho inicial diretamente ligado ao Tyrone para consolidar confiança na rede dele."
+        desc: "Avanço direto com Tyrone em La Perle na construção da linha de venda de narcóticos."
       },
       {
         id: "c3_8", num: 8, pt: "Vem cá, gatinho", en: "Here, Kitty Kitty", track: "tyrone", unlock: "Tyrone (Narcóticos)",
-        desc: "Operação da linha Tyrone/Dre'quan que desbloqueia o receptador de maior lucro para narcóticos.",
-        steps: [
-          { id: "c3_8_s1", text: "Concluir a missão para liberar o apartamento do Tyrone em La Perle." },
-          { id: "c3_8_s2", text: "Usar Tyrone para vender narcóticos pelo valor ALTO (pagamento em dinheiro na hora)." }
-        ],
+        desc: "Operação chave da linha do Tyrone que desbloqueia o apartamento dele em La Perle como receptador de valor ALTO para narcóticos (pagamento em dinheiro na hora).",
         links: [{ type: "map", id: "pin_tyrone", label: "📍 Apt. do Tyrone" }]
       },
       {
         id: "c3_9", num: 9, pt: "Laboratórios Kitty Litter", en: "Kitty Litter Labs", track: "tyrone",
-        desc: "Continuação direta dos negócios de produção e distribuição com Tyrone e Dre'quan."
+        desc: "Continuação da operação ligada ao Tyrone e ao Dre'quan em Vice City."
       },
       {
         id: "c3_10", num: 10, pt: "Gire isso", en: "Spin on This", track: "main",
-        desc: "Missão intermediária movimentando os contatos da dupla em Vice City."
+        desc: "Missão intermediária de campanha em Vice City. Sem itens perdíveis."
       },
       {
         id: "c3_11", num: 11, pt: "Serviço de carro", en: "Car Service", track: "randy",
         desc: "Início da cadeia do contato Raul que apresenta o mecânico Randy.",
         steps: [
-          { id: "c3_11_s1", text: "Roubar o veículo do desmanche e entregar ao mecânico Randy." },
-          { id: "c3_11_s2", text: "Após concluir, abrir o celular e ler todas as mensagens/chamadas perdidas para não travar o gatilho da missão #16." }
+          "Roubar o carro no desmanche indicado por Raul e entregar ao mecânico Randy",
+          "Após concluir, abrir o celular e ler todas as mensagens/chamadas perdidas para destravar o gatilho da missão #16"
         ]
       },
       {
         id: "c3_12", num: 12, pt: "Destaque principal", en: "Top Billing", track: "yasmani",
-        desc: "Avanço pela linha do contato Boobie abrindo caminho para o receptador Yasmani."
+        desc: "Avanço na linha do contato Boobie rumo à loja do receptador Yasmani em Little Cuba."
       },
       {
         id: "c3_13", num: 13, pt: "Hora do Boobie", en: "Boobie Time", track: "yasmani", unlock: "Yasmani + Snap Gun",
-        desc: "Desbloqueia a loja do Yasmani em Little Cuba (valor ALTO para joias e notas marcadas).",
+        desc: "Missão chave da trilha do Boobie que libera o receptador Yasmani em Little Cuba (valor ALTO para joias e notas marcadas).",
         steps: [
-          { id: "c3_13_s1", text: "Concluir Hora do Boobie para liberar a loja do Yasmani em Little Cuba." },
-          { id: "c3_13_s2", text: "Fazer 1 trabalho de joalheria para o Yasmani para receber a Snap Gun." },
-          { id: "c3_13_s3", text: "Completar 2 Payday Loan jobs para liberar a coleta de saque direto na garagem." }
+          "Concluir Hora do Boobie para liberar a loja do Yasmani em Little Cuba",
+          "Fazer 1 trabalho de joalheria para Yasmani → desbloqueia a Snap Gun",
+          "Concluir 2 Payday Loan jobs para Yasmani → desbloqueia coleta direto na garagem (garage pickup)"
         ],
         links: [{ type: "map", id: "pin_yasmani", label: "📍 Loja do Yasmani" }]
       },
       {
         id: "c3_14", num: 14, pt: "Primeiras impressões", en: "First Impressions", track: "main",
-        desc: "Desenvolvimento de novas conexões e alianças da campanha em Vice City."
+        desc: "Progressão de campanha apresentando novas figuras influentes da cidade. Sem perdíveis."
       },
       {
         id: "c3_15", num: 15, pt: "Pego no flagra", en: "Caught Slipping", track: "main",
-        desc: "Situação imprevista que exige resposta rápida da dupla em meio aos negócios locais."
+        desc: "Missão de ação e campanha em Vice City. Sem perdíveis."
       },
       {
         id: "c3_16", num: 16, pt: "Trânsito cruzado", en: "Crosstown Traffic", track: "randy",
-        desc: "Continuação essencial da linha Raul/Randy nas ruas de Vice City.",
+        desc: "Etapa decisiva da linha Raul/Randy para liberar o clonador de chaves.",
         steps: [
-          { id: "c3_16_s1", text: "Concluir Trânsito cruzado." },
-          { id: "c3_16_s2", text: "Abrir o celular e ler todas as notificações/chamadas perdidas para destravar a ligação do Randy da missão #18." }
+          "Concluir os objetivos do chamado do Raul em Trânsito cruzado",
+          "Checar todas as notificações e chamadas perdidas no celular para disparar a ligação do Randy (#18)"
         ]
       },
       {
         id: "c3_17", num: 17, pt: "Verificação de crédito", en: "Credit Check", track: "randy", unlock: "Bloqueador de Tinta",
-        desc: "Operação técnica que libera equipamento chave para grandes assaltos bancários.",
-        steps: [
-          { id: "c3_17_s1", text: "Concluir a missão para obter o Bloqueador de Tinta (Ink Blocker)." },
-          { id: "c3_17_s2", text: "Usar o bloqueador na Parada 5 da Rota Noturna (Banco Lombank) para faturar $90k–$100k." }
-        ],
+        desc: "Missão tática que libera o Bloqueador de Tinta (Ink Blocker), essencial para faturar $90k–$100k no Banco Lombank na Rota Noturna.",
         links: [{ type: "map", id: "pin_stop5", label: "📍 Banco Lombank" }]
       },
       {
         id: "c3_18", num: 18, pt: "Roube um Zorruss para o Randy", en: "Steal Zorruss For Randy", track: "randy", unlock: "Key Cloner",
-        desc: "Infiltração na garagem fechada do Hathaway Apartments em Ocean Beach.",
+        desc: "Missão do mecânico Randy em Ocean Beach que libera permanentemente o Clonador de Chaves.",
         steps: [
-          { id: "c3_18_s1", text: "Aproximar-se do Granforma Zorrusso vermelho na garagem do Hathaway Apartments." },
-          { id: "c3_18_s2", text: "Abrir o celular quando Randy enviar o app e instalar o Key Cloner permanentemente." },
-          { id: "c3_18_s3", text: "Aproveitar o Key Cloner para pegar o Pegassi Toros (SUV de 6 bolsas) e esportivos raros." }
+          "Ir até a garagem fechada do Hathaway Apartments (Ocean Beach) atrás do Granforma Zorrusso vermelho",
+          "Ao se aproximar do carro, abrir o celular e instalar o app Key Cloner enviado por Randy",
+          "Entregar o veículo → Key Cloner fica liberado para 90% dos esportivos e para pegar o Pegassi Toros"
         ],
-        links: [{ type: "garage", id: "veh_toros", label: "🚗 Pegassi Toros" }, { type: "garage", id: "veh_zorrusso", label: "🚗 Granforma Zorrusso" }, { type: "map", id: "pin_zorrusso", label: "📍 Hathaway Apts" }]
+        links: [
+          { type: "garage", id: "veh_toros", label: "🚗 Pegassi Toros" },
+          { type: "garage", id: "veh_zorrusso", label: "🚗 Granforma Zorrusso" },
+          { type: "map", id: "pin_zorrusso", label: "📍 Hathaway Apts" }
+        ]
       },
       {
         id: "c3_19", num: 19, pt: "Banco Nacional Sinfrontera", en: "Sinfrontera National Bank", track: "main",
-        desc: "Operação bancária de grande escala na campanha."
+        desc: "Operação de grande porte envolvendo o Banco Nacional Sinfrontera. Sem itens perdíveis."
       },
       {
         id: "c3_20", num: 20, pt: "Especialista em segurança", en: "Security Expert", track: "main",
-        desc: "Levantamento técnico e reconhecimento preparando o terreno para o arco final do capítulo."
+        desc: "Preparação técnica voltada a sistemas de segurança para a reta final do capítulo."
       },
       {
         id: "c3_21", num: 21, pt: "Parceiros até o fim", en: "Ride or Die", track: "main",
-        desc: "Missão focada na atuação coordenada entre Jason e Lucia."
+        desc: "Missão cooperativa centralizada na dupla Jason e Lucia. Sem perdíveis."
       },
       {
         id: "c3_22", num: 22, pt: "Propriedade da empresa", en: "Company Property", track: "main", heistBonus: true,
-        desc: "Preparação ligada ao golpe final do capítulo.",
+        desc: "Preparação direta para o golpe final do capítulo.",
         steps: [
-          { id: "c3_22_s1", text: "Concluir o objetivo mantendo os 3 explosivos intactos para garantir o bônus máximo (~$150k) no Golpe do Cartel." }
+          "Concluir a operação mantendo os 3 explosivos intactos para garantir o pagamento máximo (~$150k) no Golpe do Cartel"
         ]
       },
       {
         id: "c3_23", num: 23, pt: "O Elo Perdido", en: "The Missing Link", track: "missable", missable: true, heistBonus: true,
-        desc: "Missão crítica com arma dourada perdível e decisão ligada ao lucro do golpe.",
+        desc: "Missão crítica com arma banhada a ouro perdível e impacto no pagamento do Golpe.",
         steps: [
-          { id: "c3_23_s1", text: "Pegar a pistola dourada Monty's 1922 no chão da sala de fotos ANTES de encerrar a área." },
-          { id: "c3_23_s2", text: "NÃO executar Monty cedo para preservar o pagamento máximo do Golpe do Cartel." }
+          "Pegar a pistola dourada Monty's 1922 no chão da sala de fotos ANTES de encerrar/sair da área",
+          "NÃO executar Monty cedo para manter o pagamento máximo do Golpe do Cartel"
         ],
         links: [{ type: "arsenal", id: "w_monty", label: "🔫 Monty's 1922" }]
       },
       {
         id: "c3_24", num: 24, pt: "Palavra de Segurança", en: "Safe Word", track: "missable", missable: true, heistBonus: true,
-        desc: "Missão crítica com arma lendária perdível no cofre de treinamento.",
+        desc: "Treinamento tático com arma lendária perdível no cofre e prática do golpe.",
         steps: [
-          { id: "c3_24_s1", text: "Fazer save manual ANTES de iniciar a missão." },
-          { id: "c3_24_s2", text: "Abrir o cofre de treinamento e coletar a Gil's Kalinga .50 antes de sair." },
-          { id: "c3_24_s3", text: "Praticar o minigame do cofre para maximizar o lucro no Golpe do Cartel." }
+          "Fazer um save manual antes de iniciar a missão",
+          "Abrir o cofre de treinamento e coletar a pistola lendária Gil's Kalinga .50 antes de sair da área",
+          "Praticar o minigame do cofre para maximizar o lucro no Golpe do Cartel"
         ],
         links: [{ type: "arsenal", id: "w_gils_kalinga", label: "🔫 Gil's Kalinga .50" }]
       },
       {
         id: "c3_25", num: 25, pt: "Piolhos", en: "Cooties", track: "main",
-        desc: "Avanço da reta final do Capítulo 3."
+        desc: "Reta final do Capítulo 3. Sem itens perdíveis."
       },
       {
         id: "c3_26", num: 26, pt: "Emparedado", en: "Bricked Up", track: "main",
-        desc: "Penúltima etapa de preparação antes do fechamento em Vice City."
+        desc: "Penúltimo arco preparatório antes do encerramento do Capítulo 3. Sem perdíveis."
       },
       {
         id: "c3_27", num: 27, pt: "Taxas ocultas", en: "Hidden Charges", track: "main", heistBonus: true,
-        desc: "Sabotagem preparatória para o golpe final.",
+        desc: "Sabotagem estratégica ligada ao lucro final do golpe.",
         steps: [
-          { id: "c3_27_s1", text: "Explodir todas as 3 torres durante a missão para assegurar o pagamento máximo (~$150k) no Golpe do Cartel." }
+          "Explodir todas as 3 torres durante a missão para garantir o teto de ~$150.000 no Golpe do Cartel"
         ]
       },
       {
         id: "c3_28", num: 28, pt: "O Golpe do Cartel", en: "The Cartel Heist", track: "main", missable: true,
-        desc: "Encerramento do Capítulo 3.",
+        desc: "Encerramento do Capítulo 3. Ponto de não-retorno para o apartamento de Del Rio Blvd e eventos com ampulheta.",
         steps: [
-          { id: "c3_28_s1", text: "Fazer save manual ANTES de iniciar (ponto de virada do capítulo)." },
-          { id: "c3_28_s2", text: "Confirmar perdíveis garantidos (Apt. 92665, Halifax/Hustler, Yago/Balero, Academia Lucia, Monty's 1922, Gil's Kalinga .50)." },
-          { id: "c3_28_s3", text: "Executar o golpe com os bônus das missões #22, #23, #24 e #27 para alcançar ~$150.000." }
+          "Fazer um save manual dedicado ANTES de iniciar",
+          "Conferir Radar de Perdíveis: Apt. 92665, Halifax/Hustler, Yago/Balero, Academia Lucia, Monty's 1922 (#23) e Gil's Kalinga .50 (#24)",
+          "Executar o golpe (com todos os bônus #22, #23, #24 e #27 rende ~$150.000)"
         ]
       }
     ];
 
     const MISSIONS_C2 = [
-      { id: "c2_1", num: 1, pt: "O que tem na bolsa?", en: "What's in the Bag?", track: "main", desc: "Chegada de Jason e Lucia a Port Gellhorn, dando início ao Capítulo 2." },
-      { id: "c2_2", num: 2, pt: "Caça-ambulância / Despesas noturnas", en: "Ambulance Chaser / Overnight Charges", track: "main", desc: "Primeiros serviços para levantar dinheiro rápido em Port Gellhorn." },
-      { id: "c2_3", num: 3, pt: "Recém-chegados", en: "Just Moved In", track: "main", desc: "Instalação da dupla no Starlet Motel em Port Gellhorn." },
-      { id: "c2_4", num: 4, pt: "Viagem das garotas", en: "Girls' Trip", track: "main", desc: "Saída de Lucia pela região abrindo novas conexões locais." },
-      {
-        id: "c2_5", num: 5, pt: "Moses", en: "Moses", track: "randy",
-        desc: "Encontro com Moses em Port Gellhorn.",
-        steps: [{ id: "c2_5_s1", text: "Libera o registro gratuito de um carro e a lista de veículos especiais do Moses." }]
-      },
-      { id: "c2_6", num: 6, pt: "Motorista da rodada", en: "Daily Driver", track: "main", desc: "Serviço de direção na campanha do Capítulo 2." },
-      {
-        id: "c2_7", num: 7, pt: "É Dunk que se recebe", en: "Slam Dunk", track: "tyrone",
-        desc: "Apresentação ao trailer do receptador Dunk em Port Gellhorn.",
-        steps: [{ id: "c2_7_s1", text: "Libera Dunk como comprador inicial de narcóticos, relógios e cédulas marcadas no Cap. 2." }]
-      },
-      { id: "c2_8", num: 8, pt: "Café da manhã pra viagem", en: "Breakfast Run", track: "main", desc: "Operação rápida matinal em Port Gellhorn." },
-      { id: "c2_9", num: 9, pt: "Pausa pro café", en: "Coffee Break", track: "main", desc: "Continuação da trilha principal em Port Gellhorn." },
-      { id: "c2_10", num: 10, pt: "Delírios no Delights", en: "Afternoon Delight", track: "main", desc: "Incursão em estabelecimento comercial da região." },
-      { id: "c2_11", num: 11, pt: "Caipiras radicais", en: "Thrillbillies", track: "main", desc: "Ação fora da estrada nos arredores rurais de Leonida." },
-      { id: "c2_12", num: 12, pt: "Torcer, quebrar e pegar", en: "Twist Wrist, Smash, Grab", track: "main", desc: "Assalto ágil preparando a meta financeira final do Capítulo 2." },
-      {
-        id: "c2_13", num: 13, pt: "Pagando a conta (Vice City)", en: "Checking Out", track: "missable",
-        desc: "Encerra o Capítulo 2 após transferir $15.000 no aplicativo BuckMe e leva a dupla para Vice City.",
-        steps: [{ id: "c2_13_s1", text: "Fecha o Starlet Motel permanentemente. Dinheiro da conta (até $100k) e carros registrados seguem com você para o Cap. 3." }]
-      }
+      { id: "c2_1", num: 1, pt: "O que tem na bolsa?", en: "What's in the Bag?", track: "main", desc: "Início do Capítulo 2 em Port Gellhorn." },
+      { id: "c2_2", num: 2, pt: "Caça-ambulância / Despesas noturnas", en: "Ambulance Chaser / Overnight Charges", track: "main", desc: "Primeiros trabalhos para levantar caixa em Port Gellhorn." },
+      { id: "c2_3", num: 3, pt: "Recém-chegados", en: "Just Moved In", track: "main", desc: "Estabelecimento da base temporária no Starlet Motel." },
+      { id: "c2_4", num: 4, pt: "Viagem das garotas", en: "Girls' Trip", track: "main", desc: "Missão narrativa em Port Gellhorn expandindo contatos." },
+      { id: "c2_5", num: 5, pt: "Moses", en: "Moses", track: "randy", unlock: "Registro Grátis", desc: "Libera o registro gratuito de um carro e a lista de carros especiais do Moses." },
+      { id: "c2_6", num: 6, pt: "Motorista da rodada", en: "Daily Driver", track: "main", desc: "Serviço de direção em Port Gellhorn." },
+      { id: "c2_7", num: 7, pt: "É Dunk que se recebe", en: "Slam Dunk", track: "tyrone", unlock: "Receptador Dunk", desc: "Libera o trailer do receptador inicial Dunk em Port Gellhorn." },
+      { id: "c2_8", num: 8, pt: "Café da manhã pra viagem", en: "Breakfast Run", track: "main", desc: "Operação rápida matinal na região." },
+      { id: "c2_9", num: 9, pt: "Pausa pro café", en: "Coffee Break", track: "main", desc: "Continuação da campanha principal do Cap. 2." },
+      { id: "c2_10", num: 10, pt: "Delírios no Delights", en: "Afternoon Delight", track: "main", desc: "Incursão comercial em Port Gellhorn." },
+      { id: "c2_11", num: 11, pt: "Caipiras radicais", en: "Thrillbillies", track: "main", desc: "Ação fora de estrada nos arredores de Leonida." },
+      { id: "c2_12", num: 12, pt: "Torcer, quebrar e pegar", en: "Twist Wrist, Smash, Grab", track: "main", desc: "Assalto ágil preparando a saída de Port Gellhorn." },
+      { id: "c2_13", num: 13, pt: "Pagando a conta (Vice City)", en: "Checking Out", track: "missable", desc: "Encerra o Cap. 2 após transferir $15.000 no BuckMe. Dinheiro na conta (até $100k) e carros seguem com você para Vice City." }
     ];
 
     const SIDE_QUESTS_C3 = [
@@ -1634,10 +1744,11 @@
     ];
 
     /* ==========================================================================
-       GERENCIAMENTO DE ESTADO (Com migração defensiva para saves antigos V1)
+       GERENCIAMENTO DE ESTADO (Com migração defensiva de saves anteriores)
        ========================================================================== */
     const STORAGE_KEY = "gtavi_tactical_guide_v1";
     let memoryFallback = null;
+    let resetArmed = false;
 
     function getDefaultState() {
       return {
@@ -1649,13 +1760,13 @@
         loadoutMode: "now",
         selectedPinId: "pin_halifax",
         mapLayers: { weapons: true, vehicles: true, fences: true, heist: true, missable: true },
-        currentMissions: ["c3_4"],
-        nextMissions: ["c3_5"],
-        completedSteps: ["c3_4_s1"],
         completedMissions: [
           "c2_1", "c2_2", "c2_3", "c2_4", "c2_5", "c2_6", "c2_7", "c2_8", "c2_9", "c2_10", "c2_11", "c2_12", "c2_13",
           "c3_1", "c3_2", "c3_3", "c3_4", "c3_7", "c3_8", "c3_9"
         ],
+        activeMissions: ["c3_4"],
+        nextMissions: ["c3_5"],
+        completedMissionSteps: { "c3_4": [0] },
         completedSideQuests: [],
         completedMissables: ["miss_apt_92665"],
         collectedWeapons: [],
@@ -1667,12 +1778,31 @@
 
     function sanitizeState(rawObj) {
       const def = getDefaultState();
-      const merged = Object.assign({}, def, rawObj || {});
+      const src = rawObj && typeof rawObj === "object" ? rawObj : {};
+      const merged = Object.assign({}, def, src);
+
+      /* Migração transparente de nomes antigos (currentMissions / completedSteps) */
+      if (!Array.isArray(src.activeMissions) && Array.isArray(src.currentMissions)) {
+        merged.activeMissions = src.currentMissions.slice();
+      }
+      if ((!src.completedMissionSteps || typeof src.completedMissionSteps !== "object") && Array.isArray(src.completedSteps)) {
+        const migrated = {};
+        src.completedSteps.forEach(function(stepKey) {
+          const match = String(stepKey).match(/^([a-z0-9_]+)_s(\d+)$/i);
+          if (match) {
+            const mId = match[1];
+            const idx = parseInt(match[2], 10) - 1;
+            if (!migrated[mId]) migrated[mId] = [];
+            if (idx >= 0 && migrated[mId].indexOf(idx) === -1) migrated[mId].push(idx);
+          }
+        });
+        merged.completedMissionSteps = migrated;
+      }
+
       const arrayKeys = [
-        "currentMissions",
-        "nextMissions",
-        "completedSteps",
         "completedMissions",
+        "activeMissions",
+        "nextMissions",
         "completedSideQuests",
         "completedMissables",
         "collectedWeapons",
@@ -1680,13 +1810,19 @@
         "heistStopsDone"
       ];
       arrayKeys.forEach(function(key) {
-        if (!Array.isArray(merged[key])) {
-          merged[key] = def[key].slice();
-        }
+        if (!Array.isArray(merged[key])) merged[key] = def[key].slice();
       });
+
+      if (!merged.completedMissionSteps || typeof merged.completedMissionSteps !== "object" || Array.isArray(merged.completedMissionSteps)) {
+        merged.completedMissionSteps = Object.assign({}, def.completedMissionSteps);
+      }
+
       if (!merged.mapLayers || typeof merged.mapLayers !== "object") {
         merged.mapLayers = Object.assign({}, def.mapLayers);
       }
+
+      delete merged.currentMissions;
+      delete merged.completedSteps;
       return merged;
     }
 
@@ -1717,24 +1853,15 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(function() {
         el.classList.remove("show");
-      }, 2600);
-    }
-
-    function searchGoogleImage(type, id) {
-      const list = type === "weapon" ? WEAPONS : VEHICLES;
-      const item = list.find(function(x) { return x.id === id; });
-      if (!item) return;
-      const cleanName = item.name.split("(")[0].split("/")[0].trim();
-      const url = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent("GTA 6 " + cleanName);
-      window.open(url, "_blank", "noopener,noreferrer");
+      }, 2800);
     }
 
     /* ==========================================================================
-       GERENCIADOR DE FOTOS REAIS (IndexedDB Offline + Fallback Seguro)
+       SISTEMA DE MÍDIA EM 3 CAMADAS (IndexedDB + DEFAULT_MEDIA_URLS + SVG)
        ========================================================================== */
-    const MEDIA_DB_NAME = "gtavi_media_db_v1";
-    const MEDIA_STORE_NAME = "photos";
-    let mediaCache = {};
+    const MEDIA_DB_NAME = "gtavi_tactical_media_v1";
+    const MEDIA_STORE_NAME = "media";
+    let mediaCache = {}; /* { [id]: { src, fit, kind } } */
     let activeMediaTarget = null;
 
     function openMediaDB() {
@@ -1759,62 +1886,199 @@
       });
     }
 
-    function loadAllSavedPhotos() {
-      openMediaDB().then(function(db) {
-        const tx = db.transaction(MEDIA_STORE_NAME, "readonly");
-        const store = tx.objectStore(MEDIA_STORE_NAME);
-        const req = store.openCursor();
-        let count = 0;
-        req.onsuccess = function(e) {
-          const cursor = e.target.result;
-          if (cursor) {
-            mediaCache[cursor.key] = cursor.value;
-            count++;
-            cursor.continue();
-          } else if (count > 0) {
-            renderArsenal();
-            renderGarage();
+    function loadMediaCacheFromDB() {
+      return openMediaDB().then(function(db) {
+        return new Promise(function(resolve) {
+          try {
+            const tx = db.transaction(MEDIA_STORE_NAME, "readonly");
+            const store = tx.objectStore(MEDIA_STORE_NAME);
+            const req = store.openCursor();
+            req.onsuccess = function(e) {
+              const cursor = e.target.result;
+              if (cursor) {
+                const val = cursor.value;
+                if (typeof val === "string") {
+                  mediaCache[cursor.key] = {
+                    src: val,
+                    fit: "contain",
+                    kind: val.indexOf("data:") === 0 ? "upload" : "url"
+                  };
+                } else if (val && typeof val === "object" && val.src) {
+                  mediaCache[cursor.key] = {
+                    src: val.src,
+                    fit: val.fit === "cover" ? "cover" : "contain",
+                    kind: val.kind === "upload" ? "upload" : "url"
+                  };
+                }
+                cursor.continue();
+              } else {
+                resolve();
+              }
+            };
+            req.onerror = function() { resolve(); };
+          } catch (err) {
+            resolve();
           }
-        };
+        });
       }).catch(function() {
-        /* Silencioso se IndexedDB estiver bloqueado no ambiente */
+        /* Fallback silencioso em memória se IndexedDB estiver restrito */
       });
     }
 
-    function savePhotoToDB(id, src) {
-      mediaCache[id] = src;
-      openMediaDB().then(function(db) {
-        const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
-        tx.objectStore(MEDIA_STORE_NAME).put(src, id);
+    function saveMediaEntry(id, entry) {
+      mediaCache[id] = {
+        src: entry.src,
+        fit: entry.fit === "cover" ? "cover" : "contain",
+        kind: entry.kind === "upload" ? "upload" : "url"
+      };
+      return openMediaDB().then(function(db) {
+        return new Promise(function(resolve) {
+          try {
+            const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+            tx.objectStore(MEDIA_STORE_NAME).put(mediaCache[id], id);
+            tx.oncomplete = function() { resolve(); };
+            tx.onerror = function() { resolve(); };
+          } catch (err) {
+            resolve();
+          }
+        });
       }).catch(function() {});
     }
 
-    function deletePhotoFromDB(id) {
+    function deleteMediaEntry(id) {
       delete mediaCache[id];
-      openMediaDB().then(function(db) {
-        const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
-        tx.objectStore(MEDIA_STORE_NAME).delete(id);
+      return openMediaDB().then(function(db) {
+        return new Promise(function(resolve) {
+          try {
+            const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+            tx.objectStore(MEDIA_STORE_NAME).delete(id);
+            tx.oncomplete = function() { resolve(); };
+            tx.onerror = function() { resolve(); };
+          } catch (err) {
+            resolve();
+          }
+        });
       }).catch(function() {});
+    }
+
+    function getResolvedMedia(id) {
+      /* Prioridade 1: Override local em IndexedDB / memória */
+      if (mediaCache[id] && mediaCache[id].src) {
+        const entry = mediaCache[id];
+        return {
+          src: entry.src,
+          fit: entry.fit === "cover" ? "cover" : "contain",
+          kind: entry.kind === "upload" ? "upload" : "url",
+          sourceLabel: entry.kind === "upload" ? "Upload Local (Offline)" : "Link Local (Imgur/URL)",
+          sourceBadgeClass: entry.kind === "upload" ? "t-randy" : "t-yasmani",
+          isLocal: true
+        };
+      }
+      /* Prioridade 2: Apontamento fixo no index.html (DEFAULT_MEDIA_URLS) */
+      const defUrl = DEFAULT_MEDIA_URLS && typeof DEFAULT_MEDIA_URLS[id] === "string" ? DEFAULT_MEDIA_URLS[id].trim() : "";
+      if (defUrl) {
+        return {
+          src: defUrl,
+          fit: "contain",
+          kind: defUrl.indexOf("data:") === 0 ? "upload" : "url",
+          sourceLabel: "Fixo no index.html",
+          sourceBadgeClass: "t-main",
+          isLocal: false
+        };
+      }
+      /* Prioridade 3: Sem imagem (usa SVG inline) */
+      return null;
+    }
+
+    function normalizeImageUrl(input) {
+      const raw = String(input || "").trim();
+      if (!raw) {
+        return { ok: false, error: "Cole um link de imagem ou código embed do Imgur." };
+      }
+      if (raw.indexOf("data:image/") === 0) {
+        return { ok: true, url: raw, normalized: false };
+      }
+
+      /* Detecção de trecho HTML / embed do Imgur ou tag <img> */
+      if (raw.indexOf("<") !== -1 && raw.indexOf(">") !== -1) {
+        const imgSrcMatch = raw.match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (imgSrcMatch && imgSrcMatch[1]) {
+          return normalizeImageUrl(imgSrcMatch[1]);
+        }
+        const dataIdMatch = raw.match(/data-id=["']([^"']+)["']/i);
+        if (dataIdMatch && dataIdMatch[1]) {
+          const idVal = dataIdMatch[1].trim();
+          if (/^(a|gallery)\//i.test(idVal)) {
+            return {
+              ok: false,
+              isAlbum: true,
+              error: "Link de álbum do Imgur detectado. Clique com o botão direito na imagem no Imgur e copie o 'Endereço da imagem' (i.imgur.com/...jpg)."
+            };
+          }
+          return { ok: true, url: "https://i.imgur.com/" + idVal + ".jpg", normalized: true };
+        }
+        const hrefMatch = raw.match(/href=["']([^"']+)["']/i);
+        if (hrefMatch && hrefMatch[1]) {
+          return normalizeImageUrl(hrefMatch[1]);
+        }
+      }
+
+      /* Detecção de álbum ou galeria do Imgur */
+      if (/imgur\.com\/(?:a|gallery)\//i.test(raw)) {
+        return {
+          ok: false,
+          isAlbum: true,
+          error: "Link de álbum do Imgur detectado. Clique com o botão direito na imagem no Imgur e copie o 'Endereço da imagem' (i.imgur.com/...jpg)."
+        };
+      }
+
+      /* Conversão automática de página única do Imgur (https://imgur.com/abc1234) */
+      const singleImgurMatch = raw.match(/^https?:\/\/(?:www\.|m\.)?imgur\.com\/([a-zA-Z0-9]+)(?:[?#].*)?$/i);
+      if (singleImgurMatch && singleImgurMatch[1]) {
+        return { ok: true, url: "https://i.imgur.com/" + singleImgurMatch[1] + ".jpg", normalized: true };
+      }
+
+      /* Link direto i.imgur.com sem extensão */
+      const directImgurNoExt = raw.match(/^https?:\/\/i\.imgur\.com\/([a-zA-Z0-9]+)$/i);
+      if (directImgurNoExt && directImgurNoExt[1]) {
+        return { ok: true, url: "https://i.imgur.com/" + directImgurNoExt[1] + ".jpg", normalized: true };
+      }
+
+      /* Link direto padrão HTTP/HTTPS */
+      if (/^https?:\/\/\S+/i.test(raw)) {
+        return { ok: true, url: raw, normalized: false };
+      }
+
+      return { ok: false, error: "Formato inválido. Cole um link começando com https:// (ex.: https://i.imgur.com/foto.jpg) ou embed do Imgur." };
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function renderMediaBox(type, item) {
-      const savedSrc = mediaCache[item.id];
+      const resolved = getResolvedMedia(item.id);
       const fallbackSvg = type === "weapon"
         ? getWeaponSVG(item.type, item.finish)
         : getVehicleSVG(item.category, item.color);
 
-      if (savedSrc) {
+      if (resolved && resolved.src) {
+        const coverClass = resolved.fit === "cover" ? " fit-cover" : "";
         return `
-          <div class="weapon-svg-box" onclick="openMediaModal('${type}','${item.id}')" title="Clique para alterar a foto real">
-            <img src="${savedSrc}" alt="${item.name}" class="media-real-img" referrerpolicy="no-referrer" onerror="handleMediaImgError(this,'${type}','${item.id}')">
+          <div class="weapon-svg-box${coverClass}" onclick="openMediaModal('${type}','${item.id}')" title="Clique para alterar foto / link">
+            <img src="${escapeAttr(resolved.src)}" alt="${escapeAttr(item.name)}" class="media-real-img" referrerpolicy="no-referrer" onerror="handleMediaImgError(this,'${type}','${item.id}')">
             <span class="media-edit-pill">✏️ Foto</span>
           </div>
         `;
       }
       return `
-        <div class="weapon-svg-box" onclick="openMediaModal('${type}','${item.id}')" title="Clique para adicionar a foto real">
+        <div class="weapon-svg-box" onclick="openMediaModal('${type}','${item.id}')" title="Clique para adicionar foto real ou link do Imgur">
           ${fallbackSvg}
-          <span class="media-edit-pill">📷 + Foto real</span>
+          <span class="media-edit-pill">📷 + Foto Real</span>
         </div>
       `;
     }
@@ -1826,8 +2090,18 @@
       const fallbackSvg = type === "weapon"
         ? getWeaponSVG(item.type, item.finish)
         : getVehicleSVG(item.category, item.color);
-      imgEl.parentElement.innerHTML = fallbackSvg + '<span class="media-edit-pill">📷 + Foto real</span>';
-      showToast("Link de imagem bloqueado pelo site. Tente salvar a foto no iPad e subir pela galeria.");
+      imgEl.parentElement.classList.remove("fit-cover");
+      imgEl.parentElement.innerHTML = fallbackSvg + '<span class="media-edit-pill">📷 + Foto Real</span>';
+      showToast("Imagem externa indisponível. Use um link direto (i.imgur.com) ou upload local.");
+    }
+
+    function searchGoogleImage(type, id) {
+      const list = type === "weapon" ? WEAPONS : VEHICLES;
+      const item = list.find(function(x) { return x.id === id; });
+      if (!item) return;
+      const cleanName = item.name.split("(")[0].split("/")[0].trim();
+      const url = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent("GTA 6 " + cleanName);
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function openMediaModal(type, id) {
@@ -1837,32 +2111,58 @@
       activeMediaTarget = { type: type, id: id, item: item };
 
       const titleEl = document.getElementById("mediaModalTitle");
-      const subEl = document.getElementById("mediaModalSub");
       const urlInput = document.getElementById("mediaUrlInput");
       const fileInput = document.getElementById("mediaFileInput");
-      if (titleEl) titleEl.textContent = item.name;
-      if (subEl) subEl.textContent = "Adicione a foto real para substituir o ícone padrão neste card (salva offline no iPad).";
-      if (urlInput) {
-        const cur = mediaCache[id] || "";
-        urlInput.value = cur.indexOf("http") === 0 ? cur : "";
-      }
-      if (fileInput) fileInput.value = "";
+      const alertBox = document.getElementById("mediaAlertBox");
 
-      updateMediaModalPreview();
+      if (titleEl) titleEl.textContent = item.name;
+      if (fileInput) fileInput.value = "";
+      if (alertBox) {
+        alertBox.textContent = "";
+        alertBox.classList.remove("show");
+      }
+
+      const resolved = getResolvedMedia(id);
+      if (urlInput) {
+        urlInput.value = (resolved && resolved.src && resolved.src.indexOf("http") === 0) ? resolved.src : "";
+      }
+
+      updateMediaModalUI();
       const modal = document.getElementById("mediaModal");
       if (modal) modal.classList.add("open");
     }
 
-    function updateMediaModalPreview() {
+    function updateMediaModalUI() {
+      if (!activeMediaTarget) return;
       const box = document.getElementById("mediaPreviewBox");
-      if (!box || !activeMediaTarget) return;
-      const savedSrc = mediaCache[activeMediaTarget.id];
-      if (savedSrc) {
-        box.innerHTML = `<img src="${savedSrc}" alt="${activeMediaTarget.item.name}" class="media-real-img" referrerpolicy="no-referrer">`;
-      } else {
-        box.innerHTML = activeMediaTarget.type === "weapon"
-          ? getWeaponSVG(activeMediaTarget.item.type, activeMediaTarget.item.finish)
-          : getVehicleSVG(activeMediaTarget.item.category, activeMediaTarget.item.color);
+      const badge = document.getElementById("mediaSourceBadge");
+      const fitBtn = document.getElementById("mediaFitBtn");
+      const resolved = getResolvedMedia(activeMediaTarget.id);
+
+      if (badge) {
+        if (resolved) {
+          badge.textContent = resolved.sourceLabel;
+          badge.className = "badge " + resolved.sourceBadgeClass;
+        } else {
+          badge.textContent = "Ícone Padrão";
+          badge.className = "badge t-freeroam";
+        }
+      }
+
+      if (fitBtn) {
+        const fitLabel = resolved && resolved.fit === "cover" ? "Preencher" : "Conter";
+        fitBtn.textContent = "Ajustar: " + fitLabel;
+      }
+
+      if (box) {
+        box.classList.toggle("fit-cover", Boolean(resolved && resolved.fit === "cover"));
+        if (resolved && resolved.src) {
+          box.innerHTML = `<img src="${escapeAttr(resolved.src)}" alt="${escapeAttr(activeMediaTarget.item.name)}" class="media-real-img" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='<div style=\\'font-size:12.5px;color:var(--c-missable);text-align:center;padding:12px;\\'>Não foi possível carregar este link. Verifique se é um link direto de imagem (i.imgur.com/...jpg).</div>'">`;
+        } else {
+          box.innerHTML = activeMediaTarget.type === "weapon"
+            ? getWeaponSVG(activeMediaTarget.item.type, activeMediaTarget.item.finish)
+            : getVehicleSVG(activeMediaTarget.item.category, activeMediaTarget.item.color);
+        }
       }
     }
 
@@ -1875,77 +2175,118 @@
     function openMediaSearch(provider) {
       if (!activeMediaTarget) return;
       const cleanName = activeMediaTarget.item.name.split("(")[0].split("/")[0].trim();
-      const q = provider === "gtabase"
-        ? "site:gtabase.com GTA 6 " + cleanName
-        : "GTA 6 " + cleanName;
       const url = provider === "gtabase"
-        ? "https://www.google.com/search?q=" + encodeURIComponent(q)
-        : "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+        ? "https://www.google.com/search?q=" + encodeURIComponent("site:gtabase.com GTA 6 " + cleanName)
+        : "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent("GTA 6 " + cleanName);
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    function applyMediaUrl() {
+    function saveMediaUrl() {
       if (!activeMediaTarget) return;
       const urlInput = document.getElementById("mediaUrlInput");
-      const val = urlInput ? urlInput.value.trim() : "";
-      if (!val || (val.indexOf("http://") !== 0 && val.indexOf("https://") !== 0)) {
-        showToast("Cole um link válido começando com https://");
+      const alertBox = document.getElementById("mediaAlertBox");
+      const res = normalizeImageUrl(urlInput ? urlInput.value : "");
+
+      if (!res.ok) {
+        if (alertBox) {
+          alertBox.textContent = res.error;
+          alertBox.classList.add("show");
+        }
+        showToast(res.isAlbum ? "Use o link direto da imagem (i.imgur.com/...jpg)." : res.error);
         return;
       }
-      savePhotoToDB(activeMediaTarget.id, val);
-      updateMediaModalPreview();
-      renderArsenal();
-      renderGarage();
-      showToast("Foto real aplicada ao card!");
+
+      if (alertBox) {
+        alertBox.textContent = "";
+        alertBox.classList.remove("show");
+      }
+
+      const prev = getResolvedMedia(activeMediaTarget.id);
+      const fit = prev ? prev.fit : "contain";
+      const kind = res.url.indexOf("data:") === 0 ? "upload" : "url";
+      if (urlInput && kind === "url") urlInput.value = res.url;
+
+      saveMediaEntry(activeMediaTarget.id, { src: res.url, fit: fit, kind: kind }).then(function() {
+        updateMediaModalUI();
+        renderArsenal();
+        renderGarage();
+        showToast(res.normalized ? "Link do Imgur convertido e salvo!" : "Link de imagem salvo!");
+      });
     }
 
-    function handleMediaFileUpload(evt) {
+    function handleMediaUpload(evt) {
       if (!activeMediaTarget) return;
-      const file = evt.target && evt.target.files ? evt.target.files[0] : null;
+      const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
       if (!file) return;
+      const targetId = activeMediaTarget.id;
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          /* Redimensiona para no máximo 720px para manter o app leve e instantâneo no iPad */
-          const maxDim = 720;
+          const maxWidth = 640;
           let w = img.width;
           let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
           }
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          const compressed = canvas.toDataURL("image/jpeg", 0.84);
-          savePhotoToDB(activeMediaTarget.id, compressed);
-          updateMediaModalPreview();
-          renderArsenal();
-          renderGarage();
-          showToast("Foto real salva offline no iPad!");
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.80);
+          const prev = getResolvedMedia(targetId);
+          const fit = prev ? prev.fit : "contain";
+
+          saveMediaEntry(targetId, { src: dataUrl, fit: fit, kind: "upload" }).then(function() {
+            const alertBox = document.getElementById("mediaAlertBox");
+            if (alertBox) alertBox.classList.remove("show");
+            updateMediaModalUI();
+            renderArsenal();
+            renderGarage();
+            showToast("Foto salva offline no dispositivo!");
+          });
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function removeCurrentMedia() {
+    function toggleMediaFit() {
       if (!activeMediaTarget) return;
-      deletePhotoFromDB(activeMediaTarget.id);
-      const urlInput = document.getElementById("mediaUrlInput");
-      if (urlInput) urlInput.value = "";
-      updateMediaModalPreview();
-      renderArsenal();
-      renderGarage();
-      showToast("Ícone padrão restaurado.");
+      const resolved = getResolvedMedia(activeMediaTarget.id);
+      if (!resolved || !resolved.src) {
+        showToast("Adicione uma foto ou link primeiro.");
+        return;
+      }
+      const nextFit = resolved.fit === "cover" ? "contain" : "cover";
+      saveMediaEntry(activeMediaTarget.id, {
+        src: resolved.src,
+        fit: nextFit,
+        kind: resolved.kind
+      }).then(function() {
+        updateMediaModalUI();
+        renderArsenal();
+        renderGarage();
+        showToast("Ajuste alterado para: " + (nextFit === "cover" ? "Preencher" : "Conter"));
+      });
+    }
+
+    function removeLocalMedia() {
+      if (!activeMediaTarget) return;
+      const id = activeMediaTarget.id;
+      deleteMediaEntry(id).then(function() {
+        const urlInput = document.getElementById("mediaUrlInput");
+        const resolvedAfter = getResolvedMedia(id);
+        if (urlInput) {
+          urlInput.value = (resolvedAfter && resolvedAfter.src && resolvedAfter.src.indexOf("http") === 0) ? resolvedAfter.src : "";
+        }
+        updateMediaModalUI();
+        renderArsenal();
+        renderGarage();
+        showToast(resolvedAfter ? "Override local removido (usando link fixo do index.html)." : "Override local removido (ícone padrão restaurado).");
+      });
     }
 
     /* ==========================================================================
@@ -2078,7 +2419,7 @@
     }
 
     /* ==========================================================================
-       NAVEGAÇÃO, VÍNCULOS DINÂMICOS E HELPERS DE ESTADO
+       NAVEGAÇÃO, VÍNCULOS DINÂMICOS & AÇÕES DE ESTADO
        ========================================================================== */
     function isMissionDone(id) {
       return state.completedMissions.indexOf(id) !== -1;
@@ -2105,13 +2446,13 @@
       renderAll();
     }
 
-    function toggleCurrentMission(id) {
-      if (!Array.isArray(state.currentMissions)) state.currentMissions = [];
-      if (state.currentMissions.indexOf(id) !== -1) {
-        state.currentMissions = state.currentMissions.filter(function(x) { return x !== id; });
+    function toggleActiveMission(id) {
+      if (!Array.isArray(state.activeMissions)) state.activeMissions = [];
+      if (state.activeMissions.indexOf(id) !== -1) {
+        state.activeMissions = state.activeMissions.filter(function(x) { return x !== id; });
         showToast("Selo ATUAL removido.");
       } else {
-        state.currentMissions.push(id);
+        state.activeMissions.push(id);
         state.nextMissions = state.nextMissions.filter(function(x) { return x !== id; });
         showToast("Marcada como ATUAL (em andamento)!");
       }
@@ -2126,28 +2467,30 @@
         showToast("Selo PRÓXIMA removido.");
       } else {
         state.nextMissions.push(id);
-        state.currentMissions = state.currentMissions.filter(function(x) { return x !== id; });
+        state.activeMissions = state.activeMissions.filter(function(x) { return x !== id; });
         showToast("Definida como PRÓXIMA missão!");
       }
       saveState();
       renderAll();
     }
 
-    function toggleStep(stepId) {
-      if (!Array.isArray(state.completedSteps)) state.completedSteps = [];
-      const wasDone = state.completedSteps.indexOf(stepId) !== -1;
-      if (wasDone) {
-        state.completedSteps = state.completedSteps.filter(function(x) { return x !== stepId; });
+    function toggleMissionStep(missionId, stepIdx) {
+      if (!state.completedMissionSteps || typeof state.completedMissionSteps !== "object") {
+        state.completedMissionSteps = {};
+      }
+      if (!Array.isArray(state.completedMissionSteps[missionId])) {
+        state.completedMissionSteps[missionId] = [];
+      }
+      const list = state.completedMissionSteps[missionId];
+      const pos = list.indexOf(stepIdx);
+      if (pos !== -1) {
+        list.splice(pos, 1);
       } else {
-        state.completedSteps.push(stepId);
-        /* Verifica se todas as 4 etapas do Halifax (#4) foram concluídas */
-        const halifaxSteps = ["c3_4_s1", "c3_4_s2", "c3_4_s3", "c3_4_s4"];
-        const allHalifaxDone = halifaxSteps.every(function(s) {
-          return state.completedSteps.indexOf(s) !== -1;
-        });
-        if (allHalifaxDone && state.completedMissables.indexOf("miss_halifax") === -1) {
+        list.push(stepIdx);
+        /* Concluir etapa 4 (índice 3) da missão #4 marca miss_halifax automaticamente */
+        if (missionId === "c3_4" && stepIdx === 3 && state.completedMissables.indexOf("miss_halifax") === -1) {
           state.completedMissables.push("miss_halifax");
-          showToast("Linha do Halifax concluída! Item perdível sincronizado.");
+          showToast("Linha do Halifax concluída! Radar de Perdíveis atualizado.");
         }
       }
       saveState();
@@ -2156,11 +2499,60 @@
 
     function getMissionStepStats(mission) {
       if (!mission.steps || !mission.steps.length) return null;
-      const total = mission.steps.length;
-      const done = mission.steps.filter(function(st) {
-        return state.completedSteps.indexOf(st.id) !== -1;
+      const doneArr = Array.isArray(state.completedMissionSteps[mission.id]) ? state.completedMissionSteps[mission.id] : [];
+      const doneCount = mission.steps.filter(function(_, idx) {
+        return doneArr.indexOf(idx) !== -1;
       }).length;
-      return { done: done, total: total };
+      return { done: doneCount, total: mission.steps.length };
+    }
+
+    function setMissionChapter(ch) {
+      state.missionChapter = ch;
+      state.selectedMissionId = ch === 3 ? "c3_4" : "c2_13";
+      saveState();
+      renderMissions();
+    }
+
+    function setMissionFilter(f) {
+      state.missionFilter = f;
+      saveState();
+      renderMissions();
+    }
+
+    function selectMission(id) {
+      state.selectedMissionId = id;
+      saveState();
+      renderMissions();
+    }
+
+    function setLoadoutMode(mode) {
+      state.loadoutMode = mode;
+      saveState();
+      renderArsenal();
+    }
+
+    function toggleSerum() {
+      state.serumTaken = !state.serumTaken;
+      saveState();
+      renderArsenal();
+    }
+
+    function toggleMapLayer(layer) {
+      state.mapLayers[layer] = !state.mapLayers[layer];
+      saveState();
+      renderMap();
+    }
+
+    function selectPin(pinId) {
+      state.selectedPinId = pinId;
+      saveState();
+      renderMap();
+    }
+
+    function clearHeistStops() {
+      state.heistStopsDone = [];
+      saveState();
+      renderMap();
     }
 
     function switchTab(tabId) {
@@ -2244,7 +2636,7 @@
       const clonerOk = isMissionDone("c3_18");
 
       const allMissions = MISSIONS_C3.concat(MISSIONS_C2);
-      const currentList = state.currentMissions.map(function(id) {
+      const activeList = state.activeMissions.map(function(id) {
         return allMissions.find(function(m) { return m.id === id; });
       }).filter(Boolean);
 
@@ -2254,7 +2646,7 @@
 
       container.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:16px;">
-          <!-- Barra de Resumo -->
+          <!-- 3 KPI Cards -->
           <div class="grid-3">
             <div class="card">
               <div style="font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;">Progresso Capítulo 3</div>
@@ -2273,7 +2665,7 @@
               <div style="font-size:12px;color:var(--text-secondary);">Apartamento 92665 já garantido ✅</div>
             </div>
             <div class="card">
-              <div style="font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;">Arsenal & Garagem</div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;">Arsenal &amp; Garagem</div>
               <div style="display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 8px;">
                 <span style="font-size:26px;font-weight:800;color:var(--c-freeroam);">${state.collectedWeapons.length}🔫 • ${state.ownedVehicles.length}🚗</span>
                 <button class="link-chip" onclick="switchTab('arsenal')">Ver Loadout →</button>
@@ -2285,13 +2677,14 @@
           <!-- Seção 1: Missões em Andamento (ATUAL) -->
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <div style="font-size:15px;font-weight:800;">🟠 Missões em Andamento (ATUAL) — ${currentList.length}</div>
-              <button class="link-chip" onclick="state.missionFilter='active_plan';switchTab('missions');renderMissions();">Gerenciar na Lista →</button>
+              <div style="font-size:15px;font-weight:800;">🟠 Missões em Andamento (ATUAL) — ${activeList.length}</div>
+              <button class="link-chip" onclick="setMissionFilter('active_plan');switchTab('missions');">Ver na Lista →</button>
             </div>
 
-            ${currentList.length ? currentList.map(function(m) {
+            ${activeList.length ? activeList.map(function(m) {
               const tm = TRACK_META[m.track] || TRACK_META.main;
               const stepStats = getMissionStepStats(m);
+              const doneArr = Array.isArray(state.completedMissionSteps[m.id]) ? state.completedMissionSteps[m.id] : [];
               const allStepsDone = stepStats && stepStats.done === stepStats.total;
               return `
                 <div class="card focus-card-current">
@@ -2310,12 +2703,12 @@
 
                   ${m.steps && m.steps.length ? `
                     <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;">
-                      ${m.steps.map(function(st) {
-                        const sDone = state.completedSteps.indexOf(st.id) !== -1;
+                      ${m.steps.map(function(stepText, idx) {
+                        const sDone = doneArr.indexOf(idx) !== -1;
                         return `
-                          <div class="step-check-row ${sDone ? "done" : ""}" onclick="toggleStep('${st.id}')">
+                          <div class="step-check-row ${sDone ? "done" : ""}" onclick="toggleMissionStep('${m.id}',${idx})">
                             <div class="check-box ${sDone ? "checked" : ""}">${sDone ? "✓" : ""}</div>
-                            <div class="step-text" style="flex:1;">${st.text}</div>
+                            <div class="step-text" style="flex:1;">${stepText}</div>
                           </div>
                         `;
                       }).join("")}
@@ -2327,15 +2720,16 @@
                       return `<button class="link-chip" onclick="navigateTo('${l.type}','${l.id}')">${l.label}</button>`;
                     }).join("")}
                     <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;">
-                      <button class="btn-outline" onclick="toggleCurrentMission('${m.id}')">Remover ATUAL</button>
+                      <button class="btn-outline" onclick="toggleMission('${m.id}')">${isMissionDone(m.id) ? "✅ Concluída" : "⬜ Marcar Concluída"}</button>
+                      <button class="btn-outline" onclick="toggleActiveMission('${m.id}')">Remover ATUAL</button>
                     </div>
                   </div>
                 </div>
               `;
             }).join("") : `
               <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-                <div style="font-size:13.5px;color:var(--text-secondary);">Nenhuma missão marcada como <strong>ATUAL</strong>. Abra qualquer missão em <em>Roteiro & Missões</em> e toque em <strong>🟠 Marcar como ATUAL</strong>.</div>
-                <button class="btn-outline" onclick="switchTab('missions')">Ir para Roteiro & Missões →</button>
+                <div style="font-size:13.5px;color:var(--text-secondary);">Nenhuma missão marcada como <strong>ATUAL</strong>. Escolha qualquer missão em <em>Roteiro &amp; Missões</em> para acompanhar suas etapas aqui.</div>
+                <button class="btn-outline" onclick="switchTab('missions')">Escolher em Roteiro &amp; Missões →</button>
               </div>
             `}
           </div>
@@ -2358,8 +2752,8 @@
                         <div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;">${m.desc}</div>
                       </div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                        <button class="link-chip" onclick="navigateTo('missions','${m.id}')">Abrir →</button>
-                        <button class="link-chip" onclick="toggleCurrentMission('${m.id}')">🟠 Promover para ATUAL</button>
+                        <button class="link-chip" onclick="toggleActiveMission('${m.id}')">→ Mover para ATUAL</button>
+                        <button class="link-chip" onclick="navigateTo('missions','${m.id}')">Abrir na Lista</button>
                         <button class="link-chip" style="margin-left:auto;" onclick="toggleNextMission('${m.id}')">Remover</button>
                       </div>
                     </div>
@@ -2368,7 +2762,7 @@
               </div>
             ` : `
               <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-                <div style="font-size:13.5px;color:var(--text-secondary);">Nenhum alvo marcado como <strong>PRÓXIMA</strong>. No mundo aberto você decide a ordem: escolha qualquer missão em <em>Roteiro & Missões</em>.</div>
+                <div style="font-size:13.5px;color:var(--text-secondary);">Nenhum alvo definido como <strong>PRÓXIMA</strong>. No mundo aberto você decide a ordem: abra qualquer missão em <em>Roteiro &amp; Missões</em> e toque em <strong>🔵 Definir como PRÓXIMA</strong>.</div>
                 <button class="btn-outline" onclick="switchTab('missions')">Definir Próximos Alvos →</button>
               </div>
             `}
@@ -2465,7 +2859,7 @@
       const filtered = list.filter(function(m) {
         if (state.missionFilter === "all") return true;
         if (state.missionFilter === "active_plan") {
-          return state.currentMissions.indexOf(m.id) !== -1 || state.nextMissions.indexOf(m.id) !== -1;
+          return state.activeMissions.indexOf(m.id) !== -1 || state.nextMissions.indexOf(m.id) !== -1;
         }
         if (state.missionFilter === "pending") return !isMissionDone(m.id);
         if (state.missionFilter === "missable") return Boolean(m.missable || m.track === "missable");
@@ -2475,8 +2869,9 @@
       const allMissions = MISSIONS_C3.concat(MISSIONS_C2);
       const selected = allMissions.find(function(m) { return m.id === state.selectedMissionId; }) || list[0];
       const meta = TRACK_META[selected.track] || TRACK_META.main;
-      const isSelectedCurrent = state.currentMissions.indexOf(selected.id) !== -1;
+      const isSelectedActive = state.activeMissions.indexOf(selected.id) !== -1;
       const isSelectedNext = state.nextMissions.indexOf(selected.id) !== -1;
+      const selectedDoneSteps = Array.isArray(state.completedMissionSteps[selected.id]) ? state.completedMissionSteps[selected.id] : [];
       const isSpecialMission = Boolean(selected.missable || selected.heistBonus || selected.unlock || selected.track === "missable");
 
       const filterDefs = [
@@ -2493,12 +2888,12 @@
       container.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
           <div class="segmented">
-            <button class="seg-btn ${state.missionChapter === 3 ? "active" : ""}" onclick="state.missionChapter=3;state.selectedMissionId='c3_4';renderMissions()">Capítulo 3 (Ativo • 28)</button>
-            <button class="seg-btn ${state.missionChapter === 2 ? "active" : ""}" onclick="state.missionChapter=2;state.selectedMissionId='c2_13';renderMissions()">Capítulo 2 (Arquivo • 13)</button>
+            <button class="seg-btn ${state.missionChapter === 3 ? "active" : ""}" onclick="setMissionChapter(3)">Capítulo 3 (Ativo • 28)</button>
+            <button class="seg-btn ${state.missionChapter === 2 ? "active" : ""}" onclick="setMissionChapter(2)">Capítulo 2 (Arquivo • 13)</button>
           </div>
           <div class="filter-bar" style="margin-bottom:0;">
             ${filterDefs.map(function(pair) {
-              return `<button class="pill-btn ${state.missionFilter === pair[0] ? "active" : ""}" onclick="state.missionFilter='${pair[0]}';renderMissions()">${pair[1]}</button>`;
+              return `<button class="pill-btn ${state.missionFilter === pair[0] ? "active" : ""}" onclick="setMissionFilter('${pair[0]}')">${pair[1]}</button>`;
             }).join("")}
           </div>
         </div>
@@ -2508,20 +2903,20 @@
             <div class="mission-list">
               ${filtered.length ? filtered.map(function(m) {
                 const done = isMissionDone(m.id);
-                const isCur = state.currentMissions.indexOf(m.id) !== -1;
+                const isAct = state.activeMissions.indexOf(m.id) !== -1;
                 const isNxt = state.nextMissions.indexOf(m.id) !== -1;
                 const stepStats = getMissionStepStats(m);
                 const allStepsDone = stepStats && stepStats.done === stepStats.total;
                 const tm = TRACK_META[m.track] || TRACK_META.main;
                 return `
-                  <div id="item-${m.id}" class="mission-row ${done ? "done" : ""} ${selected.id === m.id ? "selected" : ""}" style="border-left-color:${tm.border};" onclick="state.selectedMissionId='${m.id}';renderMissions()">
+                  <div id="item-${m.id}" class="mission-row ${done ? "done" : ""} ${selected.id === m.id ? "selected" : ""}" style="border-left-color:${tm.border};" onclick="selectMission('${m.id}')">
                     <div class="check-box ${done ? "checked" : ""}" onclick="event.stopPropagation();toggleMission('${m.id}')">${done ? "✓" : ""}</div>
                     <div class="m-num">#${m.num}</div>
                     <div class="m-info">
                       <div class="m-name">
-                        ${m.pt}
-                        ${isCur ? '<span class="badge t-tyrone" style="margin-left:4px;">🟠 ATUAL</span>' : ""}
-                        ${isNxt ? '<span class="badge t-yasmani" style="margin-left:4px;">🔵 PRÓXIMA</span>' : ""}
+                        <span>${m.pt}</span>
+                        ${isAct ? '<span class="badge t-tyrone">ATUAL</span>' : ""}
+                        ${isNxt ? '<span class="badge t-yasmani">PRÓXIMA</span>' : ""}
                       </div>
                       <div class="m-en">${m.en}</div>
                     </div>
@@ -2558,7 +2953,7 @@
                         <div style="flex:1;">
                           <div class="missable-title" style="font-weight:700;font-size:14px;">${sq.title}</div>
                           <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${sq.desc}</div>
-                          ${sq.links ? `<div style="display:flex;gap:6px;margin-top:8px;">${sq.links.map(function(l) {
+                          ${sq.links ? `<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${sq.links.map(function(l) {
                             return `<button class="link-chip" onclick="navigateTo('${l.type}','${l.id}')">${l.label}</button>`;
                           }).join("")}</div>` : ""}
                         </div>
@@ -2579,9 +2974,19 @@
             <div class="card-title" style="font-size:20px;">${selected.pt}</div>
             <div class="card-sub" style="margin-bottom:14px;">${selected.en}</div>
 
+            <!-- Controles Manuais de Mundo Aberto -->
+            <div class="tactical-actions-bar">
+              <button class="tactical-toggle-btn ${isSelectedActive ? "active-current" : ""}" onclick="toggleActiveMission('${selected.id}')">
+                ${isSelectedActive ? "🟠 Em Andamento (ATUAL)" : "🟠 Marcar como ATUAL"}
+              </button>
+              <button class="tactical-toggle-btn ${isSelectedNext ? "active-next" : ""}" onclick="toggleNextMission('${selected.id}')">
+                ${isSelectedNext ? "🔵 Alvo Definido (PRÓXIMA)" : "🔵 Definir como PRÓXIMA"}
+              </button>
+            </div>
+
             <div class="detail-context-card">
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;">
-                📖 Resumo & Contexto (Sem Spoilers)
+                📖 Resumo &amp; Contexto (Sem Spoilers)
               </div>
               <div style="font-size:13.5px;color:var(--text-primary);">${selected.desc}</div>
             </div>
@@ -2589,15 +2994,15 @@
             ${selected.steps && selected.steps.length ? `
               <div style="margin-bottom:14px;">
                 <div style="font-size:12px;font-weight:800;color:${isSpecialMission ? "var(--c-missable)" : "var(--text-secondary)"};text-transform:uppercase;margin-bottom:6px;">
-                  ☑️ Checklist de Etapas & Orientações
+                  ☑️ Etapas &amp; Escolhas Interativas
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
-                  ${selected.steps.map(function(st) {
-                    const sDone = state.completedSteps.indexOf(st.id) !== -1;
+                  ${selected.steps.map(function(stepText, idx) {
+                    const sDone = selectedDoneSteps.indexOf(idx) !== -1;
                     return `
-                      <div class="step-check-row ${sDone ? "done" : ""}" onclick="toggleStep('${st.id}')">
+                      <div class="step-check-row ${sDone ? "done" : ""}" onclick="toggleMissionStep('${selected.id}',${idx})">
                         <div class="check-box ${sDone ? "checked" : ""}">${sDone ? "✓" : ""}</div>
-                        <div class="step-text" style="flex:1;">${st.text}</div>
+                        <div class="step-text" style="flex:1;">${stepText}</div>
                       </div>
                     `;
                   }).join("")}
@@ -2605,7 +3010,7 @@
               </div>
             ` : `
               <div class="detail-box-clean">
-                ✅ Missão direta — sem escolhas perdíveis ou itens exclusivos. Aproveite a narrativa no seu ritmo.
+                ✅ Missão direta — sem escolhas ou itens perdíveis
               </div>
             `}
 
@@ -2619,15 +3024,6 @@
                 </div>
               </div>
             ` : ""}
-
-            <div class="tactical-actions-bar">
-              <button class="tactical-toggle-btn ${isSelectedCurrent ? "active-current" : ""}" onclick="toggleCurrentMission('${selected.id}')">
-                ${isSelectedCurrent ? "🟠 Em Curso (ATUAL)" : "🟠 Marcar como ATUAL"}
-              </button>
-              <button class="tactical-toggle-btn ${isSelectedNext ? "active-next" : ""}" onclick="toggleNextMission('${selected.id}')">
-                ${isSelectedNext ? "🔵 Alvo PRÓXIMA" : "🔵 Marcar como PRÓXIMA"}
-              </button>
-            </div>
 
             <button class="btn-primary" style="width:100%;" onclick="toggleMission('${selected.id}')">
               ${isMissionDone(selected.id) ? "✅ Concluída (Clique para desmarcar)" : "⬜ Marcar Missão como Concluída"}
@@ -2676,8 +3072,8 @@
               <div style="font-size:13px;color:var(--text-secondary);">Separado por momento real do jogo para você jogar forte desde agora.</div>
             </div>
             <div class="segmented">
-              <button class="seg-btn ${isNow ? "active" : ""}" onclick="state.loadoutMode='now';saveState();renderArsenal()">🔥 Loadout Imediato (AGORA)</button>
-              <button class="seg-btn ${!isNow ? "active" : ""}" onclick="state.loadoutMode='final';saveState();renderArsenal()">🏆 Loadout Final (Pós-#24)</button>
+              <button class="seg-btn ${isNow ? "active" : ""}" onclick="setLoadoutMode('now')">🔥 Loadout Imediato (AGORA)</button>
+              <button class="seg-btn ${!isNow ? "active" : ""}" onclick="setLoadoutMode('final')">🏆 Loadout Final (Pós-#24)</button>
             </div>
           </div>
 
@@ -2686,7 +3082,7 @@
             <div class="card" style="border-top:4px solid var(--c-tyrone);">
               <div class="card-header">
                 <div>
-                  <div class="card-title">JASON — Linha de Frente & Impacto</div>
+                  <div class="card-title">JASON — Linha de Frente &amp; Impacto</div>
                   <div class="card-sub">Fogo pesado, invasões e poder de parada.</div>
                 </div>
                 <span class="badge t-tyrone">${isNow ? "Início Cap. 3" : "Final Cap. 3"}</span>
@@ -2710,7 +3106,7 @@
             <div class="card" style="border-top:4px solid var(--c-yasmani);">
               <div class="card-header">
                 <div>
-                  <div class="card-title">LUCIA — Tática, Furtividade & Precisão</div>
+                  <div class="card-title">LUCIA — Tática, Furtividade &amp; Precisão</div>
                   <div class="card-sub">Infiltração limpa, longo alcance e mobilidade.</div>
                 </div>
                 <span class="badge t-yasmani">${isNow ? "Início Cap. 3" : "Final Cap. 3"}</span>
@@ -2737,7 +3133,7 @@
             <div class="card" style="border-left:4px solid var(--c-randy);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                 <span class="badge t-randy">❤️ Melhoria Permanente de Vida (HP Buff)</span>
-                <div class="check-box ${state.serumTaken ? "checked" : ""}" onclick="state.serumTaken=!state.serumTaken;saveState();renderArsenal()">${state.serumTaken ? "✓" : ""}</div>
+                <div class="check-box ${state.serumTaken ? "checked" : ""}" onclick="toggleSerum()">${state.serumTaken ? "✓" : ""}</div>
               </div>
               <div style="font-weight:700;font-size:15px;">Soro Experimental — Mill Station Radar Base (Grassrivers)</div>
               <div style="font-size:13px;color:var(--text-secondary);margin:6px 0 10px;">
@@ -2757,7 +3153,7 @@
 
           <!-- Catálogo Completo -->
           <div>
-            <div style="font-size:16px;font-weight:800;margin-bottom:12px;">Catálogo Completo de Armas Lendárias & Únicas (${state.collectedWeapons.length}/${WEAPONS.length} coletadas)</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:12px;">Catálogo Completo de Armas Lendárias &amp; Únicas (${state.collectedWeapons.length}/${WEAPONS.length} coletadas)</div>
             <div class="grid-3">
               ${WEAPONS.map(function(w) {
                 const got = state.collectedWeapons.indexOf(w.id) !== -1;
@@ -2796,7 +3192,7 @@
                       <button class="link-chip" onclick="navigateTo('map','${w.pinId}')">📍 Ver no Mapa</button>
                       ${w.missionId ? `<button class="link-chip" onclick="navigateTo('missions','${w.missionId}')">📋 Ver Missão</button>` : ""}
                       <button class="link-chip" onclick="openMediaModal('weapon','${w.id}')">📷 Foto Real</button>
-                      <button class="link-chip" onclick="searchGoogleImage('weapon','${w.id}')">🔍 Google</button>
+                      <button class="link-chip" onclick="searchGoogleImage('weapon','${w.id}')">🔍 Foto no Google</button>
                     </div>
                   </div>
                 `;
@@ -2816,7 +3212,7 @@
         <div style="display:flex;flex-direction:column;gap:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div>
-              <div style="font-size:18px;font-weight:800;">Garagem Estratégica & Veículos Únicos</div>
+              <div style="font-size:18px;font-weight:800;">Garagem Estratégica &amp; Veículos Únicos</div>
               <div style="font-size:13px;color:var(--text-secondary);">Carros essenciais para assaltos, colecionáveis perdíveis e veículos livres sem rastreador.</div>
             </div>
             <span class="badge t-randy">${state.ownedVehicles.length} / ${VEHICLES.length} na Garagem</span>
@@ -2847,7 +3243,7 @@
                     <button class="link-chip" onclick="navigateTo('map','${v.pinId}')">📍 Ver no Mapa</button>
                     <button class="link-chip" onclick="navigateTo('${v.prereqLink.type}','${v.prereqLink.id}')">🔗 Pré-requisito</button>
                     <button class="link-chip" onclick="openMediaModal('vehicle','${v.id}')">📷 Foto Real</button>
-                    <button class="link-chip" onclick="searchGoogleImage('vehicle','${v.id}')">🔍 Google</button>
+                    <button class="link-chip" onclick="searchGoogleImage('vehicle','${v.id}')">🔍 Foto no Google</button>
                   </div>
                 </div>
               `;
@@ -2895,7 +3291,7 @@
           <!-- Filtros de Camadas -->
           <div class="filter-bar" style="margin-bottom:0;">
             ${layerDefs.map(function(pair) {
-              return `<button class="pill-btn ${state.mapLayers[pair[0]] ? "active" : ""}" onclick="state.mapLayers['${pair[0]}']=!state.mapLayers['${pair[0]}'];saveState();renderMap()">${pair[1]}</button>`;
+              return `<button class="pill-btn ${state.mapLayers[pair[0]] ? "active" : ""}" onclick="toggleMapLayer('${pair[0]}')">${pair[1]}</button>`;
             }).join("")}
           </div>
 
@@ -2943,7 +3339,7 @@
                   const tm = TRACK_META[p.track] || TRACK_META.main;
                   const isSel = p.id === selectedPin.id;
                   return `
-                    <g class="map-pin" onclick="state.selectedPinId='${p.id}';renderMap()">
+                    <g class="map-pin" onclick="selectPin('${p.id}')">
                       ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="${tm.hex}" stroke-width="3" class="pin-pulse-ring"/>` : ""}
                       <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 14 : 11}" fill="${tm.hex}" stroke="#FFFFFF" stroke-width="2.5"/>
                       <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#FFFFFF" font-size="${p.num ? 11 : 10}" font-weight="800">${p.num || p.icon}</text>
@@ -2991,7 +3387,7 @@
                     return `
                       <div class="heist-stop ${done ? "done" : ""}">
                         <div class="check-box ${done ? "checked" : ""}" onclick="toggleArrayItem('heistStopsDone','${s.id}')">${done ? "✓" : ""}</div>
-                        <div style="flex:1;cursor:pointer;" onclick="state.selectedPinId='${s.pin}';renderMap()">
+                        <div style="flex:1;cursor:pointer;" onclick="selectPin('${s.pin}')">
                           <div style="display:flex;justify-content:space-between;gap:6px;">
                             <span style="font-weight:700;font-size:13px;">${s.num}. ${isAlt ? s.altName : s.name}</span>
                             <span style="font-weight:800;font-size:12px;color:var(--c-randy);">$${stopMin}k–$${stopMax}k</span>
@@ -3009,7 +3405,7 @@
                     <div style="font-size:20px;font-weight:800;">$${minTotal.toLocaleString("pt-BR")} – $${maxTotal.toLocaleString("pt-BR")}</div>
                     <div style="font-size:11.5px;color:var(--text-secondary);">Fuga limpa: troque roupa no porta-malas fora do perímetro vermelho → Venda no Yasmani.</div>
                   </div>
-                  ${state.heistStopsDone.length > 0 ? '<button class="btn-outline" onclick="state.heistStopsDone=[];saveState();renderMap()">Zerar</button>' : ""}
+                  ${state.heistStopsDone.length > 0 ? '<button class="btn-outline" onclick="clearHeistStops()">Zerar</button>' : ""}
                 </div>
               </div>
             </div>
@@ -3041,7 +3437,8 @@
     function buildSearchIndex() {
       const items = [];
       MISSIONS_C3.forEach(function(m) {
-        items.push({ title: "#" + m.num + " " + m.pt, sub: "Cap. 3 • " + m.en, text: m.pt + " " + m.en + " " + m.desc, tab: "missions", id: m.id, badge: "Missão" });
+        const stepsTxt = (m.steps || []).join(" ");
+        items.push({ title: "#" + m.num + " " + m.pt, sub: "Cap. 3 • " + m.en, text: m.pt + " " + m.en + " " + m.desc + " " + stepsTxt, tab: "missions", id: m.id, badge: "Missão" });
       });
       MISSIONS_C2.forEach(function(m) {
         items.push({ title: "#" + m.num + " " + m.pt, sub: "Cap. 2 • " + m.en, text: m.pt + " " + m.en + " " + m.desc, tab: "missions", id: m.id, badge: "Cap. 2" });
@@ -3076,7 +3473,7 @@
         } else {
           searchResults.innerHTML = matches.map(function(m) {
             return `
-              <div class="search-item" onclick="navigateTo('${m.tab}','${m.id}');searchResults.classList.remove('open');">
+              <div class="search-item" onclick="navigateTo('${m.tab}','${m.id}');document.getElementById('searchResults').classList.remove('open');">
                 <div>
                   <div class="search-item-title">${m.title}</div>
                   <div class="search-item-sub">${m.sub}</div>
@@ -3101,7 +3498,7 @@
     }
 
     /* ==========================================================================
-       TEMA (LIGHT / VICE NIGHT) & BACKUP JSON
+       TEMA (LIGHT / VICE NIGHT)
        ========================================================================== */
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -3120,19 +3517,232 @@
       });
     }
 
-    const backupBtn = document.getElementById("backupBtn");
-    if (backupBtn) {
-      backupBtn.addEventListener("click", function() {
-        const ta = document.getElementById("backupTextarea");
-        const modal = document.getElementById("backupModal");
-        if (ta) ta.value = JSON.stringify(state, null, 2);
-        if (modal) modal.classList.add("open");
+    /* ==========================================================================
+       BACKUP UNIFICADO (.JSON) & EXPORTAÇÃO DO index.html PARA GITHUB
+       ========================================================================== */
+    function getExportMediaSummary() {
+      const allIds = Object.keys(DEFAULT_MEDIA_URLS);
+      let urlCount = 0;
+      let uploadCount = 0;
+      allIds.forEach(function(id) {
+        const resolved = getResolvedMedia(id);
+        if (resolved && resolved.src) {
+          if (resolved.kind === "upload" || resolved.src.indexOf("data:") === 0) {
+            uploadCount++;
+          } else {
+            urlCount++;
+          }
+        }
       });
+      return { urlCount: urlCount, uploadCount: uploadCount, total: allIds.length };
+    }
+
+    function openBackupModal() {
+      const ta = document.getElementById("backupTextarea");
+      const counter = document.getElementById("exportMediaCounter");
+      const resetBtn = document.getElementById("resetStateBtn");
+      const modal = document.getElementById("backupModal");
+
+      resetArmed = false;
+      if (resetBtn) resetBtn.textContent = "↺ Resetar Padrão";
+
+      if (ta) ta.value = JSON.stringify(state, null, 2);
+      if (counter) {
+        const stats = getExportMediaSummary();
+        counter.textContent = stats.urlCount + " links (Imgur/URL) • " + stats.uploadCount + " uploads locais configurados (" + (stats.urlCount + stats.uploadCount) + "/" + stats.total + " itens)";
+      }
+      if (modal) modal.classList.add("open");
     }
 
     function closeBackupModal() {
       const modal = document.getElementById("backupModal");
       if (modal) modal.classList.remove("open");
+      resetArmed = false;
+    }
+
+    const backupBtn = document.getElementById("backupBtn");
+    if (backupBtn) {
+      backupBtn.addEventListener("click", openBackupModal);
+    }
+
+    function triggerDownload(filename, contentStr, mimeType) {
+      const blob = new Blob([contentStr], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+    }
+
+    function exportUpdatedHtml() {
+      try {
+        const includeUploadsEl = document.getElementById("exportIncludeUploads");
+        const includeUploads = includeUploadsEl ? includeUploadsEl.checked : true;
+
+        /* Monta o objeto DEFAULT_MEDIA_URLS mesclado */
+        const mergedMedia = {};
+        Object.keys(DEFAULT_MEDIA_URLS).forEach(function(id) {
+          const base = typeof DEFAULT_MEDIA_URLS[id] === "string" ? DEFAULT_MEDIA_URLS[id].trim() : "";
+          const local = mediaCache[id];
+          let chosen = "";
+
+          if (local && local.src) {
+            const isUpload = local.kind === "upload" || local.src.indexOf("data:") === 0;
+            if (!isUpload || includeUploads) {
+              chosen = local.src;
+            } else if (base && base.indexOf("data:") !== 0) {
+              chosen = base;
+            }
+          } else if (base) {
+            const isBaseUpload = base.indexOf("data:") === 0;
+            if (!isBaseUpload || includeUploads) {
+              chosen = base;
+            }
+          }
+          mergedMedia[id] = chosen;
+        });
+
+        /* Clona o documento e limpa todos os nós renderizados dinamicamente */
+        const clone = document.documentElement.cloneNode(true);
+        clone.removeAttribute("data-theme");
+
+        const clearIds = [
+          "tab-dashboard", "tab-missions", "tab-arsenal", "tab-garage", "tab-map",
+          "desktopNav", "mobileNav", "searchResults", "mediaPreviewBox"
+        ];
+        clearIds.forEach(function(id) {
+          const node = clone.querySelector("#" + id);
+          if (node) node.innerHTML = "";
+        });
+
+        clone.querySelectorAll(".tab-panel").forEach(function(p) {
+          p.classList.remove("active");
+        });
+        const dashPanel = clone.querySelector("#tab-dashboard");
+        if (dashPanel) dashPanel.classList.add("active");
+
+        const bModal = clone.querySelector("#backupModal");
+        if (bModal) bModal.classList.remove("open");
+        const mModal = clone.querySelector("#mediaModal");
+        if (mModal) mModal.classList.remove("open");
+
+        const toastEl = clone.querySelector("#toast");
+        if (toastEl) {
+          toastEl.classList.remove("show");
+          toastEl.textContent = "";
+        }
+
+        const gSearch = clone.querySelector("#globalSearch");
+        if (gSearch) gSearch.setAttribute("value", "");
+        const sClear = clone.querySelector("#searchClear");
+        if (sClear) sClear.classList.remove("visible");
+
+        const bText = clone.querySelector("#backupTextarea");
+        if (bText) bText.textContent = "";
+        const mUrl = clone.querySelector("#mediaUrlInput");
+        if (mUrl) mUrl.setAttribute("value", "");
+        const mAlert = clone.querySelector("#mediaAlertBox");
+        if (mAlert) {
+          mAlert.classList.remove("show");
+          mAlert.textContent = "";
+        }
+
+        /* Substitui exclusivamente o JSON entre os marcadores únicos */
+        const START_MARKER = "/" + "*__DEFAULT_" + "MEDIA_START__*" + "/";
+        const END_MARKER = "/" + "*__DEFAULT_" + "MEDIA_END__*" + "/";
+
+        const scripts = clone.querySelectorAll("script");
+        let replaced = false;
+        scripts.forEach(function(sc) {
+          if (replaced) return;
+          const txt = sc.textContent || "";
+          const sIdx = txt.indexOf(START_MARKER);
+          const eIdx = txt.indexOf(END_MARKER);
+          if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
+            const safeJson = JSON.stringify(mergedMedia, null, 2).replace(/<\/script/gi, "<\\/script");
+            sc.textContent = txt.slice(0, sIdx + START_MARKER.length) + " " + safeJson + " " + txt.slice(eIdx);
+            replaced = true;
+          }
+        });
+
+        if (!replaced) {
+          showToast("Não foi possível localizar os marcadores de mídia no script.");
+          return;
+        }
+
+        const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+        triggerDownload("index.html", finalHtml, "text/html;charset=utf-8");
+        showToast("index.html atualizado baixado! Suba no GitHub para sincronizar.");
+      } catch (err) {
+        showToast("Erro ao exportar index.html: " + err.message);
+      }
+    }
+
+    function downloadFullBackup() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        state: state,
+        media: mediaCache
+      };
+      triggerDownload("gta6-guia-backup.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      showToast("Backup completo (.json) baixado com checklists e fotos!");
+    }
+
+    function triggerBackupFileInput() {
+      const input = document.getElementById("backupFileInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function handleBackupFileUpload(evt) {
+      const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const isUnified = parsed && typeof parsed === "object" && parsed.state && typeof parsed.state === "object";
+          const incomingState = isUnified ? parsed.state : parsed;
+
+          state = sanitizeState(incomingState);
+          saveState();
+
+          const promises = [];
+          if (isUnified && parsed.media && typeof parsed.media === "object") {
+            Object.keys(parsed.media).forEach(function(id) {
+              const entry = parsed.media[id];
+              if (typeof entry === "string" && entry) {
+                promises.push(saveMediaEntry(id, {
+                  src: entry,
+                  fit: "contain",
+                  kind: entry.indexOf("data:") === 0 ? "upload" : "url"
+                }));
+              } else if (entry && typeof entry === "object" && entry.src) {
+                promises.push(saveMediaEntry(id, entry));
+              }
+            });
+          }
+
+          Promise.all(promises).then(function() {
+            applyTheme();
+            switchTab(state.activeTab || "dashboard");
+            renderAll();
+            closeBackupModal();
+            showToast(isUnified ? "Backup completo (checklists + fotos) restaurado!" : "Backup de checklists (v1) restaurado!");
+          });
+        } catch (err) {
+          showToast("Arquivo JSON inválido. Verifique o arquivo selecionado.");
+        }
+      };
+      reader.readAsText(file);
     }
 
     function copyBackupJSON() {
@@ -3147,7 +3757,8 @@
       try {
         const ta = document.getElementById("backupTextarea");
         const parsed = JSON.parse(ta.value);
-        state = sanitizeState(parsed);
+        const incomingState = (parsed && parsed.state && typeof parsed.state === "object") ? parsed.state : parsed;
+        state = sanitizeState(incomingState);
         saveState();
         applyTheme();
         switchTab(state.activeTab || "dashboard");
@@ -3160,6 +3771,14 @@
     }
 
     function confirmResetState() {
+      const btn = document.getElementById("resetStateBtn");
+      if (!resetArmed) {
+        resetArmed = true;
+        if (btn) btn.textContent = "Confirmar Reset?";
+        showToast("Clique novamente em 'Confirmar Reset?' para restaurar o padrão.");
+        return;
+      }
+      resetArmed = false;
       state = getDefaultState();
       saveState();
       applyTheme();
@@ -3170,13 +3789,14 @@
     }
 
     /* ==========================================================================
-       INICIALIZAÇÃO SEGURA
+       INICIALIZAÇÃO ASSÍNCRONA SEGURA
        ========================================================================== */
     function initApp() {
-      applyTheme();
-      switchTab(state.activeTab || "dashboard");
-      renderAll();
-      loadAllSavedPhotos();
+      loadMediaCacheFromDB().then(function() {
+        applyTheme();
+        switchTab(state.activeTab || "dashboard");
+        renderAll();
+      });
     }
 
     if (document.readyState === "loading") {
@@ -3185,5 +3805,5 @@
       initApp();
     }
   </script>
-</body>
-</html>
+
+</body></html>
