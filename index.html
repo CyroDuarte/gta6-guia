@@ -1955,7 +1955,7 @@
     const TABS = [
       { id: "dashboard", label: "Painel Tático", short: "Agora", icon: "target" },
       { id: "missions",  label: "Roteiro & Missões", short: "Missões", icon: "list" },
-      { id: "arsenal",   label: "Arsenal & Loadouts", short: "Arsenal", icon: "arsenal" },
+      { id: "arsenal",   label: "Arsenal & Equipamentos", short: "Arsenal", icon: "arsenal" },
       { id: "garage",    label: "Garagem & Veículos", short: "Garagem", icon: "garage" },
       { id: "map",       label: "Mapa & Rota Noturna", short: "Mapa", icon: "map" }
     ];
@@ -1977,23 +1977,23 @@
        ========================================================================== */
     const MISSIONS_C2 = [
       { id: "c2_1", num: 1, pt: "O que tem na bolsa?", en: "What's in the Bag?", track: "main", desc: "Início do Capítulo 2 em Port Gellhorn." },
-      { id: "c2_2", num: 2, pt: "Caça-ambulância / Despesas noturnas", en: "Ambulance Chaser / Overnight Charges", track: "main", desc: "Primeiros trabalhos para levantar caixa em Port Gellhorn." },
+      { id: "c2_2", num: 2, pt: "Caça-ambulância / Cobranças adicionais", en: "Ambulance Chaser / Overnight Charges", track: "main", desc: "Primeiros trabalhos para levantar caixa em Port Gellhorn." },
       { id: "c2_3", num: 3, pt: "Recém-chegados", en: "Just Moved In", track: "main", desc: "Estabelecimento da base temporária no Starlet Motel." },
       { id: "c2_4", num: 4, pt: "Viagem das garotas", en: "Girls' Trip", track: "main", desc: "Missão narrativa em Port Gellhorn expandindo contatos." },
       { id: "c2_5", num: 5, pt: "Moses", en: "Moses", track: "randy", unlock: "Registro Grátis", desc: "Libera o registro gratuito de um carro e a lista de carros especiais do Moses." },
       { id: "c2_6", num: 6, pt: "Motorista da rodada", en: "Daily Driver", track: "main", desc: "Serviço de direção em Port Gellhorn." },
       { id: "c2_7", num: 7, pt: "É Dunk que se recebe", en: "Slam Dunk", track: "tyrone", unlock: "Receptador Dunk", desc: "Libera o trailer do receptador inicial Dunk em Port Gellhorn." },
       { id: "c2_8", num: 8, pt: "Café da manhã pra viagem", en: "Breakfast Run", track: "main", desc: "Operação rápida matinal na região." },
-      { id: "c2_9", num: 9, pt: "Pausa pro café", en: "Coffee Break", track: "main", desc: "Continuação da campanha principal do Cap. 2." },
+      { id: "c2_9", num: 9, pt: "Pausa para o café", en: "Coffee Break", track: "main", desc: "Continuação da campanha principal do Cap. 2." },
       { id: "c2_10", num: 10, pt: "Delírios no Delights", en: "Afternoon Delight", track: "main", desc: "Incursão comercial em Port Gellhorn." },
-      { id: "c2_11", num: 11, pt: "Caipiras radicais", en: "Thrillbillies", track: "main", desc: "Ação fora de estrada nos arredores de Leonida." },
-      { id: "c2_12", num: 12, pt: "Torcer, quebrar e pegar", en: "Twist Wrist, Smash, Grab", track: "main", desc: "Assalto ágil preparando a saída de Port Gellhorn." },
-      { id: "c2_13", num: 13, pt: "Pagando a conta (Vice City)", en: "Checking Out", track: "missable", missable: true, desc: "Encerra o Cap. 2 após transferir $15.000 no BuckMe. Dinheiro na conta (até $100k) e carros seguem com você para Vice City." }
+      { id: "c2_11", num: 11, pt: "Caipiração", en: "Thrillbillies", track: "main", desc: "Ação fora de estrada nos arredores de Leonida." },
+      { id: "c2_12", num: 12, pt: "Torce e retorce, esmaga e pega", en: "Twist Wrist, Smash, Grab", track: "main", desc: "Assalto ágil preparando a saída de Port Gellhorn." },
+      { id: "c2_13", num: 13, pt: "Pagando a conta", en: "Checking Out", track: "missable", missable: true, desc: "Encerra o Cap. 2 após transferir $15.000 no BuckMe. Dinheiro na conta (até $100k) e carros seguem com você para Vice City." }
     ];
 
     const MISSIONS_C3 = [
       {
-        id: "c3_1", num: 1, pt: "Bem-vindo à Vice City", en: "Welcome to Vice City", track: "main",
+        id: "c3_1", num: 1, pt: "Boas-vindas a Vice City", en: "Welcome to Vice City", track: "main",
         desc: "Chegada ao apartamento em Del Rio Blvd, iniciando a nova fase da dupla em Vice City.",
         steps: [
           "Examinar caderno perto da cama e retrato da cachorrinha Muffins no corredor",
@@ -2003,30 +2003,30 @@
         links: [{ type: "garage", id: "veh_growler", label: "Pfister Growler Rosa" }]
       },
       {
-        id: "c3_2", num: 2, pt: "Escolha do revendedor", en: "Dealer's Choice", track: "tyrone",
+        id: "c3_2", num: 2, pt: "Farinha do mesmo saco", en: "Dealer's Choice", track: "tyrone",
         desc: "Primeiro contato operacional com a rede de distribuição de Dre'quan e Tyrone em Vice City."
       },
       {
-        id: "c3_3", num: 3, pt: "Conheça os Heders", en: "Meet The Heders", track: "main",
+        id: "c3_3", num: 3, pt: "Uma saída com os Heders", en: "Meet The Heders", track: "main",
         desc: "Apresentação a novos contatos locais em Vice City que ampliam o acesso à cena urbana."
       },
       {
-        id: "c3_4", num: 4, pt: "Proveniência duvidosa", en: "Dubious Provenance", track: "missable", missable: true,
-        desc: "Negociação envolvendo uma estátua rara e o colecionador Benedict Halifax. Possui escolhas permanentes e etapas assíncronas ao longo de vários dias.",
+        id: "c3_4", num: 4, pt: "Procedência duvidosa", en: "Dubious Provenance", track: "missable", missable: true,
+        desc: "Negociação envolvendo uma estátua rara e o colecionador Benedict Halifax. Possui escolhas permanentes e etapas ao longo de vários dias.",
         steps: [
           "Escolha 1: ACEITE entregar a estátua a Benedict Halifax na 1ª oferta (ganha relógio Crowex Octane \"Bobby Ambrose\")",
-          "Follow-up assíncrono: Ligue repetidamente para Halifax (Notificações Importantes) nos dias seguintes até liberar \"Find Halifax\"",
-          "Escolha 2: No motel, escolha \"Confiar em Halifax\" (Trust)",
+          "Continuação: Ligue repetidamente para Halifax (Notificações Importantes) nos dias seguintes até liberar \"Encontre Halifax\"",
+          "Escolha 2: No motel, escolha \"Confiar em Halifax\"",
           "Escolha 3: POUPE Halifax no final → libera Vapid '32 Hustler e preserva Perfil Criminal"
         ],
         links: [{ type: "garage", id: "veh_hustler", label: "Vapid '32 Hustler" }, { type: "map", id: "pin_halifax", label: "Local no Mapa" }]
       },
       {
-        id: "c3_5", num: 5, pt: "A mãe sabe o que faz", en: "Mami Knows Best", track: "main",
+        id: "c3_5", num: 5, pt: "Mami sempre tem razão", en: "Mami Knows Best", track: "main",
         desc: "Encontro de família em Vice City: a mãe da Lucia quer tomar um café e colocar a conversa em dia. Missão narrativa sem escolhas perdíveis."
       },
       {
-        id: "c3_6", num: 6, pt: "Imobiliária South Leonida", en: "South Leonida Real Estate", track: "main",
+        id: "c3_6", num: 6, pt: "Imóveis do sul de Leonida", en: "South Leonida Real Estate", track: "main",
         desc: "Contato ligado ao mercado imobiliário de South Leonida que abre oportunidades de propriedades e negócios na região. Sem escolhas perdíveis."
       },
       {
@@ -2034,12 +2034,12 @@
         desc: "Avanço direto com Tyrone em La Perle na construção da linha de venda de narcóticos."
       },
       {
-        id: "c3_8", num: 8, pt: "Vem cá, gatinho", en: "Here, Kitty Kitty", track: "tyrone", unlock: "Tyrone (Narcóticos)",
+        id: "c3_8", num: 8, pt: "Se ficar o gato pega, se correr o gato come", en: "Here, Kitty Kitty", track: "tyrone", unlock: "Tyrone (Narcóticos)",
         desc: "Operação chave da linha do Tyrone que desbloqueia o apartamento dele em La Perle como receptador de valor ALTO para narcóticos (pagamento em dinheiro na hora).",
         links: [{ type: "map", id: "pin_tyrone", label: "Apt. do Tyrone" }]
       },
       {
-        id: "c3_9", num: 9, pt: "Laboratórios Kitty Litter", en: "Kitty Litter Labs", track: "tyrone",
+        id: "c3_9", num: 9, pt: "Acabe com a bala-gato", en: "Kitty Litter Labs", track: "tyrone",
         desc: "Continuação da operação ligada ao Tyrone e ao Dre'quan em Vice City."
       },
       {
@@ -2055,7 +2055,7 @@
         ]
       },
       {
-        id: "c3_12", num: 12, pt: "Destaque principal", en: "Top Billing", track: "yasmani",
+        id: "c3_12", num: 12, pt: "Hit na balada", en: "Top Billing", track: "yasmani",
         desc: "Avanço na linha do contato Boobie rumo à loja do receptador Yasmani em Little Cuba."
       },
       {
@@ -2064,7 +2064,7 @@
         steps: [
           "Concluir Hora do Boobie para liberar a loja do Yasmani em Little Cuba",
           "Fazer 1 trabalho de joalheria para Yasmani → desbloqueia a Snap Gun",
-          "Concluir 2 Payday Loan jobs para Yasmani → desbloqueia coleta direto na garagem (garage pickup)"
+          "Concluir 2 trabalhos de empréstimo a curto prazo para Yasmani → desbloqueia coleta direto na garagem"
         ],
         links: [{ type: "map", id: "pin_yasmani", label: "Loja do Yasmani" }]
       },
@@ -2073,24 +2073,24 @@
         desc: "Progressão de campanha apresentando novas figuras influentes da cidade. Sem perdíveis."
       },
       {
-        id: "c3_15", num: 15, pt: "Pego no flagra", en: "Caught Slipping", track: "main",
+        id: "c3_15", num: 15, pt: "No flagra", en: "Caught Slipping", track: "main",
         desc: "Missão de ação e campanha em Vice City. Sem perdíveis."
       },
       {
-        id: "c3_16", num: 16, pt: "Trânsito cruzado", en: "Crosstown Traffic", track: "randy",
+        id: "c3_16", num: 16, pt: "Tráfego em Transversal", en: "Crosstown Traffic", track: "randy",
         desc: "Etapa decisiva da linha Raul/Randy para liberar o clonador de chaves.",
         steps: [
-          "Concluir os objetivos do chamado do Raul em Trânsito cruzado",
+          "Concluir os objetivos do chamado do Raul em Tráfego em Transversal",
           "Checar todas as notificações e chamadas perdidas no celular para disparar a ligação do Randy (#18)"
         ]
       },
       {
-        id: "c3_17", num: 17, pt: "Verificação de crédito", en: "Credit Check", track: "randy", unlock: "Bloqueador de Tinta",
-        desc: "Missão tática que libera o Bloqueador de Tinta (Ink Blocker), essencial para faturar $90k–$100k no Banco Lombank na Rota Noturna.",
+        id: "c3_17", num: 17, pt: "Análise de crédito", en: "Credit Check", track: "randy", unlock: "Bloqueador de Tinta",
+        desc: "Missão tática que libera o Bloqueador de Tinta, essencial para faturar $90k–$100k no Banco Lombank na Rota Noturna.",
         links: [{ type: "map", id: "pin_stop5", label: "Banco Lombank" }]
       },
       {
-        id: "c3_18", num: 18, pt: "Roube um Zorruss para o Randy", en: "Steal Zorruss For Randy", track: "randy", unlock: "Key Cloner",
+        id: "c3_18", num: 18, pt: "Clonando chaves e fazendo grana", en: "Steal Zorruss For Randy", track: "randy", unlock: "Key Cloner",
         desc: "Missão do mecânico Randy em Ocean Beach que libera permanentemente o Clonador de Chaves.",
         steps: [
           "Ir até a garagem fechada do Hathaway Apartments (Ocean Beach) atrás do Granforma Zorrusso vermelho",
@@ -2112,52 +2112,52 @@
         desc: "Preparação técnica voltada a sistemas de segurança para a reta final do capítulo."
       },
       {
-        id: "c3_21", num: 21, pt: "Parceiros até o fim", en: "Ride or Die", track: "main",
+        id: "c3_21", num: 21, pt: "Vai ou racha", en: "Ride or Die", track: "main",
         desc: "Missão cooperativa centralizada na dupla Jason e Lucia. Sem perdíveis."
       },
       {
-        id: "c3_22", num: 22, pt: "Propriedade da empresa", en: "Company Property", track: "main", heistBonus: true,
+        id: "c3_22", num: 22, pt: "Propriedade privada", en: "Company Property", track: "main", heistBonus: true,
         desc: "Preparação direta para o golpe final do capítulo.",
         steps: [
-          "Concluir a operação mantendo os 3 explosivos intactos para garantir o pagamento máximo (~$150k) no Golpe do Cartel"
+          "Concluir a operação mantendo os 3 explosivos intactos para garantir o pagamento máximo (~$150k) no Golpe do cartel"
         ]
       },
       {
-        id: "c3_23", num: 23, pt: "O Elo Perdido", en: "The Missing Link", track: "missable", missable: true, heistBonus: true,
+        id: "c3_23", num: 23, pt: "Elo perdido", en: "The Missing Link", track: "missable", missable: true, heistBonus: true,
         desc: "Missão crítica com arma banhada a ouro perdível e impacto no pagamento do Golpe.",
         steps: [
           "Pegar a pistola dourada Monty's 1922 no chão da sala de fotos ANTES de encerrar/sair da área",
-          "NÃO executar Monty cedo para manter o pagamento máximo do Golpe do Cartel"
+          "NÃO executar Monty cedo para manter o pagamento máximo do Golpe do cartel"
         ],
         links: [{ type: "arsenal", id: "w_monty", label: "Monty's 1922" }]
       },
       {
-        id: "c3_24", num: 24, pt: "Palavra de Segurança", en: "Safe Word", track: "missable", missable: true, heistBonus: true,
+        id: "c3_24", num: 24, pt: "Palavra de segurança", en: "Safe Word", track: "missable", missable: true, heistBonus: true,
         desc: "Treinamento tático com arma lendária perdível no cofre e prática do golpe.",
         steps: [
           "Fazer um save manual antes de iniciar a missão",
           "Abrir o cofre de treinamento e coletar a pistola lendária Gil's Kalinga .50 antes de sair da área",
-          "Praticar o minigame do cofre para maximizar o lucro no Golpe do Cartel"
+          "Praticar o minigame do cofre para maximizar o lucro no Golpe do cartel"
         ],
         links: [{ type: "arsenal", id: "w_gils_kalinga", label: "Gil's Kalinga .50" }]
       },
       {
-        id: "c3_25", num: 25, pt: "Piolhos", en: "Cooties", track: "main",
+        id: "c3_25", num: 25, pt: "Viralizando", en: "Cooties", track: "main",
         desc: "Reta final do Capítulo 3. Sem itens perdíveis."
       },
       {
-        id: "c3_26", num: 26, pt: "Emparedado", en: "Bricked Up", track: "main",
+        id: "c3_26", num: 26, pt: "Tijolo por tijolo", en: "Bricked Up", track: "main",
         desc: "Penúltimo arco preparatório antes do encerramento do Capítulo 3. Sem perdíveis."
       },
       {
-        id: "c3_27", num: 27, pt: "Taxas ocultas", en: "Hidden Charges", track: "main", heistBonus: true,
+        id: "c3_27", num: 27, pt: "Cargas ocultas", en: "Hidden Charges", track: "main", heistBonus: true,
         desc: "Sabotagem estratégica ligada ao lucro final do golpe.",
         steps: [
-          "Explodir todas as 3 torres durante a missão para garantir o teto de ~$150.000 no Golpe do Cartel"
+          "Explodir todas as 3 torres durante a missão para garantir o teto de ~$150.000 no Golpe do cartel"
         ]
       },
       {
-        id: "c3_28", num: 28, pt: "O Golpe do Cartel", en: "The Cartel Heist", track: "main", missable: true,
+        id: "c3_28", num: 28, pt: "Golpe do cartel", en: "The Cartel Heist", track: "main", missable: true,
         desc: "Encerramento do Capítulo 3. Ponto de não-retorno para o apartamento de Del Rio Blvd e eventos com ampulheta.",
         steps: [
           "Fazer um save manual dedicado ANTES de iniciar",
@@ -2168,21 +2168,21 @@
     ];
 
     const SIDE_QUESTS_C3 = [
-      { id: "sq_halifax", title: "Follow-up: Find Halifax (Pós-#4)", track: "missable", desc: "Ligue repetidamente para Benedict Halifax nas Notificações Importantes nos dias seguintes à #4. Confie nele no motel e poupe-o no fim para ganhar o Vapid '32 Hustler.", links: [{ type: "garage", id: "veh_hustler", label: "Vapid '32 Hustler" }] },
-      { id: "sq_yago", title: "Corrida do Yago [AMPULHETA]", track: "missable", desc: "Sequência: Street Race → Bumper to Bumper → Race Against Yago (tempo limitado!). Vencer garante o Yago's Balero com decalque exclusivo e Nitro.", links: [{ type: "garage", id: "veh_balero", label: "Yago's Balero" }] },
+      { id: "sq_halifax", title: "Continuação: Encontre Halifax (Pós-#4)", track: "missable", desc: "Ligue repetidamente para Benedict Halifax nas Notificações Importantes nos dias seguintes à #4. Confie nele no motel e poupe-o no fim para ganhar o Vapid '32 Hustler.", links: [{ type: "garage", id: "veh_hustler", label: "Vapid '32 Hustler" }] },
+      { id: "sq_yago", title: "Corrida contra Yago [AMPULHETA]", track: "missable", desc: "Sequência: Participe de uma corrida de rua → Engarrafado → Mano a mano / Corrida contra Yago (tempo limitado!). Vencer garante o Yago's Balero com decalque exclusivo e Nitro.", links: [{ type: "garage", id: "veh_balero", label: "Yago's Balero" }] },
       { id: "sq_gym", title: "Academia com a Lucia [AMPULHETA]", track: "missable", desc: "Vá controlando o Jason junto com a Lucia até a academia. Atenda a ligação no dia seguinte — evento exclusivo por tempo limitado." },
-      { id: "sq_yasmani_jobs", title: "Trabalhos do Yasmani (Snap Gun + Coleta)", track: "yasmani", desc: "Após #13 (Hora do Boobie), faça 1 trabalho de joalheria para ganhar a Snap Gun e +2 Payday Loan jobs para liberar coleta direto na garagem.", links: [{ type: "map", id: "pin_yasmani", label: "Yasmani" }] },
-      { id: "sq_randy_list", title: "Lista de Carros do Randy", track: "randy", desc: "Após liberar o Key Cloner (#18), entregue carros raros (como o Pegassi Toros intacto por +$7.500 bônus) para faturar alto.", links: [{ type: "garage", id: "veh_toros", label: "Pegassi Toros" }] }
+      { id: "sq_yasmani_jobs", title: "Trabalhos do Yasmani (Snap Gun + Coleta)", track: "yasmani", desc: "Após #13 (Hora do Boobie), faça 1 trabalho de joalheria para ganhar a Snap Gun e +2 empréstimos a curto prazo para liberar coleta direto na garagem.", links: [{ type: "map", id: "pin_yasmani", label: "Yasmani" }] },
+      { id: "sq_randy_list", title: "Lista de desejos do Randy", track: "randy", desc: "Após liberar o Key Cloner (#18), entregue carros raros (como o Pegassi Toros intacto por +$7.500 bônus) para faturar alto.", links: [{ type: "garage", id: "veh_toros", label: "Pegassi Toros" }] }
     ];
 
     const MISSABLES_C3 = [
       { id: "miss_apt_92665", title: "Apartamento Del Rio Blvd (Código 92665) + Pfister Growler Rosa", sub: "Puzzle do laptop (Muffins / Rainha / 15) — apartamento fecha após Cap. 3.", link: { type: "garage", id: "veh_growler" } },
-      { id: "miss_halifax", title: "Linha do Halifax (#4 Proveniência duvidosa → Vapid '32 Hustler)", sub: "Aceitar 1ª oferta (Relógio Crowex), ligar nos dias seguintes, Confiar e Poupar.", link: { type: "missions", id: "c3_4" } },
-      { id: "miss_yago", title: "Corrida do Yago [AMPULHETA] → Yago's Balero", sub: "Street Race → Bumper to Bumper → Race Against Yago.", link: { type: "garage", id: "veh_balero" } },
+      { id: "miss_halifax", title: "Linha do Halifax (#4 Procedência duvidosa → Vapid '32 Hustler)", sub: "Aceitar 1ª oferta (Relógio Crowex), ligar nos dias seguintes, Confiar e Poupar.", link: { type: "missions", id: "c3_4" } },
+      { id: "miss_yago", title: "Corrida contra Yago [AMPULHETA] → Yago's Balero", sub: "Participe de uma corrida de rua → Engarrafado → Corrida contra Yago.", link: { type: "garage", id: "veh_balero" } },
       { id: "miss_gym", title: "Academia com a Lucia [Evento por tempo limitado]", sub: "Ir como Jason + Lucia à academia e atender a ligação no dia seguinte.", link: { type: "missions", id: "c3_5" } },
-      { id: "miss_monty", title: "Pistola Monty's 1922 (Missão #23 O Elo Perdido)", sub: "Pegar no chão da sala de fotos antes de sair + NÃO executar Monty cedo.", link: { type: "arsenal", id: "w_monty" } },
-      { id: "miss_gils", title: "Pistola Gil's Kalinga .50 (Missão #24 Palavra de Segurança)", sub: "Salvar antes e abrir o cofre de treinamento antes de sair.", link: { type: "arsenal", id: "w_gils_kalinga" } },
-      { id: "miss_cartel_max", title: "Lucro Máximo Golpe do Cartel (~$150k)", sub: "Manter 3 explosivos (#22), poupar Monty (#23), aprender cofre (#24), explodir 3 torres (#27).", link: { type: "missions", id: "c3_28" } }
+      { id: "miss_monty", title: "Pistola Monty's 1922 (Missão #23 Elo perdido)", sub: "Pegar no chão da sala de fotos antes de sair + NÃO executar Monty cedo.", link: { type: "arsenal", id: "w_monty" } },
+      { id: "miss_gils", title: "Pistola Gil's Kalinga .50 (Missão #24 Palavra de segurança)", sub: "Salvar antes e abrir o cofre de treinamento antes de sair.", link: { type: "arsenal", id: "w_gils_kalinga" } },
+      { id: "miss_cartel_max", title: "Lucro Máximo Golpe do cartel (~$150k)", sub: "Manter 3 explosivos (#22), poupar Monty (#23), aprender cofre (#24), explodir 3 torres (#27).", link: { type: "missions", id: "c3_28" } }
     ];
 
     const MISSIONS_C4 = [
@@ -2192,8 +2192,8 @@
         desc: "Mudança definitiva do apartamento de Bayside para a Suíte 701 do Y Hotel e apresentação ao concierge Santino.",
         steps: [
           "Fecha permanentemente o Apartamento de Bayside (garanta antes itens/linhas do Cap. 3)",
-          "Explorar tablet da Suíte 701: Call Personal Vehicle (teleporta já no volante na rua) e Private Driver Service",
-          "Se possuir Ultimate Edition, conferir o barco Shitzu Squalo no rio imediatamente à esquerda do hotel (traje de mergulho + baú pesado)"
+          "Explorar tablet da Suíte 701: Chamar Veículo Pessoal (teleporta já no volante na rua) e Motorista Particular",
+          "Se possuir a Edição Ultimate, conferir o barco Shitzu Squalo no rio imediatamente à esquerda do hotel (traje de mergulho + baú pesado)"
         ],
         links: [{ type: "map", id: "pin_yhotel", label: "Y Hotel (Suíte 701)" }, { type: "garage", id: "veh_squalo", label: "Shitzu Squalo" }]
       },
@@ -2202,14 +2202,14 @@
         desc: "Sequência narrativa de flashback focada no passado de Lucia. Desbloqueia o troféu Vice City, Baby! ao concluir #01 e #02."
       },
       {
-        id: "c4_3", num: 3, pt: "Dia na Piscina", en: "Pool Day", protagonist: "Jason + Lucia", contact: "Social", track: "missable", missable: true,
-        unlock: "Eddie Acosta + Pilot Pete",
+        id: "c4_3", num: 3, pt: "Dia de piscina", en: "Pool Day", protagonist: "Jason + Lucia", contact: "Social", track: "missable", missable: true,
+        unlock: "Eddie Acosta + Piloto Pete",
         desc: "Manhã na piscina e praia do Y Hotel, durante a qual um desconhecido aborda Jason no bar com um convite.",
         steps: [
-          "PERDÍVEL: Quando Eddie Acosta abordar Jason no bar da piscina, NÃO saia andando ignorando-o; responda para receber o número e o convite assíncrono",
-          "Após concluir, atender a ligação de Pilot Pete como Jason para abrir a linha aérea em Sundown Private Airfield"
+          "PERDÍVEL: Quando Eddie Acosta abordar Jason no bar da piscina, NÃO saia andando ignorando-o; responda para receber o número e o convite",
+          "Após concluir, atender a ligação do Piloto Pete como Jason para abrir a linha aérea em Sundown Private Airfield"
         ],
-        links: [{ type: "map", id: "pin_eddie_party", label: "Eddie Acosta" }, { type: "map", id: "pin_sundown", label: "Pilot Pete" }]
+        links: [{ type: "map", id: "pin_eddie_party", label: "Eddie Acosta" }, { type: "map", id: "pin_sundown", label: "Piloto Pete" }]
       },
       {
         id: "c4_4", num: 4, pt: "Carros da companhia", en: "Company Cars", protagonist: "Jason + Lucia", contact: "Santino & Valentina", track: "missable", missable: true,
@@ -2228,91 +2228,91 @@
         desc: "Reunião no escritório do advogado Abraham Gonzalez (Downtown) para tratar de novas identidades. Na recepção, diga que são amigos de Valentina, amiga de Raul.",
         steps: [
           "Concluir a reunião no escritório de Abe Gonzalez em Downtown",
-          "Alerta assíncrono (Ampulheta): circular por Hamlet como Lucia para acionar e concluir This Is a Free Call From… (Pick Up Shayna) antes que expire"
+          "Alerta com ampulheta: circular por Hamlet como Lucia para acionar e concluir Pegue Shayna (Chamada gratuita…) antes que expire"
         ],
         links: [{ type: "map", id: "pin_shayna", label: "Hamlet (Shayna)" }]
       },
       {
-        id: "c4_6", num: 6, pt: "Party Hard", en: "Party Hard", protagonist: "Jason + Lucia", contact: "Valentina & Andrés", track: "andres",
+        id: "c4_6", num: 6, pt: "Duro de festejar", en: "Party Hard", protagonist: "Jason + Lucia", contact: "Valentina & Andrés", track: "andres",
         desc: "Trabalho de segurança pessoal para o ator Andrés de León na inauguração do QG da Megamundo, evoluindo para extração armada.",
         steps: [
           "Proteger Andrés de León do VCIA/Little Cuba até o Megamundo HQ em Downtown",
-          "ETAPA ASSÍNCRONA OBRIGATÓRIA: Logo após concluir, abrir o app BuckMe e concluir Pay Abe's Fee (US$ 75.000 para Lucretia Law Group) para destravar a campanha"
+          "ETAPA OBRIGATÓRIA: Logo após concluir, abrir o app BuckMe e pagar os honorários de Abe (US$ 75.000 para Lucretia Law Group) para destravar a campanha"
         ]
       },
       {
-        id: "c4_7", num: 7, pt: "Heavy Lifting", en: "Heavy Lifting", protagonist: "Jason + Lucia", contact: "Raul & Karim", track: "raul",
+        id: "c4_7", num: 7, pt: "Carga pesada", en: "Heavy Lifting", protagonist: "Jason + Lucia", contact: "Raul & Karim", track: "raul",
         desc: "Coleta de disco rígido em Crosstown, entrega na casa flutuante de Raul e infiltração social na Ajax Gym seguida de tocaia noturna.",
         steps: [
-          "Concluir It's a Date! em dupla no Courtyard Bar (Stockyard) ANTES de avançar para Making Gainz",
-          "Aguardar ~2 dias no jogo pela ligação de Raul para Lucia (se não tocar, consulte o Protocolo Anti-Softlock no Painel Tático)"
+          "Concluir É um encontro! em dupla no Courtyard Bar (Stockyard) ANTES de avançar para Ganhando massa",
+          "Aguardar ~2 dias no jogo pela ligação de Raul para Lucia (se não tocar, consulte o Protocolo Anti-Trava no Painel Tático)"
         ],
         links: [{ type: "map", id: "pin_ajax_gym", label: "Ajax Gym" }, { type: "map", id: "pin_stockyard_hub", label: "Courtyard Bar" }]
       },
       {
-        id: "c4_8", num: 8, pt: "Photo/Shoot", en: "Photo/Shoot", protagonist: "Jason + Lucia", contact: "Dre'Quan", track: "drequan",
+        id: "c4_8", num: 8, pt: "Disparos fotográficos", en: "Photo/Shoot", protagonist: "Jason + Lucia", contact: "Dre'Quan", track: "drequan",
         unlock: "SMGs Real Dimez + $6k",
         desc: "Sessão de fotos aéreas para as Real Dimez em Tequesta, seguida de perseguição (helicóptero + moto) e resgate armado.",
         steps: [
           "Na perseguição, NÃO atire no carro líder",
           "Rende US$ 6.000 + Roxy's W-10 e Bae-Luxe's W-10 automaticamente",
-          "Assíncrono: aguardar alguns dias pelo SMS de Dre'Quan's Gift liberando a moto KD's Nagasaki SFB 1000 atrás do Pay 'n' Spray de La Perle"
+          "Aguardar alguns dias pelo SMS de Presente do Dre'Quan liberando a moto KD's Nagasaki SFB 1000 atrás do Pay 'n' Spray de La Perle"
         ],
         links: [{ type: "arsenal", id: "w_real_dimez_w10", label: "Roxy's & Bae-Luxe W-10" }, { type: "garage", id: "veh_kd_sfb1000", label: "KD's SFB 1000" }]
       },
       {
-        id: "c4_9", num: 9, pt: "Making Gainz", en: "Making Gainz", protagonist: "Lucia only", contact: "Raul / Nate", track: "raul",
-        unlock: "Trauma Floor + $7.500",
+        id: "c4_9", num: 9, pt: "Ganhando massa", en: "Making Gainz", protagonist: "Só Lucia", contact: "Raul / Nate", track: "raul",
+        unlock: "Ala de Trauma + $7.500",
         desc: "Infiltração de Lucia na Ajax Gym treinando com Nate para acessar a área reservada da equipe de Kordell Grant.",
         steps: [
-          "Criar Save Manual #2 (Pré-Separação) antes de iniciar — após esta missão, Jason e Lucia ficam separados no mundo aberto até VCIA Takedown (#25)",
-          "Escolha Accept vs Decline Steroids altera apenas cutscene/visual temporário (zero impacto em recompensas ou história)"
+          "Criar Save Manual #2 (Pré-Separação) antes de iniciar — após esta missão, Jason e Lucia ficam separados no mundo aberto até Turbulência no Aeroporto de Vice City (#25)",
+          "Escolher aceitar ou recusar os esteroides altera apenas cutscene/visual temporário (zero impacto em recompensas ou história)"
         ],
         links: [{ type: "map", id: "pin_ajax_gym", label: "Ajax Gym" }]
       },
       {
-        id: "c4_10", num: 10, pt: "Blood Sweat and Gear", en: "Blood Sweat and Gear", protagonist: "Lucia only", contact: "Nate & Kordell", track: "raul",
-        desc: "Primeira sessão de treino de Lucia dentro da área restrita Trauma Floor (3 estações de aparelhos). Diálogo final sem efeito mecânico.",
+        id: "c4_10", num: 10, pt: "Sangue, suor e ferro", en: "Blood Sweat and Gear", protagonist: "Só Lucia", contact: "Nate & Kordell", track: "raul",
+        desc: "Primeira sessão de treino de Lucia dentro da área restrita Ala de Trauma (3 estações de aparelhos). Diálogo final sem efeito mecânico.",
         steps: [
-          "Concluir as 3 estações de treino na Trauma Floor",
-          "Após concluir, alternar para Lucia, abrir o celular e executar Call Nate para liberar Cash Injections (#13)"
+          "Concluir as 3 estações de treino na Ala de Trauma",
+          "Após concluir, alternar para Lucia, abrir o celular e ligar para Nate para liberar Injeção de grana (#13)"
         ]
       },
       {
-        id: "c4_11", num: 11, pt: "Watch It", en: "Watch It", protagonist: "Jason only", contact: "Dre'Quan", track: "missable", missable: true,
+        id: "c4_11", num: 11, pt: "Da hora", en: "Watch It", protagonist: "Só Jason", contact: "Dre'Quan", track: "missable", missable: true,
         unlock: "Traje Nola Exclusivo",
         desc: "Jason auxilia Dre'Quan na escolha de visual em uma boutique para reunião com o promotor Royce Jones.",
         steps: [
-          "PERDÍVEL: Escolha rapidamente nos manequins entre Nola Relaxed Attire e Nola Refined Attire — você só mantém um traje (se o tempo acabar, recebe Refined)"
+          "PERDÍVEL: Escolha rapidamente nos manequins entre Traje Nola Despojado e Traje Nola Refinado — você só mantém um traje (se o tempo acabar, recebe o Refinado)"
         ]
       },
       {
-        id: "c4_12", num: 12, pt: "Amateur Hour", en: "Amateur Hour", protagonist: "Lucia only", contact: "Cisco", track: "raul",
-        desc: "Lucia troca de roupa na Trauma Floor e acompanha Francisco (Cisco) a Washington Island em um encontro que vira perseguição. Ordem livre com #13."
+        id: "c4_12", num: 12, pt: "Coisa de amador", en: "Amateur Hour", protagonist: "Só Lucia", contact: "Cisco", track: "raul",
+        desc: "Lucia troca de roupa na Ala de Trauma e acompanha Francisco (Cisco) a Washington Island em um encontro que vira perseguição. Ordem livre com #13."
       },
       {
-        id: "c4_13", num: 13, pt: "Cash Injections", en: "Cash Injections", protagonist: "Lucia only", contact: "Nate", track: "raul",
+        id: "c4_13", num: 13, pt: "Injeção de grana", en: "Cash Injections", protagonist: "Só Lucia", contact: "Nate", track: "raul",
         desc: "Lucia apoia Nate em ação comercial em Muscle Beach (Ocean Beach) e recupera seu veículo roubado em um motel.",
         steps: [
-          "Exige acionar Call Nate no celular de Lucia após #10",
-          "Tratar Nate de forma amigável desbloqueia a Slogan T-Shirt no guarda-roupa após o golpe (#25)"
+          "Exige ligar para Nate no celular de Lucia após #10",
+          "Tratar Nate de forma amigável desbloqueia a Camiseta Slogan no guarda-roupa após o golpe (#25)"
         ]
       },
       {
-        id: "c4_14", num: 14, pt: "Too Much Baggage", en: "Too Much Baggage", protagonist: "Jason only", contact: "Andrea", track: "raul",
+        id: "c4_14", num: 14, pt: "Mala sem alça", en: "Too Much Baggage", protagonist: "Só Jason", contact: "Andrea", track: "raul",
         desc: "Trabalho infiltrado como carregador de bagagens no Portão Norte do VCIA para plantar escuta no escritório de segurança. Acionada por Andrea ao entrar no quarto do Y Hotel como Jason pós-#09.",
-        links: [{ type: "map", id: "pin_vcia", label: "VCIA Airport" }]
+        links: [{ type: "map", id: "pin_vcia", label: "Aeroporto VCIA" }]
       },
       {
-        id: "c4_15", num: 15, pt: "Dirty Work", en: "Dirty Work", protagonist: "Jason + Lucia", contact: "Raul & Andrea", track: "raul",
-        desc: "Vigilância fotográfica conjunta no Velvet Palm Motel (Tequesta) para reunir material contra Raina. Dispara a etapa assíncrona Nate Will Be in Touch."
+        id: "c4_15", num: 15, pt: "Tá de sacanagem", en: "Dirty Work", protagonist: "Jason + Lucia", contact: "Raul & Andrea", track: "raul",
+        desc: "Vigilância fotográfica conjunta no Velvet Palm Motel (Tequesta) para reunir material contra Raina. Dispara o contato posterior de Nate."
       },
       {
-        id: "c4_16", num: 16, pt: "Babá de marmanjo", en: "Adventures in Babysitting", protagonist: "Jason only", contact: "Andrés de León", track: "andres",
-        desc: "Segurança noturna acompanhando Andrés na boate The Vault. Quando ele sumir, procure na última cabine do banheiro após a pista. Dispara Rafa's Kidnapping."
+        id: "c4_16", num: 16, pt: "Babá de marmanjo", en: "Adventures in Babysitting", protagonist: "Só Jason", contact: "Andrés de León", track: "andres",
+        desc: "Segurança noturna acompanhando Andrés na boate The Vault. Quando ele sumir, procure na última cabine do banheiro após a pista. Dispara o sequestro de Rafa."
       },
       {
-        id: "c4_17", num: 17, pt: "À prova de frescuras", en: "Fresh Evidence", protagonist: "Jason only", contact: "Dre'Quan", track: "drequan",
+        id: "c4_17", num: 17, pt: "À prova de frescuras", en: "Fresh Evidence", protagonist: "Só Jason", contact: "Dre'Quan", track: "drequan",
         desc: "Infiltração furtiva na mansão de Dante Fresh (Sabal Circle) usando Snap Gun, carne crua da geladeira para distrair o tigre e fuga de lancha.",
         steps: [
           "Levar Snap Gun para entrar na mansão e pegar carne crua na geladeira para o tigre",
@@ -2323,8 +2323,8 @@
         id: "c4_18", num: 18, pt: "Brincadeira de criança", en: "Child's Play", protagonist: "Jason + Lucia", contact: "Andrés de León", track: "andres",
         desc: "Resgate coordenado do filho de Andrés na fábrica de cimento ao sul do VCIA (troféu Assuntos de Família).",
         steps: [
-          "Evite demorar demais para não perder pontos do Criminal Profile",
-          "Decisão final (Spare ou Kill Gustavo) é puramente estética — mesmo troféu e recompensas"
+          "Evite demorar demais para não perder pontos do Perfil Criminal",
+          "Decisão final (poupar ou matar Gustavo) é puramente estética — mesmo troféu e recompensas"
         ]
       },
       {
@@ -2332,56 +2332,56 @@
         unlock: "Reta Final VCIA ($40k)",
         desc: "Lucia atua em assalto a carro-forte com Kordell enquanto Jason invade a base rival em Salton (com Snap Gun) para fotografar o quadro branco.",
         steps: [
-          "CORTE IRREVERSÍVEL: Criar Save Manual #3 e concluir Bad Driver! (Felipe) ANTES de iniciar esta missão",
+          "CORTE IRREVERSÍVEL: Criar Save Manual #3 e concluir Má conduta! (Felipe) ANTES de iniciar esta missão",
           "Rende US$ 40.000 e libera as 4 preparações finais (#20–#23)"
         ],
         links: [{ type: "map", id: "pin_felipe", label: "Felipe (Millport)" }]
       },
       {
-        id: "c4_20", num: 20, pt: "Circuito fechado", en: "Close Surveillance", protagonist: "Jason only", contact: "Karim", track: "raul",
+        id: "c4_20", num: 20, pt: "Circuito fechado", en: "Close Surveillance", protagonist: "Só Jason", contact: "Karim", track: "raul",
         desc: "Operação com drone a partir da van de Karim em Ocean Beach para seguir Nate e Cisco até o Apto. 405 sem ser detectado.",
         steps: [
-          "Retornar o drone intacto à van de Karim ao final rende o bônus Professional no Criminal Profile"
+          "Retornar o drone intacto à van de Karim ao final rende o bônus Profissional no Perfil Criminal"
         ]
       },
       {
-        id: "c4_21", num: 21, pt: "Delivery Method", en: "Delivery Method", protagonist: "Jason only", contact: "Andrea", track: "raul", heistBonus: true,
+        id: "c4_21", num: 21, pt: "Opção de entrega", en: "Delivery Method", protagonist: "Só Jason", contact: "Andrea", track: "raul", heistBonus: true,
         desc: "Infiltração disfarçada no prédio do Transport Security Services (TSS), acionando o alarme de incêndio para validar a credencial de Lucia.",
         steps: [
-          "Hackear o banco de dados TSS garante passagem limpa de Lucia na checagem de segurança em VCIA Takedown (pagamento final segue fixo em $250k)"
+          "Hackear o banco de dados TSS garante passagem limpa de Lucia na checagem de segurança em Turbulência no Aeroporto de Vice City (pagamento final segue fixo em $250k)"
         ]
       },
       {
-        id: "c4_22", num: 22, pt: "Team Building", en: "Team Building", protagonist: "Lucia only", contact: "Kordell", track: "raul",
+        id: "c4_22", num: 22, pt: "Formação de quadril", en: "Team Building", protagonist: "Só Lucia", contact: "Kordell", track: "raul",
         desc: "Lucia acompanha Kordell a um clube de luta clandestino para recrutamento de equipe. Ordem flexível com #20, #21 e #23."
       },
       {
         id: "c4_23", num: 23, pt: "Catering completo", en: "Fully Catered", protagonist: "Jason / Lucia", contact: "Raul & Andrea", track: "raul",
-        desc: "Roubo de caminhão de catering na Plane & Simple Catering (Hangares Norte do VCIA) e entrega no Terminal Vanaro. Dispara Heist Plans in Place.",
-        links: [{ type: "map", id: "pin_vcia", label: "VCIA Airport" }]
+        desc: "Roubo de caminhão de catering na Plane & Simple Catering (Hangares Norte do VCIA) e entrega no Terminal Vanaro. Prepara o início do golpe.",
+        links: [{ type: "map", id: "pin_vcia", label: "Aeroporto VCIA" }]
       },
       {
-        id: "c4_24", num: 24, pt: "Destaques", en: "Headliners", protagonist: "Jason + Lucia", contact: "Dre'Quan & Real Dimez", track: "missable", missable: true,
+        id: "c4_24", num: 24, pt: "Atrações principais", en: "Headliners", protagonist: "Jason + Lucia", contact: "Dre'Quan & Real Dimez", track: "missable", missable: true,
         unlock: "K17 + Schutzen + $85k",
         desc: "Festa de lançamento das Real Dimez no Club VYB: triagem de VIPs por Jason, gestão por Lucia e confrontos nos bastidores (troféu DWNFALL).",
         steps: [
           "Criar Save Manual #4 antes de iniciar",
-          "VIPs (escolha 3 de 5) para combo máximo (US$ 85.000 + 60.900.150 impressões): Donatello Lambrini + Game Developer + Jimmy De Santa",
-          "Confronto com Bush: continuar socando → Violent | largar soco-inglês → Restrained",
-          "PERDÍVEL: No fim do show escolha Stay in Club (Cross/A), entre pela porta Storage à esquerda das escadas e pegue a pistola DWNPLY's K17 no chão; pós-missão libera o carro DWNPLY's Schutzen no Pay 'n' Spray de Stockyard"
+          "VIPs (escolha 3 de 5) para combo máximo (US$ 85.000 + 60.900.150 impressões): Donatello Lambrini + Desenvolvedor de Jogos + Jimmy De Santa",
+          "Confronto com Bush: continuar socando → Violento | largar soco-inglês → Contido",
+          "PERDÍVEL: No fim do show escolha Ficar na boate (X/A), entre pela porta Depósito (Storage) à esquerda das escadas e pegue a pistola DWNPLY's K17 no chão; pós-missão libera o carro DWNPLY's Schutzen no Pay 'n' Spray de Stockyard"
         ],
         links: [{ type: "arsenal", id: "w_dwnply_k17", label: "DWNPLY's K17" }, { type: "garage", id: "veh_dwnply_schutzen", label: "DWNPLY's Schutzen" }, { type: "map", id: "pin_club_vyb", label: "Club VYB" }]
       },
       {
-        id: "c4_25", num: 25, pt: "VCIA Takedown", en: "VCIA Takedown", protagonist: "Jason + Lucia", contact: "Raul (GRANDE GOLPE)", track: "missable", missable: true, heistBonus: true,
+        id: "c4_25", num: 25, pt: "Turbulência no Aeroporto de Vice City", en: "VCIA Takedown", protagonist: "Jason + Lucia", contact: "Raul (GRANDE GOLPE)", track: "missable", missable: true, heistBonus: true,
         unlock: "US$ 250k + Reunião + Cofres",
         desc: "Grande golpe coordenado no Aeroporto Internacional de Vice City alternando infiltração de Lucia e travessia furtiva cronometrada (5 min) de Jason nos telhados.",
         steps: [
-          "Pagamento fixo em US$ 250.000 (BuckMe) + troféu Operação Hi-Jacked + encerra a separação de Jason e Lucia + abre That's Where the Money Is… (8 Grandes Cofres)",
-          "PERDÍVEL: Na defesa final terrestre como Jason (Defend Andrea), pegue a LMG única Francisco's LMG 6 no chão ao lado do caminhão acidentado antes de entrar na van",
-          "Pós-golpe (Tie Up Loose Ends): faça os Grandes Cofres, confira a Slogan T-Shirt de Lucia (se amigável com Nate), grave o Save Manual #5 e só retorne a ligação de Valentina quando quiser o envelope de Sunset em minutos"
+          "Pagamento fixo em US$ 250.000 (BuckMe) + troféu Operação Hi-Jacked + encerra a separação de Jason e Lucia + abre É aí que está o dinheiro… (8 Grandes Cofres)",
+          "PERDÍVEL: Na defesa final terrestre como Jason (Defender Andrea), pegue a LMG única Francisco's LMG 6 no chão ao lado do caminhão acidentado antes de entrar na van",
+          "Pós-golpe (Resolver pendências): faça os Grandes Cofres, confira a Camiseta Slogan de Lucia (se amigável com Nate), grave o Save Manual #5 e só retorne a ligação de Valentina quando quiser o envelope de Tarde (#26) em minutos"
         ],
-        links: [{ type: "arsenal", id: "w_francisco_lmg6", label: "Francisco's LMG 6" }, { type: "map", id: "pin_vcia", label: "VCIA Airport" }, { type: "map", id: "pin_cafe_orquidea", label: "Café Orquídea" }]
+        links: [{ type: "arsenal", id: "w_francisco_lmg6", label: "Francisco's LMG 6" }, { type: "map", id: "pin_vcia", label: "Aeroporto VCIA" }, { type: "map", id: "pin_cafe_orquidea", label: "Café Orquídea" }]
       },
       {
         id: "c4_26", num: 26, pt: "Tarde", en: "Sunset", protagonist: "Jason + Lucia", contact: "Raul", track: "missable", missable: true,
@@ -2394,56 +2394,56 @@
         links: [{ type: "arsenal", id: "w_rauls_cqb556", label: "Raul's CQB 556" }, { type: "arsenal", id: "w_rauls_heist556", label: "Raul's Heist 556" }, { type: "map", id: "pin_marina_ob", label: "Marina Ocean Beach" }]
       },
       {
-        id: "c4_27", num: 27, pt: "Começando do Zero", en: "Starting From Zero", protagonist: "Jason + Lucia", contact: "Transição Cap. 5", track: "main",
-        desc: "Fuga sob alerta policial na cidade com contas BuckMe congeladas temporariamente (saldo volta integral +US$ 50k no Cap. 5). Troféu No topo do mundo, Ma; emenda direto em Bird in the Hand.",
+        id: "c4_27", num: 27, pt: "Estaca zero", en: "Starting From Zero", protagonist: "Jason + Lucia", contact: "Transição Cap. 5", track: "main",
+        desc: "Fuga sob alerta policial na cidade com contas BuckMe congeladas temporariamente (saldo volta integral +US$ 50k no Cap. 5). Troféu No topo do mundo, Ma; emenda direto em Mais vale um na mão.",
         steps: [
-          "O teste interativo final no terraço não altera finais, recompensas nem o Criminal Profile"
+          "O teste interativo final no terraço não altera finais, recompensas nem o Perfil Criminal"
         ]
       }
     ];
 
     const SIDE_QUESTS_C4 = [
-      { id: "sq4_shayna", title: "Pick Up Shayna (This Is a Free Call From…) [AMPULHETA]", track: "missable", desc: "Lucia only pós-#05: dirija por Hamlet até receber o chamado e vá direto à prisão. Saqueie cozinha/quarto (~$1.5k), escolha Talk Her Down e elimine os 3 rivais (~$5k em carga) em vez de negociar (~$1.2k). Expira se adiada!", links: [{ type: "map", id: "pin_shayna", label: "Hamlet" }] },
-      { id: "sq4_felipe", title: "Bad Driver! → Collect Felipe's Gift [ANTES DE #19]", track: "missable", desc: "Aparece após #06 (se Cap. 3 não teve Perfect Heist): bar em Millport antes de Power Play (#19). Poupar Felipe rende bônus Restrained e o carro único Felipe's Declasse '80 Impaler na capela do Lost Heaven Cemetery.", links: [{ type: "garage", id: "veh_felipe_impaler", label: "Felipe's '80 Impaler" }, { type: "map", id: "pin_felipe", label: "Millport" }] },
-      { id: "sq4_eddie", title: "Attend Eddie Acosta's Party [SOLO • ANTES DE #26]", track: "missable", desc: "Responda a Eddie no bar em Pool Day (#03) e compareça sozinho em Heathcliff Heights dias depois. No terraço, RECUSE SEMPRE o NFT de $50k/$20k (sem retorno) e fuja de moto pelos painéis solares.", links: [{ type: "map", id: "pin_eddie_party", label: "Heathcliff Heights" }] },
-      { id: "sq4_date", title: "It's a Date! (Jason + Lucia) [ANTES DE #09]", track: "missable", desc: "Marcada automaticamente no Courtyard Bar (Stockyard) após Heavy Lifting (#07). Faça em dupla antes da separação em Making Gainz (#09): basta comprar 1 bebida e sair para a rua.", links: [{ type: "map", id: "pin_stockyard_hub", label: "Courtyard Bar" }] },
-      { id: "sq4_drequan_gift", title: "Dre'Quan's Gift → KD's Nagasaki SFB 1000", track: "drequan", desc: "Após Photo/Shoot (#08), aguarde o SMS de Dre'Quan indicando a moto atrás do Ronald's Auto Repair (Pay 'n' Spray de La Perle). Registre por $3.150 antes de Sunset.", links: [{ type: "garage", id: "veh_kd_sfb1000", label: "KD's SFB 1000" }, { type: "map", id: "pin_tyrone", label: "La Perle" }] },
-      { id: "sq4_big_vaults", title: "That's Where the Money Is… (8 Grandes Cofres)", track: "raul", desc: "SMS de Yasmani pós-VCIA Takedown (#25) para encontro no Café Orquídea (Ocean Beach). Libera os 8 Grandes Cofres ($780k–$1.23M/ciclo) e dicas de carros-fortes ($10k). Não use Retry/Checkpoint (risco de bug da van).", links: [{ type: "map", id: "pin_cafe_orquidea", label: "Café Orquídea" }] },
-      { id: "sq4_pilot_pete", title: "Linha Pilot Pete (Passing the Torch + 4 Entregas)", track: "freeroam", desc: "Jason only pós-Pool Day (#03) em Sundown Private Airfield: paga $12k + fuzil perdível Pete's KZ-59 (porta vermelha nos fundos, cofre 3718) e +4 entregas aéreas pagando $20k cada ($92k total).", links: [{ type: "arsenal", id: "w_petes_kz59", label: "Pete's KZ-59" }, { type: "map", id: "pin_sundown", label: "Sundown Airfield" }] }
+      { id: "sq4_shayna", title: "Pegue Shayna (Chamada Gratuita…) [AMPULHETA]", track: "missable", desc: "Só Lucia pós-#05: dirija por Hamlet até receber o chamado e vá direto à prisão. Saqueie cozinha/quarto (~$1.5k), escolha acalmá-la e elimine os 3 rivais (~$5k em carga) em vez de negociar (~$1.2k). Expira se adiada!", links: [{ type: "map", id: "pin_shayna", label: "Hamlet" }] },
+      { id: "sq4_felipe", title: "Má conduta! → Presente do Felipe [ANTES DE #19]", track: "missable", desc: "Aparece após #06 (se Cap. 3 não teve golpe perfeito): bar em Millport antes de Cabo de guerra (#19). Poupar Felipe rende bônus Contido e o carro único Felipe's Declasse '80 Impaler na capela do Lost Heaven Cemetery.", links: [{ type: "garage", id: "veh_felipe_impaler", label: "Felipe's '80 Impaler" }, { type: "map", id: "pin_felipe", label: "Millport" }] },
+      { id: "sq4_eddie", title: "Compareça à festa de Eddie Acosta [SOLO • ANTES DE #26]", track: "missable", desc: "Responda a Eddie no bar em Dia de piscina (#03) e compareça sozinho em Heathcliff Heights dias depois. No terraço, RECUSE SEMPRE o NFT de $50k/$20k (sem retorno) e fuja de moto pelos painéis solares.", links: [{ type: "map", id: "pin_eddie_party", label: "Heathcliff Heights" }] },
+      { id: "sq4_date", title: "É um encontro! (Jason + Lucia) [ANTES DE #09]", track: "missable", desc: "Marcada automaticamente no Courtyard Bar (Stockyard) após Carga pesada (#07). Faça em dupla antes da separação em Ganhando massa (#09): basta comprar 1 bebida e sair para a rua.", links: [{ type: "map", id: "pin_stockyard_hub", label: "Courtyard Bar" }] },
+      { id: "sq4_drequan_gift", title: "Presente do Dre'Quan → KD's Nagasaki SFB 1000", track: "drequan", desc: "Após Disparos fotográficos (#08), aguarde o SMS de Dre'Quan indicando a moto atrás do Ronald's Auto Repair (Pay 'n' Spray de La Perle). Registre por $3.150 antes de Tarde (#26).", links: [{ type: "garage", id: "veh_kd_sfb1000", label: "KD's SFB 1000" }, { type: "map", id: "pin_tyrone", label: "La Perle" }] },
+      { id: "sq4_big_vaults", title: "É aí que está o dinheiro… (8 Grandes Cofres)", track: "raul", desc: "SMS de Yasmani pós-Turbulência no Aeroporto de Vice City (#25) para encontro no Café Orquídea (Ocean Beach). Libera os 8 Grandes Cofres ($780k–$1.23M/ciclo) e dicas de carros-fortes ($10k). Não use Tentar Novamente / Checkpoint (risco de bug da van).", links: [{ type: "map", id: "pin_cafe_orquidea", label: "Café Orquídea" }] },
+      { id: "sq4_pilot_pete", title: "A Última Milha — Piloto Pete (Passando o Bastão + 4 Entregas)", track: "freeroam", desc: "Só Jason pós-Dia de piscina (#03) em Sundown Private Airfield: paga $12k + fuzil perdível Pete's KZ-59 (porta vermelha nos fundos, cofre 3718) e +4 entregas aéreas pagando $20k cada ($92k total).", links: [{ type: "arsenal", id: "w_petes_kz59", label: "Pete's KZ-59" }, { type: "map", id: "pin_sundown", label: "Sundown Airfield" }] }
     ];
 
     const FOLLOWUPS_C4 = [
-      { id: "sq4_fu_randy", title: "Randy's Wish List → Delivery Day → Raul's Tempesta", track: "raul", desc: "Company Cars (#04) libera o 6º alvo (Piccia Furia), depois ¡Dale Mamba!, Mansion Thrax e Delivery Day ($25k + troféu). Em seguida Randy libera Collect the Tempesta em Balsero (Raul's Tempesta + Domestic Timbers Garage grátis).", links: [{ type: "garage", id: "veh_rauls_tempesta", label: "Raul's Tempesta" }, { type: "map", id: "pin_domestic_timbers", label: "Domestic Timbers" }] },
-      { id: "sq4_fu_yasmani", title: "Trabalhos do Yasmani (Prevenção de Softlock + Dicas)", track: "andres", desc: "Concluir todas as joalherias e ao menos 2 Payday Loans amplia margem de pagamento, libera venda de dicas de carros-fortes ($10k) e previne o bug de softlock de Raul pós-#07.", links: [{ type: "map", id: "pin_yasmani", label: "Yasmani" }] },
-      { id: "sq4_fu_tyrone", title: "Tyrone: 20 Laboratórios Kitty Litter → Tyrone's W-10", track: "drequan", desc: "Destruir os 20 laboratórios ($2k–$2.5k cada) e finalizar Spin On This rende troféu, melhora cotações de narcóticos e entrega a SMG única Tyrone's W-10.", links: [{ type: "arsenal", id: "w_tyrones_w10", label: "Tyrone's W-10" }] },
-      { id: "sq4_fu_billy", title: "Linha de Billy → Hometown Heroes ($10.000)", track: "freeroam", desc: "Termina no Thrillbilly Mud Club pagando $10.000 + troféu The Lone Rider. Recomenda-se fazer antes de Making Gainz (#09) ou após VCIA Takedown (#25), pois envolve ambos." },
-      { id: "sq4_fu_andy", title: "Série Andy / Cellerica → Puff Puff Pass (Lucia only)", track: "freeroam", desc: "Finaliza em Belville pagando $10.000 (inclui reembolso da taxa de $5.000) e libera o troféu Road to Rehabilitation." },
-      { id: "sq4_fu_audacity", title: "Papa Audacity → The Audacity (Tequesta)", track: "freeroam", desc: "Salve manualmente antes da festa no Neo Paloma Apartments e VENDA todos os 5.000 DacityCoin no topo da rampa (~$5,05 = ~$25.250) ANTES de subir na moto, pois o ativo zera após o salto." },
-      { id: "sq4_fu_vogel", title: "Bret Vogel (Veteran Hunted) & Dodos Rising", track: "freeroam", desc: "Jason ao norte de Dawson Dam rende a sniper Killtelligence SM-69 (9º trabalho libera Shrewsbury SMS-01 nas lojas Expanded). Dodos Rising paga $5.000." }
+      { id: "sq4_fu_randy", title: "Lista de desejos do Randy → Dia de entrega → Raul's Tempesta", track: "raul", desc: "Carros da companhia (#04) libera o 6º alvo (Piccia Furia), depois ¡Dale Mamba!, Thrax da mansão e Dia de entrega ($25k + troféu). Em seguida Randy libera Colete o Tempesta em Balsero (Raul's Tempesta + Domestic Timbers Garage grátis).", links: [{ type: "garage", id: "veh_rauls_tempesta", label: "Raul's Tempesta" }, { type: "map", id: "pin_domestic_timbers", label: "Domestic Timbers" }] },
+      { id: "sq4_fu_yasmani", title: "Trabalhos do Yasmani (Prevenção de Trava + Dicas)", track: "andres", desc: "Concluir todas as joalherias e ao menos 2 empréstimos a curto prazo amplia margem de pagamento, libera venda de dicas de carros-fortes ($10k) e previne o bug de trava de progresso de Raul pós-#07.", links: [{ type: "map", id: "pin_yasmani", label: "Yasmani" }] },
+      { id: "sq4_fu_tyrone", title: "Tyrone: Acabe com a bala-gato (20 Labs) → Tyrone's W-10", track: "drequan", desc: "Destruir os 20 laboratórios ($2k–$2.5k cada) e finalizar Gire isso rende troféu, melhora cotações de narcóticos e entrega a SMG única Tyrone's W-10.", links: [{ type: "arsenal", id: "w_tyrones_w10", label: "Tyrone's W-10" }] },
+      { id: "sq4_fu_billy", title: "Linha do Billy → Heróis locais ($10.000)", track: "freeroam", desc: "Termina no Thrillbilly Mud Club pagando $10.000 + troféu The Lone Rider. Recomenda-se fazer antes de Ganhando massa (#09) ou após Turbulência no Aeroporto de Vice City (#25), pois envolve ambos." },
+      { id: "sq4_fu_andy", title: "Série Andy / Cellerica → Puxa, prende, passa (Só Lucia)", track: "freeroam", desc: "Finaliza em Belville pagando $10.000 (inclui reembolso da taxa de $5.000) e libera o troféu Rumo à Reabilitação." },
+      { id: "sq4_fu_audacity", title: "Papai Audácia → AudaCity (Tequesta)", track: "freeroam", desc: "Salve manualmente antes da festa no Neo Paloma Apartments e VENDA todos os 5.000 DacityCoin no topo da rampa (~$5,05 = ~$25.250) ANTES de subir na moto, pois o ativo zera após o salto." },
+      { id: "sq4_fu_vogel", title: "Bret Vogel (Veteranos de caça) & Dodo, Levante-se!", track: "freeroam", desc: "Jason ao norte de Dawson Dam rende a sniper Killtelligence SM-69 (9º trabalho libera Shrewsbury SMS-01 nas lojas expandidas). Dodo, Levante-se! paga $5.000." }
     ];
 
     const MISSABLES_C4 = [
-      { id: "miss4_eddie", title: "Attend Eddie Acosta's Party (Gatilho em #03 Pool Day)", sub: "Responder a Eddie no bar da piscina e ir sozinho em Heathcliff Heights (recuse o NFT).", cutoff: "Antes de #26 Sunset", link: { type: "missions", id: "c4_3" } },
-      { id: "miss4_company_cars", title: "2 Carros Gratuitos (Company Cars #04)", sub: "Escolha permanente sem replay: Pfister Comet S2 + Grotti Carbonizzare / Baller ST-D / Kamacho.", cutoff: "Durante #04", link: { type: "missions", id: "c4_4" } },
-      { id: "miss4_shayna", title: "Pick Up Shayna [AMPULHETA] (Pós-#05 Lawyer Up)", sub: "Dirigir por Hamlet como Lucia e ir direto à prisão; eliminar os 3 rivais rende ~$5k.", cutoff: "Expira rápido", link: { type: "map", id: "pin_shayna" } },
-      { id: "miss4_petes_kz59", title: "Fuzil Pete's KZ-59 + Cofre 3718 (Pilot Pete)", sub: "Porta vermelha nos fundos do hangar de Sundown Airfield em Passing the Torch antes de decolar.", cutoff: "Na 1ª missão de Pete", link: { type: "arsenal", id: "w_petes_kz59" } },
-      { id: "miss4_date", title: "It's a Date! (Jason + Lucia no Courtyard Bar)", sub: "Ir em dupla após #07 Heavy Lifting, comprar 1 bebida e sair para a rua.", cutoff: "Antes de #09 Making Gainz", link: { type: "missions", id: "c4_7" } },
-      { id: "miss4_nola", title: "Traje Exclusivo Nola (Relaxed ou Refined)", sub: "Escolher rápido nos manequins durante #11 Watch It (timeout entrega Refined).", cutoff: "Durante #11", link: { type: "missions", id: "c4_11" } },
-      { id: "miss4_felipe", title: "Bad Driver! → Felipe's Declasse '80 Impaler", sub: "Sem Perfect Heist no Cap. 3: bar em Millport, Poupar Felipe e coletar na capela do cemitério.", cutoff: "ANTES de #19 Power Play", link: { type: "garage", id: "veh_felipe_impaler" } },
-      { id: "miss4_headliners", title: "Combo VIP ($85k) + DWNPLY's K17 (#24 Headliners)", sub: "VIPs: Donatello + Game Dev + Jimmy De Santa; no fim escolher Stay in Club → porta Storage.", cutoff: "Durante #24", link: { type: "arsenal", id: "w_dwnply_k17" } },
-      { id: "miss4_francisco_lmg", title: "Francisco's LMG 6 (#25 VCIA Takedown)", sub: "Pegar no chão ao lado do caminhão acidentado em Defend Andrea antes de entrar na van.", cutoff: "Durante #25", link: { type: "arsenal", id: "w_francisco_lmg6" } },
-      { id: "miss4_slogan_shirt", title: "Slogan T-Shirt (Lucia)", sub: "Tratar Nate amigavelmente na trilha da academia e retirar no guarda-roupa após #25.", cutoff: "Antes de #26 Sunset", link: { type: "missions", id: "c4_13" } },
-      { id: "miss4_dragon_furia", title: "Piccia Dragon Gate Furia (Valet do Y Hotel)", sub: "Focus Mode no lobby buscando barulho amarelo do hóspede bêbado; registrar ($36.250).", cutoff: "ANTES de #26 Sunset", link: { type: "garage", id: "veh_dragon_furia" } },
-      { id: "miss4_kd_squalo", title: "KD's Nagasaki SFB 1000 & Shitzu Squalo (Ultimate)", sub: "Registrar moto em La Perle ($3.150) e reivindicar barco no rio ao lado do Y Hotel.", cutoff: "Antes de #26 Sunset", link: { type: "garage", id: "veh_kd_sfb1000" } },
-      { id: "miss4_raul_rifles", title: "Raul's CQB 556 & Raul's Heist 556 (#26 Sunset)", sub: "Abrir armário de armas no barco-casa de Raul durante Sunset e confirmar na roda de armas.", cutoff: "Durante #26 Sunset", link: { type: "arsenal", id: "w_rauls_cqb556" } }
+      { id: "miss4_eddie", title: "Compareça à festa de Eddie Acosta (Gatilho em #03 Dia de piscina)", sub: "Responder a Eddie no bar da piscina e ir sozinho em Heathcliff Heights (recuse o NFT).", cutoff: "Antes de #26 Tarde", link: { type: "missions", id: "c4_3" } },
+      { id: "miss4_company_cars", title: "2 Carros Gratuitos (#04 Carros da companhia)", sub: "Escolha permanente sem replay: Pfister Comet S2 + Grotti Carbonizzare / Baller ST-D / Kamacho.", cutoff: "Durante #04", link: { type: "missions", id: "c4_4" } },
+      { id: "miss4_shayna", title: "Pegue Shayna [AMPULHETA] (Pós-#05 Assistência jurídica)", sub: "Dirigir por Hamlet como Lucia e ir direto à prisão; eliminar os 3 rivais rende ~$5k.", cutoff: "Expira rápido", link: { type: "map", id: "pin_shayna" } },
+      { id: "miss4_petes_kz59", title: "Fuzil Pete's KZ-59 + Cofre 3718 (Piloto Pete)", sub: "Porta vermelha nos fundos do hangar de Sundown Airfield em Passando o Bastão antes de decolar.", cutoff: "Na 1ª missão de Pete", link: { type: "arsenal", id: "w_petes_kz59" } },
+      { id: "miss4_date", title: "É um encontro! (Jason + Lucia no Courtyard Bar)", sub: "Ir em dupla após #07 Carga pesada, comprar 1 bebida e sair para a rua.", cutoff: "Antes de #09 Ganhando massa", link: { type: "missions", id: "c4_7" } },
+      { id: "miss4_nola", title: "Traje Exclusivo Nola (Despojado ou Refinado)", sub: "Escolher rápido nos manequins durante #11 Da hora (tempo esgotado entrega o Refinado).", cutoff: "Durante #11", link: { type: "missions", id: "c4_11" } },
+      { id: "miss4_felipe", title: "Má conduta! → Felipe's Declasse '80 Impaler", sub: "Sem golpe perfeito no Cap. 3: bar em Millport, Poupar Felipe e coletar na capela do cemitério.", cutoff: "ANTES de #19 Cabo de guerra", link: { type: "garage", id: "veh_felipe_impaler" } },
+      { id: "miss4_headliners", title: "Combo VIP ($85k) + DWNPLY's K17 (#24 Atrações principais)", sub: "VIPs: Donatello + Desenvolvedor + Jimmy De Santa; no fim escolher Ficar na boate → porta Depósito.", cutoff: "Durante #24", link: { type: "arsenal", id: "w_dwnply_k17" } },
+      { id: "miss4_francisco_lmg", title: "Francisco's LMG 6 (#25 Turbulência no Aeroporto de Vice City)", sub: "Pegar no chão ao lado do caminhão acidentado em Defender Andrea antes de entrar na van.", cutoff: "Durante #25", link: { type: "arsenal", id: "w_francisco_lmg6" } },
+      { id: "miss4_slogan_shirt", title: "Camiseta Slogan (Lucia)", sub: "Tratar Nate amigavelmente na trilha da academia e retirar no guarda-roupa após #25.", cutoff: "Antes de #26 Tarde", link: { type: "missions", id: "c4_13" } },
+      { id: "miss4_dragon_furia", title: "Piccia Dragon Gate Furia (Manobrista do Y Hotel)", sub: "Modo Foco no lobby buscando barulho amarelo do hóspede bêbado; registrar ($36.250).", cutoff: "ANTES de #26 Tarde", link: { type: "garage", id: "veh_dragon_furia" } },
+      { id: "miss4_kd_squalo", title: "KD's Nagasaki SFB 1000 & Shitzu Squalo (Ultimate)", sub: "Registrar moto em La Perle ($3.150) e reivindicar barco no rio ao lado do Y Hotel.", cutoff: "Antes de #26 Tarde", link: { type: "garage", id: "veh_kd_sfb1000" } },
+      { id: "miss4_raul_rifles", title: "Raul's CQB 556 & Raul's Heist 556 (#26 Tarde)", sub: "Abrir armário de armas no barco-casa de Raul durante Tarde e confirmar na roda de armas.", cutoff: "Durante #26 Tarde", link: { type: "arsenal", id: "w_rauls_cqb556" } }
     ];
 
     const MANUAL_SAVES_C4 = [
-      { id: "save_c4_1", num: "Slot 1", title: "Abertura Cap. 4 (Pós-#01 Ocean Beach)", desc: "Antes de #03 Pool Day e #04 Company Cars — protege o contato com Eddie Acosta e a escolha definitiva dos 2 carros grátis." },
-      { id: "save_c4_2", num: "Slot 2", title: "Pré-Separação (Antes de #07 / #09)", desc: "Preserva o mundo aberto em dupla para It's a Date! e atividades conjuntas antes da separação em Making Gainz." },
-      { id: "save_c4_3", num: "Slot 3", title: "Pré-Power Play (Antes de #19)", desc: "Garante a janela final da missão perdível Bad Driver! (Felipe) e o carro Felipe's '80 Impaler." },
-      { id: "save_c4_4", num: "Slot 4", title: "Pré-Headliners / VCIA Takedown (Antes de #24)", desc: "Protege o combo VIP de $85k e as armas perdíveis DWNPLY's K17 (#24) e Francisco's LMG 6 (#25)." },
-      { id: "save_c4_5", num: "Slot 5", title: "Ponto de Não Retorno (Tie Up Loose Ends)", desc: "Criado após #25 VCIA Takedown e ANTES de retirar o envelope na recepção principal do Y Hotel para #26 Sunset." }
+      { id: "save_c4_1", num: "Slot 1", title: "Abertura Cap. 4 (Pós-#01 Ocean Beach)", desc: "Antes de #03 Dia de piscina e #04 Carros da companhia — protege o contato com Eddie Acosta e a escolha definitiva dos 2 carros grátis." },
+      { id: "save_c4_2", num: "Slot 2", title: "Pré-Separação (Antes de #07 / #09 Ganhando massa)", desc: "Preserva o mundo aberto em dupla para É um encontro! e atividades conjuntas antes da separação em Ganhando massa." },
+      { id: "save_c4_3", num: "Slot 3", title: "Pré-Cabo de guerra (Antes de #19)", desc: "Garante a janela final da missão perdível Má conduta! (Felipe) e o carro Felipe's '80 Impaler." },
+      { id: "save_c4_4", num: "Slot 4", title: "Pré-Atrações principais / Aeroporto (Antes de #24)", desc: "Protege o combo VIP de $85k e as armas perdíveis DWNPLY's K17 (#24) e Francisco's LMG 6 (#25)." },
+      { id: "save_c4_5", num: "Slot 5", title: "Ponto de Não-Retorno (Resolver pendências → #26 Tarde)", desc: "Criado após #25 Turbulência no Aeroporto de Vice City e ANTES de retirar o envelope na recepção principal do Y Hotel para #26 Tarde." }
     ];
 
     const BIG_VAULTS_C4 = [
@@ -2458,23 +2458,23 @@
     ];
 
     const PERMANENT_BUFFS = [
-      { id: "buff_serum", stat: "+Max HP", who: "1 personagem (quem injetar)", title: "Soro Experimental — Mill Station Radar Base", desc: "Entre pelo telhado ou cerca sul em Grassrivers. Na mesa médica está o soro (ao lado da Hostile Super 400 e Boomer no telhado).", pinId: "pin_millstation" },
-      { id: "buff_circles_hell", stat: "+Max HP", who: "1 personagem (quem conclui)", title: "Circles of Hell (Defeat Satan)", desc: "Vá sozinho à garagem com luz vermelha \"Welcome to Hellhole\" na Gellhorn Ave à noite (22h–04h); responda \"Rock on\" e \"It's good\", vença em North Kelly County e pegue a Hellspawn Comshot 12 no trono.", pinId: "pin_hellhole" },
-      { id: "buff_final_flush", stat: "+Max Stamina", who: "Ambos (volte com o 2º)", title: "The Final Flush (No Flushers)", desc: "Escaneie cartaz #NOFLUSHERS (Corsair Key), responda \"TRUTH\", encontre Dr. Merle no Frank's Waffles → Estação de Esgoto em Gloriana Key. Dê descarga em si mesmo ANTES de sair!", pinId: "pin_final_flush" },
-      { id: "buff_alien", stat: "+HP / +Stamina / +Focus", who: "Leve ambos no aeródromo", title: "Alien Abduction (Alien Dreams)", desc: "De madrugada (~02h) perto do Starlet Motel, siga o carro com faróis piscando e a trilha de roupas; durma até o sonho alienígena e conclua o resgate (troféu The Truth Is Out There).", pinId: "pin_hellhole" },
-      { id: "buff_strawberry", stat: "+Max Stamina", who: "1 personagem", title: "Kyle's Mutated Strawberry", desc: "Escaneie o panfleto fora do Starlet Motel, faça o voo agrícola em McKittrick Farm e ESCOLHA \"Eat\" quando Kyle oferecer o morango mutante.", pinId: "pin_gellhorn" },
-      { id: "buff_mushroom", stat: "+Max Stamina", who: "1 personagem", title: "Mushroom Obstacle Course", desc: "Canteiro de obras a leste do Lake Tallaloko (norte de Millport): encontre o contêiner \"???\" e complete o parkour sobre caixas e troncos.", pinId: "pin_tallaloko" },
-      { id: "buff_brainwash", stat: "+Max Focus + Pistola", who: "1 personagem", title: "Brainwashing Program (Project Rumba)", desc: "Bunkers em Sharktooth Island: restaure energia, ative os dois botões do hangar e sente na cadeira diante da TV (colete a Brainwasher 1922 ao voltar).", pinId: "pin_sharktooth" },
-      { id: "buff_iguana", stat: "+Max Focus", who: "1 personagem", title: "Iguana Shooting Challenge", desc: "Vença os três ecologistas no desafio de tiro a iguanas nos campos próximos a Port Gellhorn.", pinId: "pin_gellhorn" },
-      { id: "buff_ranges", stat: "+Max Focus + Desbloqueios", who: "Quem conclui (+1%/tentativa)", title: "Griffin Shooting Range & Rodger's Ranch", desc: "Ouro nos 18 desafios em Griffin (Balsero) e nos 24 de Rodger's Ranch (perto de Port Gellhorn); libera Pocketblast DSG e Nightmare KZ-59.", pinId: "pin_balsero" }
+      { id: "buff_serum", stat: "+Vida Máx.", who: "1 personagem (quem injetar)", title: "Soro Experimental — Base de Radar Mill Station", desc: "Entre pelo telhado ou cerca sul em Grassrivers. Na mesa médica está o soro (ao lado da Hostile Super 400 e Boomer no telhado).", pinId: "pin_millstation" },
+      { id: "buff_circles_hell", stat: "+Vida Máx.", who: "1 personagem (quem conclui)", title: "Derrote Satanás (Círculos do Inferno)", desc: "Vá sozinho à garagem com luz vermelha \"Welcome to Hellhole\" na Gellhorn Ave à noite (22h–04h); responda \"Rock on\" e \"It's good\", vença em North Kelly County e pegue a Hellspawn Comshot 12 no trono.", pinId: "pin_hellhole" },
+      { id: "buff_final_flush", stat: "+Vigor Máx.", who: "Ambos (volte com o 2º)", title: "A descarga final (Sem Descarga)", desc: "Escaneie cartaz #NOFLUSHERS (Corsair Key), responda \"TRUTH\", encontre Dr. Merle no Frank's Waffles → Estação de Esgoto em Gloriana Key. Dê descarga em si mesmo ANTES de sair!", pinId: "pin_final_flush" },
+      { id: "buff_alien", stat: "+Vida / +Vigor / +Foco", who: "Leve ambos no aeródromo", title: "Abdução por OVNIs (Sonhos Alienígenas)", desc: "De madrugada (~02h) perto do Starlet Motel, siga o carro com faróis piscando e a trilha de roupas; durma até o sonho alienígena e conclua o resgate (troféu A Verdade Está Lá Fora).", pinId: "pin_hellhole" },
+      { id: "buff_strawberry", stat: "+Vigor Máx.", who: "1 personagem", title: "Morango Mutante do Kyle (Parça...?)", desc: "Escaneie o panfleto fora do Starlet Motel, faça o voo agrícola em McKittrick Farm e ESCOLHA \"Comer\" quando Kyle oferecer o morango mutante.", pinId: "pin_gellhorn" },
+      { id: "buff_mushroom", stat: "+Vigor Máx.", who: "1 personagem", title: "Excursão aos Cogumelos (Percurso de Obstáculos)", desc: "Canteiro de obras a leste do Lago Tallaloko (norte de Millport): encontre o contêiner \"???\" e complete o parkour sobre caixas e troncos.", pinId: "pin_tallaloko" },
+      { id: "buff_brainwash", stat: "+Foco Máx. + Pistola", who: "1 personagem", title: "Projeto Rumba (Lavagem Cerebral)", desc: "Bunkers em Sharktooth Island: restaure energia, ative os dois botões do hangar e sente na cadeira diante da TV (colete a Brainwasher 1922 ao voltar).", pinId: "pin_sharktooth" },
+      { id: "buff_iguana", stat: "+Foco Máx.", who: "1 personagem", title: "Desafio de Tiro às Iguanas", desc: "Vença os três ecologistas no desafio de tiro a iguanas nos campos próximos a Port Gellhorn.", pinId: "pin_gellhorn" },
+      { id: "buff_ranges", stat: "+Foco Máx. + Desbloqueios", who: "Quem conclui (+1%/tentativa)", title: "Estandes de Tiro (Griffin & Rancho Rodger)", desc: "Ouro nos 18 desafios em Griffin (Balsero) e nos 24 de Rodger's Ranch (perto de Port Gellhorn); libera Pocketblast DSG e Nightmare KZ-59.", pinId: "pin_balsero" }
     ];
 
     const COMPANY_CARS_MATRIX = [
-      { name: "Pfister Comet S2", origin: "Company Cars (Grátis)", speed: "7.8", accel: "8.0", offroad: "3.6", strength: "3.0", bags: "2", rec: true },
-      { name: "Grotti Carbonizzare", origin: "Company Cars (Grátis)", speed: "6.3", accel: "7.1", offroad: "3.6", strength: "3.0", bags: "2", rec: true },
-      { name: "Pfister '88 Comet", origin: "Company Cars (Grátis)", speed: "6.2", accel: "6.4", offroad: "4.6", strength: "3.0", bags: "2", rec: false },
-      { name: "Gallivanter Baller ST-D", origin: "Company Cars (Grátis)", speed: "5.3", accel: "6.4", offroad: "5.0", strength: "3.0", bags: "6", rec: false },
-      { name: "Canis Kamacho", origin: "Company Cars (Grátis)", speed: "3.7", accel: "4.7", offroad: "6.7", strength: "6.2", bags: "6", rec: false },
+      { name: "Pfister Comet S2", origin: "Carros da companhia (Grátis)", speed: "7.8", accel: "8.0", offroad: "3.6", strength: "3.0", bags: "2", rec: true },
+      { name: "Grotti Carbonizzare", origin: "Carros da companhia (Grátis)", speed: "6.3", accel: "7.1", offroad: "3.6", strength: "3.0", bags: "2", rec: true },
+      { name: "Pfister '88 Comet", origin: "Carros da companhia (Grátis)", speed: "6.2", accel: "6.4", offroad: "4.6", strength: "3.0", bags: "2", rec: false },
+      { name: "Gallivanter Baller ST-D", origin: "Carros da companhia (Grátis)", speed: "5.3", accel: "6.4", offroad: "5.0", strength: "3.0", bags: "6", rec: false },
+      { name: "Canis Kamacho", origin: "Carros da companhia (Grátis)", speed: "3.7", accel: "4.7", offroad: "6.7", strength: "6.2", bags: "6", rec: false },
       { name: "Pegassi Charred Toros", origin: "La Perle ($8.950 reg.)", speed: "6.8", accel: "7.9", offroad: "5.2", strength: "3.0", bags: "6", rec: false },
       { name: "Pegassi Toros (Cap. 3)", origin: "Referência do App", speed: "6.0", accel: "7.0", offroad: "5.1", strength: "3.0", bags: "6", rec: false },
       { name: "Vapid Rumpo / '98 Burrito", origin: "Vans Comerciais", speed: "3.4", accel: "—", offroad: "—", strength: "—", bags: "10", rec: false }
@@ -2492,7 +2492,7 @@
       {
         id: "w_gils_kalinga", chapter: 3, name: "Gil's Kalinga .50", type: "pistol_heavy", finish: "gold", track: "missable",
         role: "Arma Curta 1 (Jason FINAL)", owner: "Jason", timing: "Missão #24 (Perdível)",
-        location: "Cofre de treinamento — Missão #24 (Palavra de Segurança / Safe Word)",
+        location: "Cofre de treinamento — Missão #24 (Palavra de segurança)",
         codes: "Salvar antes da #24", pinId: "pin_downtown", missionId: "c3_24",
         desc: "Pistola lendária de impacto extremo. Mata inimigos com colete em um tiro. Atenção: precisa abrir o cofre antes de sair da área da missão.",
         stats: { DMG: 7.0, ACC: 4.3, HND: 7.9, RNG: 5.0, MAG: 7 }
@@ -2564,7 +2564,7 @@
       {
         id: "w_monty", chapter: 3, name: "Monty's 1922 (Dourada)", type: "pistol_heavy", finish: "gold", track: "missable",
         role: "Coleção Dourada / Lucia Final", owner: "Lucia / Coleção", timing: "Missão #23 (Perdível)",
-        location: "Chão da sala de fotos — Missão #23 (O Elo Perdido / The Missing Link)",
+        location: "Chão da sala de fotos — Missão #23 (Elo perdido)",
         codes: "Pegar ANTES de sair da sala", pinId: "pin_littlehaiti", missionId: "c3_23",
         desc: "Uma das 5 armas banhadas a ouro permanentes do Armário da Ammu-Nation. Perdível se encerrar o objetivo sem coletá-la.",
         stats: { DMG: 5.4, ACC: 6.0, HND: 7.5, RNG: 4.6, MAG: 12 }
@@ -2638,7 +2638,7 @@
         role: "Escopeta CQB (Lucia + Buff HP)", owner: "Jason / Lucia", timing: "Cap. 4 — Evento Noturno (Perdível)",
         location: "North Port Gellhorn: garagem luz vermelha \"Welcome to Hellhole\" (22h–04h); responda \"Rock on\" / \"It's good\", vença em North Kelly e pegue no trono",
         codes: "22h–04h • Pegar no trono!", pinId: "pin_hellhole",
-        desc: "Escopeta semi-auto de altíssimo dano (7.7) ligada ao evento secreto Circles of Hell (+Max HP permanente para quem concluir).",
+        desc: "Escopeta semi-auto de altíssimo dano (7.7) ligada ao evento secreto Derrote Satanás (+Vida Máx. permanente para quem concluir).",
         stats: { DMG: 7.7, ACC: 4.2, HND: 4.0, RNG: 2.5, MAG: 7 }
       },
       {
@@ -2667,48 +2667,48 @@
       },
       {
         id: "w_petes_kz59", chapter: 4, name: "Pete's KZ-59", type: "rifle_assault", finish: "tactical", track: "missable",
-        role: "Fuzil Único (Pilot Pete)", owner: "Jason", timing: "Cap. 4 — Passing the Torch (Perdível)",
+        role: "Fuzil Único (Piloto Pete)", owner: "Jason", timing: "Cap. 4 — Passando o Bastão (Perdível)",
         location: "Sundown Private Airfield (Waning Sands): porta vermelha nos fundos do hangar, sobre a mesa antes de decolar",
         codes: "Cofre: 3718", pinId: "pin_sundown",
-        desc: "Assault Rifle único perdível se concluir Passing the Torch sem entrar pela porta vermelha nos fundos do hangar.",
+        desc: "Assault Rifle único perdível se concluir Passando o Bastão sem entrar pela porta vermelha nos fundos do hangar.",
         stats: { DMG: 5.4, ACC: 5.5, HND: 5.7, RNG: 6.1, MAG: 30 }
       },
       {
         id: "w_real_dimez_w10", chapter: 4, name: "Roxy's W-10 & Bae-Luxe's W-10", type: "smg_pocket", finish: "gold", track: "drequan",
-        role: "Par de SMGs Real Dimez", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #08 Photo/Shoot",
-        location: "Recompensa automática dupla ao concluir a missão #08 Photo/Shoot em Tequesta",
+        role: "Par de SMGs Real Dimez", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #08 Disparos fotográficos",
+        location: "Recompensa automática dupla ao concluir a missão #08 Disparos fotográficos em Tequesta",
         codes: "", pinId: "pin_tequesta", missionId: "c4_8",
         desc: "Par de Micro SMGs exclusivas com acabamento roxo-rosa zebra das Real Dimez.",
         stats: { DMG: 4.2, ACC: 3.2, HND: 7.5, RNG: 3.5, MAG: 20 }
       },
       {
         id: "w_dwnply_k17", chapter: 4, name: "DWNPLY's K17", type: "pistol_heavy", finish: "gold", track: "missable",
-        role: "Pistola Única (Headliners #24)", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #24 (Perdível)",
-        location: "Club VYB (Missão #24 Headliners): escolha Stay in Club, passe pela porta Storage à esquerda das escadas até a sala dos fundos",
-        codes: "Stay in Club → Porta Storage", pinId: "pin_club_vyb", missionId: "c4_24",
+        role: "Pistola Única (Atrações principais #24)", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #24 (Perdível)",
+        location: "Club VYB (Missão #24 Atrações principais): escolha Ficar na boate, passe pela porta Depósito (Storage) à esquerda das escadas até a sala dos fundos",
+        codes: "Ficar na boate → Porta Depósito", pinId: "pin_club_vyb", missionId: "c4_24",
         desc: "Service Pistol única branca e dourada. Perdível se sair do clube sem entrar na sala dos fundos após o show.",
         stats: { DMG: 4.0, ACC: 4.5, HND: 8.2, RNG: 4.1, MAG: 20 }
       },
       {
         id: "w_francisco_lmg6", chapter: 4, name: "Francisco's LMG 6", type: "lmg", finish: "dark", track: "missable",
-        role: "LMG Definitiva (VCIA #25)", owner: "Jason", timing: "Cap. 4 — Missão #25 (Perdível)",
-        location: "VCIA Airport (Missão #25 VCIA Takedown): na defesa final terrestre como Jason (Defend Andrea), no chão junto ao caminhão acidentado",
+        role: "LMG Definitiva (Aeroporto #25)", owner: "Jason", timing: "Cap. 4 — Missão #25 (Perdível)",
+        location: "Aeroporto VCIA (Missão #25 Turbulência no Aeroporto de Vice City): na defesa final terrestre como Jason (Defender Andrea), no chão junto ao caminhão acidentado",
         codes: "Pegar ANTES de entrar na van", pinId: "pin_vcia", missionId: "c4_25",
         desc: "Metralhadora leve 7.62x51mm de 100 disparos com acabamento dark tan camuflado. Perdível ao entrar na van de fuga!",
         stats: { DMG: 6.8, ACC: 3.9, HND: 2.0, RNG: 6.5, MAG: 100 }
       },
       {
         id: "w_rauls_cqb556", chapter: 4, name: "Raul's CQB 556", type: "rifle_assault", finish: "tactical", track: "missable",
-        role: "Carabina CQB (Sunset #26)", owner: "Lucia / Jason", timing: "Cap. 4 — Missão #26 (Confirmar)",
-        location: "Barco-casa de Raul na Marina de Ocean Beach (Missão #26 Sunset): armário de armas antes da fuga",
+        role: "Carabina CQB (Tarde #26)", owner: "Lucia / Jason", timing: "Cap. 4 — Missão #26 (Confirmar)",
+        location: "Barco-casa de Raul na Marina de Ocean Beach (Missão #26 Tarde): armário de armas antes da fuga",
         codes: "Confirmar na roda de armas", pinId: "pin_marina_ob", missionId: "c4_26",
         desc: "Carabina 5.56mm com ótimo manuseio (6.9) e carregador estendido de 40 balas.",
         stats: { DMG: 5.0, ACC: 5.7, HND: 6.9, RNG: 5.6, MAG: 40 }
       },
       {
         id: "w_rauls_heist556", chapter: 4, name: "Raul's Heist 556", type: "rifle_assault", finish: "dark", track: "missable",
-        role: "Carabina Tática (Sunset #26)", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #26 (Confirmar)",
-        location: "Mesmo armário de armas no barco-casa de Raul durante a missão #26 Sunset junto da CQB 556",
+        role: "Carabina Tática (Tarde #26)", owner: "Jason / Lucia", timing: "Cap. 4 — Missão #26 (Confirmar)",
+        location: "Mesmo armário de armas no barco-casa de Raul durante a missão #26 Tarde junto da CQB 556",
         codes: "Confirmar na roda de armas", pinId: "pin_marina_ob", missionId: "c4_26",
         desc: "Carabina 5.56mm de alta precisão e alcance equilibrada para confrontos pesados no Cap. 5.",
         stats: { DMG: 5.0, ACC: 6.5, HND: 6.5, RNG: 6.5, MAG: 30 }
@@ -2748,15 +2748,15 @@
       },
       {
         id: "veh_hustler", chapter: 3, name: "Vapid '32 Hustler", category: "hotrod", color: "#E11D48", track: "missable",
-        tag: "PERDÍVEL — Follow-up #4", location: "Galpão do Benedict Halifax (Linha da Missão #4)",
-        prereq: "Missão #4 + Find Halifax (Confiar & Poupar)", prereqLink: { type: "missions", id: "c3_4" },
+        tag: "PERDÍVEL — Continuação #4", location: "Galpão do Benedict Halifax (Linha da Missão #4)",
+        prereq: "Missão #4 + Encontre Halifax (Confiar & Poupar)", prereqLink: { type: "missions", id: "c3_4" },
         stats: "Hot Rod Clássico Único • Exclusivo da escolha pacífica com Halifax",
         cost: "Registro: $21.900 | Venda: $5.825", pinId: "pin_halifax"
       },
       {
         id: "veh_balero", chapter: 3, name: "Yago's Balero (c/ Nitro)", category: "racer", color: "#E11D48", track: "missable",
-        tag: "PERDÍVEL — Ampulheta", location: "Linha de corridas do Yago (Street Race → Bumper to Bumper → Race Against Yago)",
-        prereq: "Vencer Race Against Yago [Ampulheta]", prereqLink: { type: "missions", id: "c3_5" },
+        tag: "PERDÍVEL — Ampulheta", location: "Linha de corridas do Yago (Participe de uma corrida de rua → Engarrafado → Corrida contra Yago)",
+        prereq: "Vencer Corrida contra Yago [Ampulheta]", prereqLink: { type: "missions", id: "c3_5" },
         stats: "Street Racer Tunado • Decalque exclusivo + Nitro instalado",
         cost: "Registro Pay 'n' Spray: $4.000", pinId: "pin_viceport"
       },
@@ -2775,79 +2775,79 @@
         cost: "Clonável via Key Cloner", pinId: "pin_zorrusso"
       },
       {
-        id: "veh_comet_s2", chapter: 4, name: "Pfister Comet S2 (Company Cars)", category: "super", color: "#7C3AED", track: "missable",
-        tag: "GRÁTIS — Melhor Escolha #04", location: "Status Auto Imports (Bayside) durante #04 Company Cars + Valet do Y Hotel",
-        prereq: "Missão #04 Company Cars (Escolha Permanente)", prereqLink: { type: "missions", id: "c4_4" },
-        stats: "Speed 7.8 • Accel 8.0 • Asphalt 7.2 • 2 bolsas • Mais veloz da concessionária",
+        id: "veh_comet_s2", chapter: 4, name: "Pfister Comet S2 (Carros da companhia)", category: "super", color: "#7C3AED", track: "missable",
+        tag: "GRÁTIS — Melhor Escolha #04", location: "Status Auto Imports (Bayside) durante #04 Carros da companhia + Manobrista do Y Hotel",
+        prereq: "Missão #04 Carros da companhia (Escolha Permanente)", prereqLink: { type: "missions", id: "c4_4" },
+        stats: "Veloc. 7.8 • Acel. 8.0 • Asfalto 7.2 • 2 bolsas • Mais veloz da concessionária",
         cost: "US$ 0 (economiza $31.250 de registro)", pinId: "pin_status_auto"
       },
       {
-        id: "veh_carbonizzare", chapter: 4, name: "Grotti Carbonizzare (Company Cars)", category: "coupe", color: "#0284C7", track: "missable",
-        tag: "GRÁTIS — 2ª Vaga #04", location: "Status Auto Imports (Bayside) durante #04 Company Cars (ou Baller ST-D / Kamacho)",
-        prereq: "Missão #04 Company Cars (Escolha Permanente)", prereqLink: { type: "missions", id: "c4_4" },
-        stats: "Speed 6.3 • Accel 7.1 • Asphalt 6.0 • 2 bolsas • 2º esportivo mais rápido",
+        id: "veh_carbonizzare", chapter: 4, name: "Grotti Carbonizzare (Carros da companhia)", category: "coupe", color: "#0284C7", track: "missable",
+        tag: "GRÁTIS — 2ª Vaga #04", location: "Status Auto Imports (Bayside) durante #04 Carros da companhia (ou Baller ST-D / Kamacho)",
+        prereq: "Missão #04 Carros da companhia (Escolha Permanente)", prereqLink: { type: "missions", id: "c4_4" },
+        stats: "Veloc. 6.3 • Acel. 7.1 • Asfalto 6.0 • 2 bolsas • 2º esportivo mais rápido",
         cost: "US$ 0 (economiza $28.300 de registro)", pinId: "pin_status_auto"
       },
       {
         id: "veh_dragon_furia", chapter: 4, name: "Piccia Dragon Gate Furia", category: "super", color: "#E11D48", track: "missable",
-        tag: "PERDÍVEL em #26 Sunset", location: "Entrada do valet do Y Hotel (Ocean Beach) — hóspede bêbado discutindo (Focus Mode no lobby)",
+        tag: "PERDÍVEL em #26 Tarde", location: "Entrada do manobrista do Y Hotel (Ocean Beach) — hóspede bêbado discutindo (Modo Foco no lobby)",
         prereq: "Cap. 4 ativo (Y Hotel) • Destrancado (Advanced Tracker)", prereqLink: { type: "missions", id: "c4_1" },
         stats: "Super Standout (pintura carpas/cerejeiras) • Mais veloz que o Furia padrão",
         cost: "Registro: $36.250 (exige repintura) | Venda Randy: $30k (NÃO venda após registrar)", pinId: "pin_yhotel"
       },
       {
         id: "veh_felipe_impaler", chapter: 4, name: "Felipe's Declasse '80 Impaler", category: "hotrod", color: "#E11D48", track: "missable",
-        tag: "PERDÍVEL em #19 Power Play", location: "Capela próxima ao Lost Heaven Cemetery (Millport, Lummox County)",
-        prereq: "Sem Perfect Heist Cap. 3 → Bad Driver! antes de #19 → Poupar Felipe", prereqLink: { type: "missions", id: "c4_19" },
+        tag: "PERDÍVEL em #19 Cabo de guerra", location: "Capela próxima ao Lost Heaven Cemetery (Millport, Lummox County)",
+        prereq: "Sem golpe perfeito no Cap. 3 → Má conduta! antes de #19 → Poupar Felipe", prereqLink: { type: "missions", id: "c4_19" },
         stats: "Sedan / Muscle Único sem rastreador • Exclusivo ao poupar Felipe",
         cost: "Registro Pay 'n' Spray: $1.050 (modelo base $3.500)", pinId: "pin_felipe"
       },
       {
         id: "veh_kd_sfb1000", chapter: 4, name: "KD's Nagasaki SFB 1000", category: "bike", color: "#EA580C", track: "drequan",
         tag: "Moto Standout (Dre'Quan)", location: "Atrás do Pay 'n' Spray de La Perle (Ronald's Auto Repair & Body Shop)",
-        prereq: "Concluir #08 Photo/Shoot + aguardar SMS de Dre'Quan's Gift", prereqLink: { type: "missions", id: "c4_8" },
-        stats: "Sports Bike Standout (iridescente + mods) • Speed 7.1 (até 8.2 full-mod)",
-        cost: "Registro: $3.150 (registre logo antes de Sunset)", pinId: "pin_tyrone"
+        prereq: "Concluir #08 Disparos fotográficos + aguardar SMS de Presente do Dre'Quan", prereqLink: { type: "missions", id: "c4_8" },
+        stats: "Moto Esportiva Única (iridescente + modificações) • Veloc. 7.1 (até 8.2 máx.)",
+        cost: "Registro: $3.150 (registre logo antes de Tarde)", pinId: "pin_tyrone"
       },
       {
         id: "veh_dwnply_schutzen", chapter: 4, name: "Benefactor DWNPLY's Schutzen", category: "coupe", color: "#EC4899", track: "drequan",
-        tag: "Standout Pós-#24", location: "Entrada do Pay 'n' Spray de Stockyard (ao lado da Vice Vinyl, qualquer hora)",
-        prereq: "Concluir #24 Headliners • Eliminar 2 guardas (destrancado, Advanced Tracker)", prereqLink: { type: "missions", id: "c4_24" },
-        stats: "Conversível Standout rosa/grafite • Speed 6.7 • Accel 7.1",
+        tag: "Único Pós-#24", location: "Entrada do Pay 'n' Spray de Stockyard (ao lado da Vice Vinyl, qualquer hora)",
+        prereq: "Concluir #24 Atrações principais • Eliminar 2 guardas (destrancado, Rastreador Avançado)", prereqLink: { type: "missions", id: "c4_24" },
+        stats: "Conversível Único rosa/grafite • Veloc. 6.7 • Acel. 7.1",
         cost: "Registro no Pay 'n' Spray ao lado: $9.500", pinId: "pin_schutzen"
       },
       {
         id: "veh_rauls_tempesta", chapter: 4, name: "Pegassi Raul's Tempesta", category: "super", color: "#059669", track: "raul",
-        tag: "Grátis + Garagem Balsero", location: "Domestic Timbers Garage em Balsero (Collect the Tempesta)",
-        prereq: "Concluir Randy's Wish List + Delivery Day → Collect the Tempesta", prereqLink: { type: "missions", id: "c4_4" },
-        stats: "Super Standout verde-limão com bônus Off-Road exclusivo (não troque body kit/rodas!)",
+        tag: "Grátis + Garagem Balsero", location: "Domestic Timbers Garage em Balsero (Colete o Tempesta)",
+        prereq: "Concluir Lista de desejos do Randy + Dia de entrega → Colete o Tempesta", prereqLink: { type: "missions", id: "c4_4" },
+        stats: "Supercarro Único verde-limão com bônus Off-Road exclusivo (não troque kit/rodas!)",
         cost: "Grátis / já registrado (entrega garagem de 1 vaga)", pinId: "pin_domestic_timbers"
       },
       {
         id: "veh_rauls_coquette", chapter: 4, name: "Raul's Coquette Classic", category: "coupe", color: "#0284C7", track: "raul",
-        tag: "Pós-#26 Sunset", location: "Estacionamento junto à casa flutuante de Raul na Ocean Beach Marina",
-        prereq: "Pós-Sunset / final do Cap. 4 (trancado c/ alarme; sem rastreador)", prereqLink: { type: "missions", id: "c4_26" },
-        stats: "Sports Classic Azul Único • Sem rastreador",
+        tag: "Pós-#26 Tarde", location: "Estacionamento junto à casa flutuante de Raul na Ocean Beach Marina",
+        prereq: "Pós-Tarde / final do Cap. 4 (trancado c/ alarme; sem rastreador)", prereqLink: { type: "missions", id: "c4_26" },
+        stats: "Clássico Esportivo Azul Único • Sem rastreador",
         cost: "Venda: $20.400 (ou registre no Pay 'n' Spray)", pinId: "pin_marina_ob"
       },
       {
         id: "veh_charred_toros", chapter: 4, name: "Pegassi Charred Toros (6 Bolsas)", category: "suv", color: "#D97706", track: "freeroam",
         tag: "SUV Upgrade (La Perle)", location: "Quintal da casa San4San em La Perle (NW 10th Ave, perto dos Bombeiros)",
         prereq: "Livre no Mundo Aberto (também há Big Shot Baller-STD em Washington Beach)", prereqLink: { type: "map", id: "pin_charred_toros" },
-        stats: "Speed 6.8 • Accel 7.9 • Off-Road 5.2 • 6 bolsas (mais veloz que Toros padrão)",
+        stats: "Veloc. 6.8 • Acel. 7.9 • Off-Road 5.2 • 6 bolsas (mais veloz que Toros padrão)",
         cost: "Registro: $8.950 | Venda: $22.835", pinId: "pin_charred_toros"
       },
       {
         id: "veh_cargo_van", chapter: 4, name: "Vapid Rumpo / '98 Declasse Burrito (10 Bolsas)", category: "van", color: "#D97706", track: "freeroam",
         tag: "Carga Máxima (10 Bolsas)", location: "'98 Burrito circulando em Tequesta e oeste de Vice-Dale County (sem rastreador)",
         prereq: "Registrar no Moses / Pay 'n' Spray para habilitar as 10 vagas", prereqLink: { type: "map", id: "pin_tequesta" },
-        stats: "10 bolsas de saque (vs. 6 do Toros/Kamacho) • Speed 3.4 (ideal sem fuga intensa)",
+        stats: "10 bolsas de saque (vs. 6 do Toros/Kamacho) • Veloc. 3.4 (ideal sem fuga intensa)",
         cost: "Custo de registro no Moses / Pay 'n' Spray", pinId: "pin_tequesta"
       },
       {
-        id: "veh_squalo", chapter: 4, name: "Shitzu Squalo (Ultimate Edition)", category: "boat", color: "#0284C7", track: "freeroam",
+        id: "veh_squalo", chapter: 4, name: "Shitzu Squalo (Edição Ultimate)", category: "boat", color: "#0284C7", track: "freeroam",
         tag: "Ultimate • Antes #26", location: "Rio imediatamente à esquerda do Y Hotel (Vice Beach)",
-        prereq: "Possuir Ultimate Edition e reivindicar antes de #26 Sunset", prereqLink: { type: "missions", id: "c4_1" },
+        prereq: "Possuir Edição Ultimate e reivindicar antes de #26 Tarde", prereqLink: { type: "missions", id: "c4_1" },
         stats: "Lancha rápida com traje de mergulho + baú de Rocket/Grenade Launcher e Frags",
         cost: "US$ 0 (Bônus Ultimate Edition)", pinId: "pin_yhotel"
       }
@@ -2871,37 +2871,37 @@
       { id: "pin_prison", chapter: 3, x: 408, y: 462, layer: "weapons", track: "freeroam", icon: "A", title: "Leonida State Prison / Convict Kalinga .50", sub: "Pistola Pesada .50 (Jason AGORA)", desc: "Excelente pistola .50 disponível cedo antes da Gil's Kalinga (#24).", link: { type: "arsenal", id: "w_convict_kalinga" }, weaponId: "w_convict_kalinga" },
       { id: "pin_pelican", chapter: 3, x: 502, y: 740, layer: "weapons", track: "freeroam", icon: "$", title: "Pelican Valley / Wetman Bay", sub: "Cofre: 0072 | Porta: 0212 • +$11.000", desc: "Puzzle do cofre no pântano: Kingfishers W-22, Crabshack VF5 e $11.000.", link: { type: "arsenal", id: "w_kingfisher_w22" }, weaponId: "w_kingfisher_w22" },
       { id: "pin_permit", chapter: 3, x: 358, y: 848, layer: "weapons", track: "freeroam", icon: "A", title: "Permit Keys / Sunrise RV Park", sub: "Kingfisher's Akulus & Assassin Nipper .38", desc: "Armas curtas de emergência para a Lucia.", link: { type: "arsenal", id: "w_akulus" }, weaponId: "w_akulus" },
-      { id: "pin_halifax", chapter: 3, x: 702, y: 492, layer: "missable", track: "missable", icon: "!", title: "Follow-up Halifax (Pós-#4) → Vapid '32 Hustler", sub: "Relógio Crowex + Carro Único", desc: "Ligue para Halifax nos dias seguintes à #4, Confie no motel e Poupe-o no final.", link: { type: "missions", id: "c3_4" }, vehicleId: "veh_hustler" },
+      { id: "pin_halifax", chapter: 3, x: 702, y: 492, layer: "missable", track: "missable", icon: "!", title: "Continuação Halifax (Pós-#4) → Vapid '32 Hustler", sub: "Relógio Crowex + Carro Único", desc: "Ligue para Halifax nos dias seguintes à #4, Confie no motel e Poupe-o no final.", link: { type: "missions", id: "c3_4" }, vehicleId: "veh_hustler" },
       { id: "pin_zorrusso", chapter: 3, x: 848, y: 524, layer: "vehicles", track: "randy", icon: "K", title: "Hathaway Apartments (Key Cloner #18)", sub: "Granforma Zorrusso Vermelho", desc: "Na missão #18, aproxime-se do carro na garagem para Randy enviar o app Key Cloner.", link: { type: "missions", id: "c3_18" }, vehicleId: "veh_zorrusso" },
-      { id: "pin_downtown", chapter: 3, x: 706, y: 534, layer: "missable", track: "missable", icon: "!", title: "Downtown: All That Glitters / Safe Word (#24)", sub: "Alternativa Parada 5 + Gil's Kalinga .50", desc: "Joalheria alternativa caso não tenha o Bloqueador de Tinta (#17).", link: { type: "arsenal", id: "w_gils_kalinga" }, weaponId: "w_gils_kalinga" },
+      { id: "pin_downtown", chapter: 3, x: 706, y: 534, layer: "missable", track: "missable", icon: "!", title: "Downtown: All That Glitters / Palavra de segurança (#24)", sub: "Alternativa Parada 5 + Gil's Kalinga .50", desc: "Joalheria alternativa caso não tenha o Bloqueador de Tinta (#17).", link: { type: "arsenal", id: "w_gils_kalinga" }, weaponId: "w_gils_kalinga" },
       { id: "pin_littlehaiti", chapter: 3, x: 654, y: 494, layer: "missable", track: "missable", icon: "!", title: "Little Haiti: Monty's 1922 (#23)", sub: "Pistola Dourada Perdível", desc: "Pegue no chão da sala de fotos durante a missão #23 antes de sair.", link: { type: "arsenal", id: "w_monty" }, weaponId: "w_monty" },
-      { id: "pin_viceport", chapter: 3, x: 786, y: 566, layer: "missable", track: "missable", icon: "R", title: "Viceport: Corrida do Yago [Ampulheta]", sub: "Yago's Balero (Decalque + Nitro)", desc: "Conclua a sequência de corridas do Yago antes de encerrar o capítulo.", link: { type: "garage", id: "veh_balero" }, vehicleId: "veh_balero" },
+      { id: "pin_viceport", chapter: 3, x: 786, y: 566, layer: "missable", track: "missable", icon: "R", title: "Viceport: Corrida contra Yago [Ampulheta]", sub: "Yago's Balero (Decalque + Nitro)", desc: "Conclua a sequência de corridas do Yago antes de encerrar o capítulo.", link: { type: "garage", id: "veh_balero" }, vehicleId: "veh_balero" },
       /* CAPÍTULO 4 — HUBS, ARMAS, VEÍCULOS, BUFFS & GRANDES COFRES */
-      { id: "pin_yhotel", chapter: 4, x: 860, y: 534, layer: "hubs", track: "main", icon: "H", title: "Y Hotel (Suíte 701) + Valet + Squalo", sub: "Ocean Beach • Hub Principal Cap. 4", desc: "Tablet com Call Personal Vehicle e Private Driver. Valet dá a Piccia Dragon Gate Furia (perdível em Sunset). Rio à esq.: Shitzu Squalo (Ultimate) e estátua WAiNK à direita.", link: { type: "garage", id: "veh_dragon_furia" }, vehicleId: "veh_dragon_furia" },
-      { id: "pin_status_auto", chapter: 4, x: 722, y: 468, layer: "vehicles", track: "missable", icon: "V", title: "Status Auto Imports (Company Cars #04)", sub: "Bayside • 2 Carros Grátis", desc: "Escolha permanente de 2 de 5 carros gratuitos (recomendado Pfister Comet S2 + Grotti Carbonizzare). Libera Thompson Court Garage.", link: { type: "garage", id: "veh_comet_s2" }, vehicleId: "veh_comet_s2" },
-      { id: "pin_prestige", chapter: 4, x: 865, y: 506, layer: "weapons", track: "freeroam", icon: "A", title: "Prestige Firearms (Ammu-Nation Expanded)", sub: "Norte de Ocean Beach • Heathen & H-AT", desc: "Vende Vice City Heathen ($5.150), Hauners H-AT ($16.000), Klose K17 base e Fairview FF-SR base.", link: { type: "arsenal", id: "w_vc_heathen" }, weaponId: "w_vc_heathen" },
-      { id: "pin_ajax_gym", chapter: 4, x: 844, y: 452, layer: "hubs", track: "raul", icon: "G", title: "Ajax Gym & Trauma Floor", sub: "Washington Beach • #07, #09, #10", desc: "Base de infiltração da Lucia na equipe de Kordell (#09 Making Gainz inicia separação até #25).", link: { type: "missions", id: "c4_9" } },
-      { id: "pin_stockyard_hub", chapter: 4, x: 725, y: 446, layer: "hubs", track: "raul", icon: "S", title: "Stockyard: Courtyard Bar & Sala de Raul", sub: "It's a Date! + Raul's 1922 / Óculos", desc: "Faça It's a Date! em dupla antes de Making Gainz (#09). Sala de planejamento tem Raul's 1922 e óculos no escritório superior.", link: { type: "arsenal", id: "w_rauls_1922" }, weaponId: "w_rauls_1922" },
-      { id: "pin_schutzen", chapter: 4, x: 714, y: 452, layer: "vehicles", track: "drequan", icon: "V", title: "Pay 'n' Spray Stockyard: DWNPLY's Schutzen", sub: "Pós-#24 Headliners • Registro $9.500", desc: "Elimine os 2 guardas ao lado do conversível rosa/grafite e registre no Pay 'n' Spray logo ao lado.", link: { type: "garage", id: "veh_dwnply_schutzen" }, vehicleId: "veh_dwnply_schutzen" },
-      { id: "pin_club_vyb", chapter: 4, x: 716, y: 512, layer: "missable", track: "missable", icon: "!", title: "Club VYB (#24 Headliners → DWNPLY's K17)", sub: "VIPs: Donatello + Game Dev + Jimmy", desc: "Combo máximo $85k. Ao fim do show escolha Stay in Club e entre pela porta Storage à esq. das escadas pela pistola.", link: { type: "arsenal", id: "w_dwnply_k17" }, weaponId: "w_dwnply_k17" },
-      { id: "pin_vcia", chapter: 4, x: 554, y: 572, layer: "missable", track: "missable", icon: "!", title: "VCIA Airport (#25 VCIA Takedown)", sub: "Francisco's LMG 6 (Perdível) • $250k", desc: "Em Defend Andrea (Jason), pegue a LMG 6 ao lado do caminhão acidentado antes de entrar na van.", link: { type: "arsenal", id: "w_francisco_lmg6" }, weaponId: "w_francisco_lmg6" },
-      { id: "pin_marina_ob", chapter: 4, x: 832, y: 546, layer: "missable", track: "missable", icon: "!", title: "Marina Ocean Beach (#26 Sunset)", sub: "Raul's CQB/Heist 556 + Coquette Classic", desc: "Ponto de Não Retorno! Abra o armário no barco-casa de Raul para pegar os dois fuzis. Pós-Sunset: Coquette azul no estacionamento.", link: { type: "arsenal", id: "w_rauls_cqb556" }, weaponId: "w_rauls_cqb556" },
-      { id: "pin_cafe_orquidea", chapter: 4, x: 852, y: 540, layer: "fences", track: "raul", icon: "$", title: "Café Orquídea (8 Grandes Cofres)", sub: "Ocean Beach • Pós-#25 VCIA Takedown", desc: "Missão That's Where the Money Is… libera os 8 Grandes Cofres ($780k–$1.23M) e dicas de carros-fortes no Yasmani.", link: { type: "missions", id: "c4_25" } },
-      { id: "pin_domestic_timbers", chapter: 4, x: 598, y: 506, layer: "vehicles", track: "raul", icon: "G", title: "Domestic Timbers Garage + Raul's Tempesta", sub: "Balsero • Grátis pós-Delivery Day", desc: "Garagem grátis (1 vaga) + supercarro Raul's Tempesta (mantenha body kit/rodas originais pelo bônus Off-Road).", link: { type: "garage", id: "veh_rauls_tempesta" }, vehicleId: "veh_rauls_tempesta" },
+      { id: "pin_yhotel", chapter: 4, x: 860, y: 534, layer: "hubs", track: "main", icon: "H", title: "Y Hotel (Suíte 701) + Manobrista + Squalo", sub: "Ocean Beach • Hub Principal Cap. 4", desc: "Tablet com Chamar Veículo Pessoal e Motorista Particular. Manobrista dá a Piccia Dragon Gate Furia (perdível em Tarde). Rio à esq.: Shitzu Squalo (Ultimate) e estátua WAiNK à direita.", link: { type: "garage", id: "veh_dragon_furia" }, vehicleId: "veh_dragon_furia" },
+      { id: "pin_status_auto", chapter: 4, x: 722, y: 468, layer: "vehicles", track: "missable", icon: "V", title: "Status Auto Imports (Carros da companhia #04)", sub: "Bayside • 2 Carros Grátis", desc: "Escolha permanente de 2 de 5 carros gratuitos (recomendado Pfister Comet S2 + Grotti Carbonizzare). Libera Thompson Court Garage.", link: { type: "garage", id: "veh_comet_s2" }, vehicleId: "veh_comet_s2" },
+      { id: "pin_prestige", chapter: 4, x: 865, y: 506, layer: "weapons", track: "freeroam", icon: "A", title: "Prestige Firearms (Ammu-Nation Expandida)", sub: "Norte de Ocean Beach • Heathen & H-AT", desc: "Vende Vice City Heathen ($5.150), Hauners H-AT ($16.000), Klose K17 base e Fairview FF-SR base.", link: { type: "arsenal", id: "w_vc_heathen" }, weaponId: "w_vc_heathen" },
+      { id: "pin_ajax_gym", chapter: 4, x: 844, y: 452, layer: "hubs", track: "raul", icon: "G", title: "Ajax Gym & Ala de Trauma", sub: "Washington Beach • #07, #09, #10", desc: "Base de infiltração da Lucia na equipe de Kordell (#09 Ganhando massa inicia separação até #25).", link: { type: "missions", id: "c4_9" } },
+      { id: "pin_stockyard_hub", chapter: 4, x: 725, y: 446, layer: "hubs", track: "raul", icon: "S", title: "Stockyard: Courtyard Bar & Sala de Raul", sub: "É um encontro! + Raul's 1922 / Óculos", desc: "Faça É um encontro! em dupla antes de Ganhando massa (#09). Sala de planejamento tem Raul's 1922 e óculos no escritório superior.", link: { type: "arsenal", id: "w_rauls_1922" }, weaponId: "w_rauls_1922" },
+      { id: "pin_schutzen", chapter: 4, x: 714, y: 452, layer: "vehicles", track: "drequan", icon: "V", title: "Pay 'n' Spray Stockyard: DWNPLY's Schutzen", sub: "Pós-#24 Atrações principais • Registro $9.500", desc: "Elimine os 2 guardas ao lado do conversível rosa/grafite e registre no Pay 'n' Spray logo ao lado.", link: { type: "garage", id: "veh_dwnply_schutzen" }, vehicleId: "veh_dwnply_schutzen" },
+      { id: "pin_club_vyb", chapter: 4, x: 716, y: 512, layer: "missable", track: "missable", icon: "!", title: "Club VYB (#24 Atrações principais → DWNPLY's K17)", sub: "VIPs: Donatello + Desenvolvedor + Jimmy", desc: "Combo máximo $85k. Ao fim do show escolha Ficar na boate e entre pela porta Depósito à esq. das escadas pela pistola.", link: { type: "arsenal", id: "w_dwnply_k17" }, weaponId: "w_dwnply_k17" },
+      { id: "pin_vcia", chapter: 4, x: 554, y: 572, layer: "missable", track: "missable", icon: "!", title: "Aeroporto VCIA (#25 Turbulência)", sub: "Francisco's LMG 6 (Perdível) • $250k", desc: "Em Defender Andrea (Jason), pegue a LMG 6 ao lado do caminhão acidentado antes de entrar na van.", link: { type: "arsenal", id: "w_francisco_lmg6" }, weaponId: "w_francisco_lmg6" },
+      { id: "pin_marina_ob", chapter: 4, x: 832, y: 546, layer: "missable", track: "missable", icon: "!", title: "Marina Ocean Beach (#26 Tarde)", sub: "Raul's CQB/Heist 556 + Coquette Classic", desc: "Ponto de Não-Retorno! Abra o armário no barco-casa de Raul para pegar os dois fuzis. Pós-Tarde: Coquette azul no estacionamento.", link: { type: "arsenal", id: "w_rauls_cqb556" }, weaponId: "w_rauls_cqb556" },
+      { id: "pin_cafe_orquidea", chapter: 4, x: 852, y: 540, layer: "fences", track: "raul", icon: "$", title: "Café Orquídea (8 Grandes Cofres)", sub: "Ocean Beach • Pós-#25 Aeroporto VCIA", desc: "Missão É aí que está o dinheiro… libera os 8 Grandes Cofres ($780k–$1.23M) e dicas de carros-fortes no Yasmani.", link: { type: "missions", id: "c4_25" } },
+      { id: "pin_domestic_timbers", chapter: 4, x: 598, y: 506, layer: "vehicles", track: "raul", icon: "G", title: "Domestic Timbers Garage + Raul's Tempesta", sub: "Balsero • Grátis pós-Dia de entrega", desc: "Garagem grátis (1 vaga) + supercarro Raul's Tempesta (mantenha kit/rodas originais pelo bônus Off-Road).", link: { type: "garage", id: "veh_rauls_tempesta" }, vehicleId: "veh_rauls_tempesta" },
       { id: "pin_wash_snipers", chapter: 4, x: 852, y: 432, layer: "weapons", track: "freeroam", icon: "A", title: "Washington Beach: Snipers (~21h30)", sub: "Internal Affairs FF-SR + IAA SMS-01 + FIB SM-69", desc: "Aproxime-se do Lasso '90 azul ao norte de Washington Island à noite e suba nos telhados de Crimson Palms, Aichi e The Wash Haus.", link: { type: "arsenal", id: "w_ffsr" }, weaponId: "w_ffsr" },
       { id: "pin_port_vice", chapter: 4, x: 805, y: 556, layer: "weapons", track: "freeroam", icon: "A", title: "Port Vice City: Mercenary LMG 6", sub: "Contêiner Amarelo Scoop (Cut-Off Tool)", desc: "Setor norte de carga: aborde pela água e salte do contêiner azul para o bege.", link: { type: "arsenal", id: "w_merc_lmg6" }, weaponId: "w_merc_lmg6" },
       { id: "pin_casa_guardia", chapter: 4, x: 666, y: 522, layer: "weapons", track: "freeroam", icon: "A", title: "Casa Guardia: Guardia Brothers FRA", sub: "Nordeste de Little Cuba", desc: "Pule a cerca oeste e suba ao telhado para pegar o Battle Rifle 7.62 na sala de armas.", link: { type: "arsenal", id: "w_guardia_fra" }, weaponId: "w_guardia_fra" },
       { id: "pin_vespucci", chapter: 4, x: 780, y: 482, layer: "weapons", track: "freeroam", icon: "A", title: "Vespucci Island: Kingpin Heathen", sub: "Rialto Islands • Mansão (2º andar)", desc: "Ilha oblonga na baía entre Vice City e Vice Beach; rifle bullpup dourado na parede do 2º andar.", link: { type: "arsenal", id: "w_kingpin_heathen" }, weaponId: "w_kingpin_heathen" },
       { id: "pin_ob_lab", chapter: 4, x: 868, y: 550, layer: "weapons", track: "freeroam", icon: "🔐", title: "Ocean Beach Lab: Zodiac Nipper .38", sub: "Cofre: 247 • Operação Ilegal", desc: "Garagem escura com música alta; arma na sala leste nos fundos e cofre sobre o arquivo (código 247).", link: { type: "arsenal", id: "w_zodiac_nipper" }, weaponId: "w_zodiac_nipper" },
-      { id: "pin_charred_toros", chapter: 4, x: 666, y: 456, layer: "vehicles", track: "freeroam", icon: "V", title: "La Perle (NW 10th Ave): Charred Toros", sub: "SUV 6 Bolsas • Speed 6.8", desc: "Quintal da casa San4San perto do Corpo de Bombeiros ($8.950 registro).", link: { type: "garage", id: "veh_charred_toros" }, vehicleId: "veh_charred_toros" },
-      { id: "pin_eddie_party", chapter: 4, x: 668, y: 506, layer: "missable", track: "missable", icon: "!", title: "Heathcliff Heights: Festa Eddie Acosta", sub: "Solo • RECUSE o NFT ($50k/$20k)", desc: "Gatilho em #03 Pool Day. Compareça sozinho, recuse pagar no terraço e fuja de moto pelos painéis solares.", link: { type: "missions", id: "c4_3" } },
-      { id: "pin_shayna", chapter: 4, x: 548, y: 676, layer: "missable", track: "missable", icon: "⏱", title: "Hamlet: Pick Up Shayna [AMPULHETA]", sub: "Lucia only pós-#05 Lawyer Up", desc: "Dirija por Hamlet para disparar o chamado urgente na prisão. Elimine os 3 rivais por ~$5k em carga.", link: { type: "missions", id: "c4_5" } },
-      { id: "pin_sundown", chapter: 4, x: 690, y: 324, layer: "missable", track: "missable", icon: "✈", title: "Sundown Airfield (Pilot Pete • Cofre 3718)", sub: "Waning Sands • Pete's KZ-59 (Perdível)", desc: "Em Passing the Torch (Jason), entre pela porta vermelha nos fundos do hangar para o fuzil e cofre 3718. Linha rende $92k.", link: { type: "arsenal", id: "w_petes_kz59" }, weaponId: "w_petes_kz59" },
-      { id: "pin_felipe", chapter: 4, x: 656, y: 222, layer: "missable", track: "missable", icon: "!", title: "Millport: Bad Driver! → Felipe's '80 Impaler", sub: "Lummox County • ANTES de #19 Power Play", desc: "Poupe Felipe no bar de Millport e colete o carro na capela do Lost Heaven Cemetery.", link: { type: "garage", id: "veh_felipe_impaler" }, vehicleId: "veh_felipe_impaler" },
-      { id: "pin_hellhole", chapter: 4, x: 306, y: 322, layer: "hubs", track: "missable", icon: "+", title: "North Port Gellhorn: Hellhole & Alien Buffs", sub: "+Max HP (Hellspawn) • +HP/Stam/Foc (Alien)", desc: "Garagem luz vermelha 22h–04h (Circles of Hell → Hellspawn Comshot 12) + carro faróis piscando ~02h perto do Starlet Motel.", link: { type: "arsenal", id: "w_hellspawn" }, weaponId: "w_hellspawn" },
-      { id: "pin_tallaloko", chapter: 4, x: 652, y: 192, layer: "hubs", track: "freeroam", icon: "+", title: "Lake Tallaloko: Mushroom Course (+Stamina)", sub: "Leste do lago (norte de Millport)", desc: "Encontre o contêiner \"???\" no canteiro de obras e complete o parkour por +Max Stamina.", link: { type: "arsenal", id: "w_hellspawn" } },
-      { id: "pin_sharktooth", chapter: 4, x: 776, y: 246, layer: "hubs", track: "freeroam", icon: "+", title: "Sharktooth Island: Project Rumba (+Focus)", sub: "Norte de Waning Sands • Brainwasher 1922", desc: "Restaure energia do bunker, ative os 2 botões do hangar e conclua a sequência na TV.", link: { type: "arsenal", id: "w_rauls_1922" } },
-      { id: "pin_final_flush", chapter: 4, x: 674, y: 740, layer: "hubs", track: "missable", icon: "+", title: "Corsair / Gloriana Key: The Final Flush", sub: "+Max Stamina (Ambos os personagens!)", desc: "Cartaz #NOFLUSHERS → \"TRUTH\" → Frank's Waffles → Estação de Esgoto. Dê descarga em si mesmo ANTES de sair!", link: { type: "arsenal", id: "w_akulus" } },
+      { id: "pin_charred_toros", chapter: 4, x: 666, y: 456, layer: "vehicles", track: "freeroam", icon: "V", title: "La Perle (NW 10th Ave): Charred Toros", sub: "SUV 6 Bolsas • Veloc. 6.8", desc: "Quintal da casa San4San perto do Corpo de Bombeiros ($8.950 registro).", link: { type: "garage", id: "veh_charred_toros" }, vehicleId: "veh_charred_toros" },
+      { id: "pin_eddie_party", chapter: 4, x: 668, y: 506, layer: "missable", track: "missable", icon: "!", title: "Heathcliff Heights: Festa Eddie Acosta", sub: "Solo • RECUSE o NFT ($50k/$20k)", desc: "Gatilho em #03 Dia de piscina. Compareça sozinho, recuse pagar no terraço e fuja de moto pelos painéis solares.", link: { type: "missions", id: "c4_3" } },
+      { id: "pin_shayna", chapter: 4, x: 548, y: 676, layer: "missable", track: "missable", icon: "⏱", title: "Hamlet: Pegue Shayna [AMPULHETA]", sub: "Só Lucia pós-#05 Assistência jurídica", desc: "Dirija por Hamlet para disparar o chamado urgente na prisão. Elimine os 3 rivais por ~$5k em carga.", link: { type: "missions", id: "c4_5" } },
+      { id: "pin_sundown", chapter: 4, x: 690, y: 324, layer: "missable", track: "missable", icon: "✈", title: "Sundown Airfield (Piloto Pete • Cofre 3718)", sub: "Waning Sands • Pete's KZ-59 (Perdível)", desc: "Em Passando o Bastão (Jason), entre pela porta vermelha nos fundos do hangar para o fuzil e cofre 3718. Linha rende $92k.", link: { type: "arsenal", id: "w_petes_kz59" }, weaponId: "w_petes_kz59" },
+      { id: "pin_felipe", chapter: 4, x: 656, y: 222, layer: "missable", track: "missable", icon: "!", title: "Millport: Má conduta! → Felipe's '80 Impaler", sub: "Lummox County • ANTES de #19 Cabo de guerra", desc: "Poupe Felipe no bar de Millport e colete o carro na capela do Lost Heaven Cemetery.", link: { type: "garage", id: "veh_felipe_impaler" }, vehicleId: "veh_felipe_impaler" },
+      { id: "pin_hellhole", chapter: 4, x: 306, y: 322, layer: "hubs", track: "missable", icon: "+", title: "Norte de Port Gellhorn: Hellhole & OVNIs", sub: "+Vida Máx. (Hellspawn) • +Vida/Vigor/Foco (OVNI)", desc: "Garagem luz vermelha 22h–04h (Derrote Satanás → Hellspawn Comshot 12) + carro faróis piscando ~02h perto do Starlet Motel.", link: { type: "arsenal", id: "w_hellspawn" }, weaponId: "w_hellspawn" },
+      { id: "pin_tallaloko", chapter: 4, x: 652, y: 192, layer: "hubs", track: "freeroam", icon: "+", title: "Lago Tallaloko: Excursão aos Cogumelos (+Vigor)", sub: "Leste do lago (norte de Millport)", desc: "Encontre o contêiner \"???\" no canteiro de obras e complete o parkour por +Vigor Máx.", link: { type: "arsenal", id: "w_hellspawn" } },
+      { id: "pin_sharktooth", chapter: 4, x: 776, y: 246, layer: "hubs", track: "freeroam", icon: "+", title: "Sharktooth Island: Projeto Rumba (+Foco)", sub: "Norte de Waning Sands • Brainwasher 1922", desc: "Restaure energia do bunker, ative os 2 botões do hangar e conclua a sequência na TV.", link: { type: "arsenal", id: "w_rauls_1922" } },
+      { id: "pin_final_flush", chapter: 4, x: 674, y: 740, layer: "hubs", track: "missable", icon: "+", title: "Corsair / Gloriana Key: A descarga final", sub: "+Vigor Máx. (Ambos os personagens!)", desc: "Cartaz #NOFLUSHERS → \"TRUTH\" → Frank's Waffles → Estação de Esgoto. Dê descarga em si mesmo ANTES de sair!", link: { type: "arsenal", id: "w_akulus" } },
       /* 8 GRANDES COFRES BANCÁRIOS */
       { id: "pin_bv_1", chapter: 4, x: 716, y: 528, layer: "vaults", track: "raul", num: "B1", title: "Cofre #1: Lombank Downtown", sub: "$135k–$205k • Segurança Alta", desc: "Maior retorno entre os 8 cofres. Intercepte carro-forte Gruppe Sechs + Dye Pack Jammer + lockers + cofre menor + gaveta." },
       { id: "pin_bv_2", chapter: 4, x: 844, y: 545, layer: "vaults", track: "raul", num: "B2", title: "Cofre #2: Lombank (Big Bank 2) OB", sub: "$135k–$205k • Ocean Beach", desc: "Checar tooltip no mapa para distinguir da Big Bank 1. 3 alvos internos." },
@@ -2923,7 +2923,7 @@
 
     const LOADOUT_PRESETS = {
       now: {
-        label: "Loadout Imediato (AGORA)",
+        label: "Equipamento Imediato (AGORA)",
         badge: "Início / Meio Cap. 3",
         jason: [
           { slot: "Arma Curta 1 (Impacto)", name: "Convict Kalinga .50", id: "w_convict_kalinga", note: "Disponível AGORA (substitui Gil's até #24)" },
@@ -2959,33 +2959,33 @@
         badge: "Início Cap. 4",
         tip: "Em infiltrações e cofres, deixe apenas armas silenciadas equipadas nos dois personagens para impedir a IA parceira de disparar sem supressor.",
         jason: [
-          { slot: "Sidearm Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém do Cap. 3" },
-          { slot: "Sidearm Secundária", name: "Gil's Kalinga .50 / Chromium W-10", id: "w_gils_kalinga", note: "7.0 DMG (ou silenciada p/ cofres)" },
-          { slot: "Longarm Principal", name: "Cockroach Xtreme 556 / Guardia FRA", id: "w_guardia_fra", note: "Silenciada (40 MAG) ↔ Combate aberto (5.8)" },
-          { slot: "Longarm Especialista", name: "Internal Affairs FF-SR (Silenciada)", id: "w_ffsr", note: "NOVO — 8.0 DMG / 9.3 ACC silenciada" }
+          { slot: "Arma Curta Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém do Cap. 3" },
+          { slot: "Arma Curta Secundária", name: "Gil's Kalinga .50 / Chromium W-10", id: "w_gils_kalinga", note: "7.0 DMG (ou silenciada p/ cofres)" },
+          { slot: "Arma Longa Principal", name: "Cockroach Xtreme 556 / Guardia FRA", id: "w_guardia_fra", note: "Silenciada (40 balas) ↔ Combate aberto (5.8)" },
+          { slot: "Arma Longa Especialista", name: "Internal Affairs FF-SR (Silenciada)", id: "w_ffsr", note: "NOVO — 8.0 DMG / 9.3 ACC silenciada" }
         ],
         lucia: [
-          { slot: "Sidearm Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém do Cap. 3" },
-          { slot: "Sidearm Secundária", name: "Little Friend W-10 / Scrapper VF5C", id: "w_little_friend", note: "NOVO — Silenciada 50 MAG" },
-          { slot: "Longarm Principal", name: "Black Eagle Import M306 TMR", id: "w_black_eagle", note: "Mantém Cap. 3 (9.5 ACC silenciada)" },
-          { slot: "Longarm Especialista", name: "Hellspawn Comshot 12 / Hostile 400", id: "w_hellspawn", note: "NOVO — 7.7 DMG (Circles of Hell)" }
+          { slot: "Arma Curta Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém do Cap. 3" },
+          { slot: "Arma Curta Secundária", name: "Little Friend W-10 / Scrapper VF5C", id: "w_little_friend", note: "NOVO — Silenciada 50 balas" },
+          { slot: "Arma Longa Principal", name: "Black Eagle Import M306 TMR", id: "w_black_eagle", note: "Mantém Cap. 3 (9.5 ACC silenciada)" },
+          { slot: "Arma Longa Especialista", name: "Hellspawn Comshot 12 / Hostile 400", id: "w_hellspawn", note: "NOVO — 7.7 DMG (Derrote Satanás)" }
         ]
       },
       c4_late: {
-        label: "Cap. 4 Final (Cofres & Pré-Sunset)",
+        label: "Cap. 4 Final (Cofres & Pré-Tarde)",
         badge: "Final Cap. 4",
         tip: "Nos 8 Grandes Cofres use Cockroach Xtreme 556 + Black Eagle M306 TMR + pistolas silenciadas; leve Francisco's LMG 6 / H-AT para 4 estrelas.",
         jason: [
-          { slot: "Sidearm Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém silenciada" },
-          { slot: "Sidearm Secundária", name: "Chromium W-10 / Gil's Kalinga .50", id: "w_chromium_w10", note: "Silenciada p/ cofres ou .50 impacto" },
-          { slot: "Longarm Principal", name: "Guardia FRA / Cockroach / Raul's Heist 556", id: "w_rauls_heist556", note: "Heist 556 entra no barco (#26)" },
-          { slot: "Longarm Especialista", name: "Francisco's LMG 6 / Hauners H-AT", id: "w_francisco_lmg6", note: "100 MAG (#25) ou Mercenary LMG 6" }
+          { slot: "Arma Curta Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém silenciada" },
+          { slot: "Arma Curta Secundária", name: "Chromium W-10 / Gil's Kalinga .50", id: "w_chromium_w10", note: "Silenciada p/ cofres ou .50 impacto" },
+          { slot: "Arma Longa Principal", name: "Guardia FRA / Cockroach / Raul's Heist 556", id: "w_rauls_heist556", note: "Heist 556 entra no barco (#26)" },
+          { slot: "Arma Longa Especialista", name: "Francisco's LMG 6 / Hauners H-AT", id: "w_francisco_lmg6", note: "100 balas (#25) ou Mercenary LMG 6" }
         ],
         lucia: [
-          { slot: "Sidearm Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém silenciada" },
-          { slot: "Sidearm Secundária", name: "Scrapper VF5C / Little Friend W-10", id: "w_scrapper", note: "Silenciada 40–50 MAG" },
-          { slot: "Longarm Principal", name: "Black Eagle Import M306 TMR", id: "w_black_eagle", note: "Topo absoluto em precisão furtiva" },
-          { slot: "Longarm Especialista", name: "Hellspawn Comshot 12 / Raul's CQB 556", id: "w_rauls_cqb556", note: "CQB 556 entra no barco (#26)" }
+          { slot: "Arma Curta Furtiva", name: "Quarter Mile ES9 (Silenciada)", id: "w_quarter_es9", note: "Mantém silenciada" },
+          { slot: "Arma Curta Secundária", name: "Scrapper VF5C / Little Friend W-10", id: "w_scrapper", note: "Silenciada 40–50 balas" },
+          { slot: "Arma Longa Principal", name: "Black Eagle Import M306 TMR", id: "w_black_eagle", note: "Topo absoluto em precisão furtiva" },
+          { slot: "Arma Longa Especialista", name: "Hellspawn Comshot 12 / Raul's CQB 556", id: "w_rauls_cqb556", note: "CQB 556 entra no barco (#26)" }
         ]
       }
     };
@@ -3045,7 +3045,7 @@
         defaultMissionId: "c3_4",
         pointOfNoReturn: {
           missionId: "c3_28",
-          title: "Ponto de Não-Retorno antes da #28 (O Golpe do Cartel)",
+          title: "Ponto de Não-Retorno antes da #28 (Golpe do cartel)",
           desc: "Apartamento Del Rio Blvd (92665), eventos com ampulheta (Yago / Academia) e armas perdíveis (#23 / #24) precisam estar garantidos antes de iniciar o golpe final."
         },
         tracks: {
@@ -3063,7 +3063,7 @@
           {
             id: "u_c3_tyrone", tag: "Tyrone", cls: "t-tyrone", border: "var(--c-tyrone)",
             title: "Receptador Narcóticos",
-            desc: "Valor ALTO em La Perle (paga na hora). Via #8 Vem cá, gatinho.",
+            desc: "Valor ALTO em La Perle (paga na hora). Via #8 Se ficar o gato pega, se correr o gato come.",
             check: function() { return isMissionDone("c3_8"); },
             link: { type: "map", id: "pin_tyrone", label: "Apt. Tyrone" }
           },
@@ -3077,14 +3077,14 @@
           {
             id: "u_c3_ink", tag: "Assaltos", cls: "t-randy", border: "var(--c-randy)",
             title: "Bloqueador de Tinta",
-            desc: "Fazer #17 Verificação de crédito. Libera $90k–$100k no Banco Lombank.",
+            desc: "Fazer #17 Análise de crédito. Libera $90k–$100k no Banco Lombank.",
             check: function() { return isMissionDone("c3_17"); },
             link: { type: "missions", id: "c3_17", label: "Ir para #17" }
           },
           {
             id: "u_c3_cloner", tag: "Raul / Randy", cls: "t-randy", border: "var(--c-randy)",
             title: "Key Cloner (Clonador)",
-            desc: "Linha Raul/Randy: #11 Serviço de carro → #16 Trânsito → #18 Zorruss.",
+            desc: "Linha Raul/Randy: #11 Serviço de carro → #16 Tráfego em Transversal → #18 Clonando chaves.",
             check: function() { return isMissionDone("c3_18"); },
             link: { type: "missions", id: "c3_18", label: "Ir para #18" }
           }
@@ -3108,7 +3108,7 @@
         defaultMissionId: "c4_1",
         pointOfNoReturn: {
           missionId: "c4_26",
-          title: "Ponto de Não-Retorno antes de #26 Sunset (Tarde)",
+          title: "Ponto de Não-Retorno antes de #26 (Tarde)",
           desc: "Retirar o envelope na recepção principal do Y Hotel fecha o hotel, encerra opcionais do Cap. 4 e trava o mundo aberto por 6–7 missões (e congela o BuckMe temporariamente em #27)."
         },
         tracks: {
@@ -3134,27 +3134,27 @@
           {
             id: "u_c4_company", tag: "Concessionária", cls: "t-randy", border: "var(--c-randy)",
             title: "2 Carros + Garagem 2 Vagas",
-            desc: "Pfister Comet S2 + 2º carro grátis + Thompson Court Garage (#04 Company Cars).",
+            desc: "Pfister Comet S2 + 2º carro grátis + Thompson Court Garage (#04 Carros da companhia).",
             check: function() { return isMissionDone("c4_4"); },
             link: { type: "missions", id: "c4_4", label: "Ir para #04" }
           },
           {
             id: "u_c4_heist", tag: "Grande Golpe", cls: "t-yasmani", border: "var(--c-yasmani)",
-            title: "VCIA Takedown ($250k)",
-            desc: "Reúne Jason e Lucia no mundo aberto e libera os 8 Grandes Cofres (#25 VCIA Takedown).",
+            title: "Aeroporto de Vice City ($250k)",
+            desc: "Reúne Jason e Lucia no mundo aberto e libera os 8 Grandes Cofres (#25 Turbulência no Aeroporto de Vice City).",
             check: function() { return isMissionDone("c4_25"); },
             link: { type: "missions", id: "c4_25", label: "Ir para #25" }
           },
           {
             id: "u_c4_vaults", tag: "Economia", cls: "t-freeroam", border: "var(--c-freeroam)",
             title: "8 Grandes Cofres ($1.23M)",
-            desc: "Café Orquídea pós-#25 + dicas de carro-forte no Yasmani (That's Where the Money Is…).",
+            desc: "Café Orquídea pós-#25 + dicas de carro-forte no Yasmani (É aí que está o dinheiro…).",
             check: function() { return state.completedSideQuests.indexOf("sq4_big_vaults") !== -1; },
             link: { type: "map", id: "pin_bv_1", label: "Ver Cofres" }
           }
         ],
         codes: [
-          { id: "code_sundown", code: "3718", title: "Sundown Private Airfield — Cofre", sub: "Waning Sands • Pilot Pete (Passing the Torch) + Pete's KZ-59", link: { type: "arsenal", id: "w_petes_kz59" } },
+          { id: "code_sundown", code: "3718", title: "Sundown Private Airfield — Cofre", sub: "Waning Sands • Piloto Pete (Passando o Bastão) + Pete's KZ-59", link: { type: "arsenal", id: "w_petes_kz59" } },
           { id: "code_ob_lab", code: "247", title: "Ocean Beach Lab — Cofre sobre arquivo", sub: "Operação Ilegal • Zodiac Nipper .38 (verificar zero à esquerda in-game)", link: { type: "arsenal", id: "w_zodiac_nipper" } },
           { id: "code_rococo", code: "585353", title: "Joalheria Rococo Rich — Cofre", sub: "Trabalhos do Yasmani em Ocean Beach", link: { type: "map", id: "pin_stop2" } }
         ]
@@ -4163,7 +4163,7 @@
         "Radar de Perdíveis & Eventos com Ampulheta",
         "Armas, Veículos & Códigos de Cofres do Cap. 4",
         "Regiões e Pinos Integrados ao Mapa Tático",
-        "Loadout Recomendado do Capítulo 4"
+        "Equipamento Recomendado do Capítulo 4"
       ];
       return `
         <div class="card" style="border-top:4px solid var(--c-main);padding:26px;">
@@ -4266,7 +4266,7 @@
             <div class="kpi-card">
               <div class="kpi-label"><span>Arsenal &amp; Garagem</span>${iconHtml("arsenal")}</div>
               <div class="kpi-value" style="color:var(--c-freeroam);">${state.collectedWeapons.length}<span style="font-size:14px;color:var(--text-muted);">/${WEAPONS.length}</span> • ${state.ownedVehicles.length}<span style="font-size:14px;color:var(--text-muted);">/${VEHICLES.length}</span></div>
-              <button class="link-chip" style="align-self:flex-start;" onclick="switchTab('arsenal')">Ver Loadout →</button>
+              <button class="link-chip" style="align-self:flex-start;" onclick="switchTab('arsenal')">Ver Equipamento →</button>
             </div>
 
             <div class="kpi-card">
@@ -4282,10 +4282,10 @@
                 <span class="badge t-tyrone" style="padding:7px;">${ICONS.clock}</span>
                 <div>
                   <div style="font-weight:800;font-size:14px;color:var(--c-tyrone);">Janela de Separação Temporária Ativa (Jason / Lucia)</div>
-                  <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">Entre Making Gainz (#09) e VCIA Takedown (#25), Jason e Lucia não se encontram livremente fora do Y Hotel. Se algum marcador sumir, alterne de personagem e cheque mensagens/chamadas.</div>
+                  <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">Entre Ganhando massa (#09) e Turbulência no Aeroporto de Vice City (#25), Jason e Lucia não se encontram livremente fora do Y Hotel. Se algum marcador sumir, alterne de personagem e cheque mensagens/chamadas.</div>
                 </div>
               </div>
-              <button class="btn-outline" onclick="navigateTo('missions','c4_25')">Ver VCIA Takedown →</button>
+              <button class="btn-outline" onclick="navigateTo('missions','c4_25')">Ver Missão #25 →</button>
             </div>
           ` : ""}
 
@@ -4324,7 +4324,7 @@
                         <span class="badge ${tm.cls}">${tm.name}</span>
                         ${stepStats ? `<span class="badge ${allStepsDone ? "t-randy" : "t-missable"}">${stepStats.done}/${stepStats.total} etapas</span>` : ""}
                       </div>
-                      <div class="card-title"><span class="mono" style="color:var(--text-muted);">#${m.num}</span> ${m.pt} <span style="font-weight:500;color:var(--text-secondary);font-size:13.5px;">(${m.en})</span></div>
+                      <div class="card-title"><span class="mono" style="color:var(--text-muted);">#${m.num}</span> ${m.pt}</div>
                       <div class="card-sub">${m.desc}</div>
                     </div>
                     <button class="btn-outline" onclick="navigateTo('missions','${m.id}')">Abrir na Lista →</button>
@@ -4388,7 +4388,7 @@
                           <span class="badge t-yasmani">PRÓXIMA</span>
                           <span class="badge ${tm.cls}">#${m.num} • ${tm.name}</span>
                         </div>
-                        <div style="font-weight:700;font-size:15.5px;">${m.pt} <span style="font-weight:500;color:var(--text-secondary);font-size:13px;">(${m.en})</span></div>
+                        <div style="font-weight:700;font-size:15.5px;">${m.pt}</div>
                         <div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;">${m.desc}</div>
                       </div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -4497,21 +4497,21 @@
                   <span class="badge t-yasmani">BuckMe $2M</span>
                 </summary>
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
-                  <div>• <strong>BuckMe Premium ($2.000.000):</strong> Upgrade automático em #01 Ocean Beach (+10% desc. liveries). Após #06 Party Hard, pague <strong>US$ 75.000</strong> (<em>Pay Abe's Fee</em>) à Lucretia Law Group no app BuckMe para destravar a história.</div>
-                  <div>• <strong>Congelamento Temporário em #27 Starting From Zero:</strong> A conta-corrente fica exibida como $0 em cinza no início do Cap. 5, mas <strong>retorna integralmente +US$ 50.000</strong> após <em>Operation Savage Glory</em>.</div>
-                  <div>• <strong>Dinheiro Vivo (Pocket Cash $20k/pers.):</strong> Carregue espécie antes de #26 Sunset para comprar roupas e limpar Heat enquanto o BuckMe estiver congelado.</div>
-                  <div>• <strong>Safehouses &amp; Ferramentas:</strong> Bayside fecha em #01; Suíte 701 do Y Hotel fecha em #26 Sunset (0 colecionáveis dentro). <strong>Cut-Off Tool</strong> (de <em>Meet the Heders</em>, Cap. 3) abre contêineres amarelos "Scoop" como o da Mercenary LMG 6.</div>
+                  <div>• <strong>BuckMe Premium ($2.000.000):</strong> Upgrade automático em #01 Ocean Beach (+10% desc. liveries). Após #06 Duro de festejar, pague <strong>US$ 75.000</strong> (honorários de Abe) à Lucretia Law Group no app BuckMe para destravar a história.</div>
+                  <div>• <strong>Congelamento Temporário em #27 Estaca zero:</strong> A conta-corrente fica exibida como $0 em cinza no início do Cap. 5, mas <strong>retorna integralmente +US$ 50.000</strong> após <em>Operação glória brutal</em>.</div>
+                  <div>• <strong>Dinheiro Vivo (no bolso, máx. $20k/pers.):</strong> Carregue espécie antes de #26 Tarde para comprar roupas e limpar o alerta policial enquanto o BuckMe estiver congelado.</div>
+                  <div>• <strong>Refúgios &amp; Ferramentas:</strong> Bayside fecha em #01; Suíte 701 do Y Hotel fecha em #26 Tarde (0 colecionáveis dentro). <strong>Cut-Off Tool</strong> (de <em>Uma saída com os Heders</em>, Cap. 3) abre contêineres amarelos "Scoop" como o da Mercenary LMG 6.</div>
                 </div>
               </details>
 
               <details class="tactical-details">
                 <summary>
-                  <span>Protocolo Anti-Softlock ("Raul não liga para Lucia") &amp; Bug da Van</span>
+                  <span>Protocolo Anti-Trava ("Raul não liga para Lucia") &amp; Bug da Van</span>
                   <span class="badge t-missable">Crítico</span>
                 </summary>
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
-                  <div><strong>1. Softlock pós-#07 Heavy Lifting ("Raul não liga"):</strong> (a) Conclua todas as joalherias e vendas do Yasmani; (b) limpe notificações/lembretes no celular da Lucia; (c) separe Jason e Lucia e não alterne para Jason; (d) salve manualmente em novo slot dentro do Y Hotel como Lucia; (e) faça desligamento completo do console (sem Rest Mode/Quick Resume); (f) recarregue e saia do hotel sozinha como Lucia.</div>
-                  <div><strong>2. Bug da Van em That's Where the Money Is…:</strong> Não use <em>Retry / Checkpoint</em> durante a missão (a van vai embora e o cofre não abre). Conclua em tentativa única ou reinicie/colida na van para receber novo alvo gratuito.</div>
+                  <div><strong>1. Trava pós-#07 Carga pesada ("Raul não liga"):</strong> (a) Conclua todas as joalherias e vendas do Yasmani; (b) limpe notificações/lembretes no celular da Lucia; (c) separe Jason e Lucia e não alterne para Jason; (d) salve manualmente em novo slot dentro do Y Hotel como Lucia; (e) faça desligamento completo do console (sem Modo Repouso); (f) recarregue e saia do hotel sozinha como Lucia.</div>
+                  <div><strong>2. Bug da Van em É aí que está o dinheiro…:</strong> Não use <em>Tentar Novamente / Checkpoint</em> durante a missão (a van vai embora e o cofre não abre). Conclua em tentativa única ou reinicie/colida na van para receber novo alvo gratuito.</div>
                 </div>
               </details>
 
@@ -4521,7 +4521,7 @@
                   <span class="badge t-randy">Pro Tips</span>
                 </summary>
                 <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
-                  <div><strong>1. Throwaway Outfit ($0):</strong> Roube traje descartável antes do assalto. Fora de vista: <code>L1/LB → R1/RB → THROWAWAY OUTFIT → Take Off</code> limpa <em>Outfit Known</em> a pé, de moto ou dirigindo; remova máscara/óculos junto.</div>
+                  <div><strong>1. Traje Descartável ($0):</strong> Roube um traje descartável antes do assalto. Fora de vista: <code>L1/LB → R1/RB → Traje Descartável → Retirar</code> limpa <em>Roupa Conhecida</em> a pé, de moto ou dirigindo; remova máscara/óculos junto.</div>
                   <div><strong>2. Máscara de Esqui 1 Furo:</strong> Impede a polícia de registrar rosto/cabelo (<em>Appearance Known</em>) durante assaltos.</div>
                   <div><strong>3. Agachar no Volante:</strong> Segure <code>Círculo / B</code> dirigindo para passar por viaturas com Heat ativo sem ser reconhecido de imediato.</div>
                   <div><strong>4. Limpar Duo Heat:</strong> Ícone de casal vermelho = parceiro também com Heat; troque roupa dele ou separem-se para o personagem limpo transportar a carga.</div>
@@ -4626,7 +4626,6 @@
                         ${isAct ? '<span class="badge t-tyrone">ATUAL</span>' : ""}
                         ${isNxt ? '<span class="badge t-yasmani">PRÓXIMA</span>' : ""}
                       </div>
-                      <div class="m-en">${m.en}</div>
                     </div>
                     <div class="m-tags">
                       ${hasNote ? '<span class="badge t-main">Nota</span>' : ""}
@@ -4677,7 +4676,7 @@
               <div class="card">
                 <div class="card-header">
                   <div>
-                    <div class="card-title" style="display:flex;align-items:center;gap:8px;">${iconHtml("spark")} Follow-ups de Capítulos 2 &amp; 3 no ${ch.code}</div>
+                    <div class="card-title" style="display:flex;align-items:center;gap:8px;">${iconHtml("spark")} Continuações de Capítulos 2 &amp; 3 no ${ch.code}</div>
                     <div class="card-sub">Linhas iniciadas antes que se concluem ou rendem recompensas neste capítulo.</div>
                   </div>
                 </div>
@@ -4717,8 +4716,8 @@
               </div>
             </div>
 
-            <div class="card-title" style="font-size:20px;">${selected.pt}</div>
-            <div class="card-sub" style="margin-bottom:14px;">${selected.en}</div>
+            <div class="card-title" style="font-size:20px;margin-bottom:${selected.en && selected.en.toLowerCase() !== selected.pt.toLowerCase() ? "4px" : "14px"};">${selected.pt}</div>
+            ${selected.en && selected.en.toLowerCase() !== selected.pt.toLowerCase() ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">Título original (EN): ${selected.en}</div>` : ""}
 
             <div class="detail-context-card">
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">
@@ -4832,7 +4831,7 @@
         <div style="display:flex;flex-direction:column;gap:18px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
             <div>
-              <div class="display-font" style="font-size:19px;font-weight:700;">Loadouts Enxutos (4 Slots no Porta-Malas)</div>
+              <div class="display-font" style="font-size:19px;font-weight:700;">Equipamentos Enxutos (4 Slots no Porta-Malas)</div>
               <div style="font-size:13px;color:var(--text-secondary);">Separado por momento real da campanha (Cap. 3 e Cap. 4) com leitura automática das armas coletadas.</div>
             </div>
             <div class="segmented" style="flex-wrap:wrap;">
@@ -4922,7 +4921,7 @@
               <span class="badge t-freeroam" style="margin-bottom:8px;">Regra do Armário &amp; Cut-Off Tool</span>
               <div style="font-weight:700;font-size:15px;">Nenhuma arma de fogo pode ser vendida</div>
               <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">
-                Armas únicas (amarelas) e banhadas a ouro ficam salvas no <strong>Armário da Ammu-Nation</strong> (não aceitam acessórios extras). Guarde o <strong>Cut-Off Tool</strong> (de <em>Meet the Heders</em>) para cortar travas de contêineres amarelos "Scoop" como o da <em>Mercenary LMG 6</em> em Port Vice City.
+                Armas únicas (amarelas) e banhadas a ouro ficam salvas no <strong>Armário da Ammu-Nation</strong> (não aceitam acessórios extras). Guarde o <strong>Cut-Off Tool</strong> (de <em>Uma saída com os Heders</em>) para cortar travas de contêineres amarelos "Scoop" como o da <em>Mercenary LMG 6</em> em Port Vice City.
               </div>
             </div>
           </div>
@@ -5065,7 +5064,7 @@
 
           <details class="tactical-details">
             <summary>
-              <span>Comparador Company Cars (#04) &amp; Capacidade de Carga (Bolsas)</span>
+              <span>Comparador Carros da companhia (#04) &amp; Capacidade de Carga (Bolsas)</span>
               <span class="badge t-main">2 Grátis + 2 Novas Garagens</span>
             </summary>
             <div style="font-size:12.5px;color:var(--text-secondary);margin-top:10px;">
@@ -5077,7 +5076,7 @@
             <div class="matrix-wrap">
               <table class="matrix-table">
                 <thead>
-                  <tr><th>Veículo</th><th>Origem</th><th>Speed</th><th>Accel</th><th>Off-Road</th><th>Strength</th><th>Bolsas</th></tr>
+                  <tr><th>Veículo</th><th>Origem</th><th>Veloc.</th><th>Acel.</th><th>Off-Road</th><th>Resist.</th><th>Bolsas</th></tr>
                 </thead>
                 <tbody>
                   ${COMPANY_CARS_MATRIX.map(function(row) {
@@ -5685,10 +5684,10 @@
 
                   <div style="background:var(--bg-surface-alt);border:1px solid var(--border-color);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12px;display:flex;flex-direction:column;gap:4px;">
                     <div style="font-weight:800;font-size:10.5px;text-transform:uppercase;color:var(--text-muted);">Prontidão &amp; Execução</div>
-                    <div><strong style="color:${hasBigVaultsUnlock ? "var(--c-randy)" : "var(--c-freeroam)"};">${hasBigVaultsUnlock ? "OK" : "PEND."}</strong> • Café Orquídea pós-#25 (<em>That's Where the Money Is…</em>)</div>
+                    <div><strong style="color:${hasBigVaultsUnlock ? "var(--c-randy)" : "var(--c-freeroam)"};">${hasBigVaultsUnlock ? "OK" : "PEND."}</strong> • Café Orquídea pós-#25 (<em>É aí que está o dinheiro…</em>)</div>
                     <div><strong style="color:${hasInk ? "var(--c-randy)" : "var(--c-freeroam)"};">${hasInk ? "OK" : "PEND."}</strong> • Dye Pack Jammer (#17) + Apenas armas silenciadas</div>
-                    <div><strong style="color:${(hasKamacho || hasToros) ? "var(--c-randy)" : "var(--c-freeroam)"};">${(hasKamacho || hasToros) ? "OK" : "PEND."}</strong> • Kamacho Blindado / Toros (6 bolsas) + Throwaway Outfit</div>
-                    <div style="color:var(--text-secondary);">Intercepte carro-forte <strong>Gruppe Sechs</strong> (dica Yasmani $10k) • Sem Retry/Checkpoint!</div>
+                    <div><strong style="color:${(hasKamacho || hasToros) ? "var(--c-randy)" : "var(--c-freeroam)"};">${(hasKamacho || hasToros) ? "OK" : "PEND."}</strong> • Kamacho Blindado / Toros (6 bolsas) + Traje Descartável</div>
+                    <div style="color:var(--text-secondary);">Intercepte carro-forte <strong>Gruppe Sechs</strong> (dica Yasmani $10k) • Sem Tentar Novamente / Checkpoint!</div>
                   </div>
 
                   <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
@@ -5844,11 +5843,11 @@
       getAllMissions().forEach(function(m) {
         const stepsTxt = (m.steps || []).join(" ");
         const chTag = m.id.indexOf("c2_") === 0 ? "Cap. 2" : (m.id.indexOf("c4_") === 0 ? "Cap. 4" : "Cap. 3");
-        items.push({ title: "#" + m.num + " " + m.pt, sub: chTag + " • " + m.en, text: m.pt + " " + m.en + " " + m.desc + " " + stepsTxt, tab: "missions", id: m.id, badge: chTag });
+        items.push({ title: "#" + m.num + " " + m.pt, sub: chTag + " • " + (TRACK_META[m.track] ? TRACK_META[m.track].name : "Campanha"), text: m.pt + " " + m.en + " " + m.desc + " " + stepsTxt, tab: "missions", id: m.id, badge: chTag });
       });
       SIDE_QUESTS_C4.concat(FOLLOWUPS_C4).forEach(function(sq) {
         const lnk = sq.links && sq.links[0] ? sq.links[0] : { type: "missions", id: "c4_1" };
-        items.push({ title: sq.title, sub: "Cap. 4 Paralela / Follow-up", text: sq.title + " " + sq.desc, tab: lnk.type, id: lnk.id, badge: "Cap. 4" });
+        items.push({ title: sq.title, sub: "Cap. 4 Paralela / Continuação", text: sq.title + " " + sq.desc, tab: lnk.type, id: lnk.id, badge: "Cap. 4" });
       });
       WEAPONS.forEach(function(w) {
         items.push({ title: w.name, sub: w.location + (w.codes ? " • " + w.codes : ""), text: w.name + " " + w.location + " " + w.codes + " " + w.desc, tab: "arsenal", id: w.id, badge: "Arma" });
